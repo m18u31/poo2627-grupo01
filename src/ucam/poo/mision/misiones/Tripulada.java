@@ -13,7 +13,6 @@ public class Tripulada extends Mision {
 	public Tripulada (String nombre, TipoMision tipo, String fechaLanzamiento, Cohete cohete, CargaUtil[] cargas, Tripulante[] tripulacion) {
 		super(nombre, tipo, fechaLanzamiento, cohete, cargas);
 		this.asignarTripulacion(tripulacion);
-		this.setMasaTotal(this.calcularMasaTotal()); //Calculo de masas propio sobrescrito con @Override
 	}
 	
 	//Calculo de masas propio sobrescrito con @Override
@@ -40,6 +39,10 @@ public class Tripulada extends Mision {
 	
 	//Asignacion de tripulacion
 	public boolean asignarTripulacion(Tripulante[] tripulacion) {
+		if(this.getEstado() != EstadoMision.planificada) { //Solo se permiten los cambio durante la planificacion de la mision
+			return false;
+		}
+		
 		this.tripulacion = tripulacion;
 		this.lineaBitacora(LocalDate.now() + ": Tripulación asignada."); //Bitacora
 		return true;

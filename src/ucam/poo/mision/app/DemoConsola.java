@@ -71,11 +71,11 @@ public class DemoConsola {
 		
 		Tripulada rocky1 = new Tripulada ("Rocky I", TipoMision.orbital, "2026-11-15", cohete1, listasCargas(1), listasAstronautas(1));
 		
-		System.out.println("1) Aceptando mision " + rocky1.getCodigo() + ": " + rocky1.misionLista(rocky1.seguridadTotal()));
+		System.out.println("1) Aceptando mision " + rocky1.getCodigo() + ": " + rocky1.misionLista());
 		System.out.println("Reasignando tripulacion a " + rocky1.getCodigo() + ": " + rocky1.asignarTripulacion(listasAstronautas(4)));
-		System.out.println("2) Aceptando mision " + rocky1.getCodigo() + ": " + rocky1.misionLista(rocky1.seguridadTotal()));
+		System.out.println("2) Aceptando mision " + rocky1.getCodigo() + ": " + rocky1.misionLista());
 		System.out.println("Reasignando tripulacion a " + rocky1.getCodigo() + ": " + rocky1.asignarTripulacion(listasAstronautas(5)));
-		System.out.println("3) Aceptando mision " + rocky1.getCodigo() + ": " + rocky1.misionLista(rocky1.seguridadTotal()));
+		System.out.println("3) Aceptando mision " + rocky1.getCodigo() + ": " + rocky1.misionLista());
 		System.out.println("4) Cancelando mision " + rocky1.getCodigo() + ": " + rocky1.misionCancelada());
 		
 		System.out.println("Bitacora de la mision:");
@@ -91,7 +91,7 @@ public class DemoConsola {
 		
 		Tripulada rocky2 = new Tripulada ("Rocky II", TipoMision.lunar, "2026-12-15", cohete1, listasCargas(4), listasAstronautas(2));
 		
-		System.out.println("1) Aceptando mision " + rocky2.getCodigo() + ": " + rocky2.misionLista(rocky2.seguridadTotal()));
+		System.out.println("1) Aceptando mision " + rocky2.getCodigo() + ": " + rocky2.misionLista());
 		
 		System.out.println("Bitacora de la mision:");
 		for(i=0; i<rocky2.getBitacora().length; i++) {
@@ -106,11 +106,11 @@ public class DemoConsola {
 		
 		Tripulada rocky3 = new Tripulada ("Rocky III", TipoMision.lunar, "2026-12-15", cohete2, listasCargas(4), listasAstronautas(2));
 		
-		System.out.println("1) Aceptando mision " + rocky3.getCodigo() + ": " + rocky3.misionLista(rocky3.seguridadTotal()));
+		System.out.println("1) Aceptando mision " + rocky3.getCodigo() + ": " + rocky3.misionLista());
 		System.out.println("Reasignando tripulacion a " + rocky3.getCodigo() + ": " + rocky3.asignarTripulacion(listasAstronautas(3)));
-		System.out.println("2) Aceptando mision " + rocky3.getCodigo() + ": " + rocky3.misionLista(rocky3.seguridadTotal()));
+		System.out.println("2) Aceptando mision " + rocky3.getCodigo() + ": " + rocky3.misionLista());
 		System.out.println("Reasignando tripulacion a " + rocky3.getCodigo() + ": " + rocky3.asignarTripulacion(listasAstronautas(5)));
-		System.out.println("3) Aceptando mision " + rocky3.getCodigo() + ": " + rocky3.misionLista(rocky3.seguridadTotal()));
+		System.out.println("3) Aceptando mision " + rocky3.getCodigo() + ": " + rocky3.misionLista());
 		System.out.println("4) Lanzando mision " + rocky3.getCodigo() + ": " + rocky3.misionLanzada());
 		System.out.println("4) Completando mision " + rocky3.getCodigo() + ": " + rocky3.misionCompletada());
 		
@@ -127,7 +127,7 @@ public class DemoConsola {
 		
 		Tripulada rocky4 = new Tripulada ("Rocky IV", TipoMision.estacion_espacial, "2027-01-15", cohete2, listasCargas(4), listasAstronautas(5));
 		
-		System.out.println("1) Aceptando mision " + rocky4.getCodigo() + ": " + rocky4.misionLista(rocky4.seguridadTotal()));
+		System.out.println("1) Aceptando mision " + rocky4.getCodigo() + ": " + rocky4.misionLista());
 		
 		System.out.println("Bitacora de la mision:");
 		for(i=0; i<rocky4.getBitacora().length; i++) {
@@ -142,7 +142,7 @@ public class DemoConsola {
 		
 		NoTripulada rocky5 = new NoTripulada ("Rocky V", TipoMision.marciana, "2027-02-15", cohete3, listasCargas(5), "Robledo de Chavela");
 		
-		System.out.println("1) Aceptando mision " + rocky5.getCodigo() + ": " + rocky5.misionLista(rocky5.seguridadTotal()));
+		System.out.println("1) Aceptando mision " + rocky5.getCodigo() + ": " + rocky5.misionLista());
 		System.out.println("2) Lanzando mision " + rocky5.getCodigo() + ": " + rocky5.misionLanzada());
 		System.out.println("3) Completando mision " + rocky5.getCodigo() + ": " + rocky5.misionCompletada());
 		
@@ -159,7 +159,7 @@ public class DemoConsola {
 		
 		NoTripulada rocky6 = new NoTripulada ("Rocky VI", TipoMision.marciana, "2027-03-15", cohete3, listasCargas(5), "Robledo de Chavela");
 		
-		System.out.println("1) Aceptando mision " + rocky6.getCodigo() + ": " + rocky6.misionLista(rocky6.seguridadTotal()));
+		System.out.println("1) Aceptando mision " + rocky6.getCodigo() + ": " + rocky6.misionLista());
 		System.out.println("2) Lanzando mision " + rocky6.getCodigo() + ": " + rocky6.misionLanzada());
 		System.out.println("3) Completando mision " + rocky6.getCodigo() + ": " + rocky6.misionCompletada());
 		
