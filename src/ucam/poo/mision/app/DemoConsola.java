@@ -60,8 +60,6 @@ public class DemoConsola {
 	
 	public static void main(String[] args) {
 		
-		int i;
-		
 		Cohete cohete1 = new Cohete("Delta IV", 1500.0, 3, false);
 		Cohete cohete2 = new Cohete("Atlas V", 5000.0, 3, false);
 		Cohete cohete3 = new Cohete("Starship", 11000.0, 4, true);
@@ -79,11 +77,8 @@ public class DemoConsola {
 		System.out.println("4) Cancelando mision " + rocky1.getCodigo() + ": " + rocky1.misionCancelada());
 		
 		System.out.println("Bitacora de la mision:");
-		for(i=0; i<rocky1.getBitacora().length; i++) {
-			if(rocky1.getBitacora()[i] == null) {
-				continue;
-			}
-			System.out.println(rocky1.getBitacora()[i]);
+		for (String entrada : rocky1.getBitacora()) {
+		    System.out.println(entrada);
 		}
 		
 		//MISION 2
@@ -94,11 +89,8 @@ public class DemoConsola {
 		System.out.println("1) Aceptando mision " + rocky2.getCodigo() + ": " + rocky2.misionLista());
 		
 		System.out.println("Bitacora de la mision:");
-		for(i=0; i<rocky2.getBitacora().length; i++) {
-			if(rocky2.getBitacora()[i] == null) {
-				continue;
-			}
-			System.out.println(rocky2.getBitacora()[i]);
+		for (String entrada : rocky2.getBitacora()) {
+		    System.out.println(entrada);
 		}
 		
 		//MISION 3
@@ -115,11 +107,8 @@ public class DemoConsola {
 		System.out.println("4) Completando mision " + rocky3.getCodigo() + ": " + rocky3.misionCompletada());
 		
 		System.out.println("Bitacora de la mision:");
-		for(i=0; i<rocky3.getBitacora().length; i++) {
-			if(rocky3.getBitacora()[i] == null) {
-				continue;
-			}
-			System.out.println(rocky3.getBitacora()[i]);
+		for (String entrada : rocky3.getBitacora()) {
+		    System.out.println(entrada);
 		}
 		
 		//MISION 4
@@ -130,11 +119,8 @@ public class DemoConsola {
 		System.out.println("1) Aceptando mision " + rocky4.getCodigo() + ": " + rocky4.misionLista());
 		
 		System.out.println("Bitacora de la mision:");
-		for(i=0; i<rocky4.getBitacora().length; i++) {
-			if(rocky4.getBitacora()[i] == null) {
-				continue;
-			}
-			System.out.println(rocky4.getBitacora()[i]);
+		for (String entrada : rocky4.getBitacora()) {
+		    System.out.println(entrada);
 		}
 		
 		//MISION 5
@@ -147,11 +133,8 @@ public class DemoConsola {
 		System.out.println("3) Completando mision " + rocky5.getCodigo() + ": " + rocky5.misionCompletada());
 		
 		System.out.println("Bitacora de la mision:");
-		for(i=0; i<rocky5.getBitacora().length; i++) {
-			if(rocky5.getBitacora()[i] == null) {
-				continue;
-			}
-			System.out.println(rocky5.getBitacora()[i]);
+		for (String entrada : rocky5.getBitacora()) {
+		    System.out.println(entrada);
 		}
 		
 		//MISION 6
@@ -164,11 +147,8 @@ public class DemoConsola {
 		System.out.println("3) Completando mision " + rocky6.getCodigo() + ": " + rocky6.misionCompletada());
 		
 		System.out.println("Bitacora de la mision:");
-		for(i=0; i<rocky6.getBitacora().length; i++) {
-			if(rocky6.getBitacora()[i] == null) {
-				continue;
-			}
-			System.out.println(rocky6.getBitacora()[i]);
+		for (String entrada : rocky6.getBitacora()) {
+		    System.out.println(entrada);
 		}
 	}
 }

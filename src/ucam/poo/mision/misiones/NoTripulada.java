@@ -1,7 +1,5 @@
 package ucam.poo.mision.misiones;
 
-import java.time.LocalDate;
-
 //Importar paquetes necesarios del proyecto o externos
 import ucam.poo.mision.flota.*;
 
@@ -26,7 +24,7 @@ public class NoTripulada extends Mision {
 			return false;
 		}
 		this.centroControl = centroControl;
-		this.lineaBitacora(LocalDate.now() + ": Centro de control asignado."); //Bitacora
+		this.lineaBitacora("Centro de control asignado."); //Bitacora
 		return true;
 	}
 	
