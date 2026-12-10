@@ -1,7 +1,6 @@
 package ucam.poo.mision.misiones;
 
 //Importar paquetes necesarios del proyecto o externos
-import java.time.LocalDate; //Para las fechas
 import ucam.poo.mision.flota.*;
 import ucam.poo.mision.tripulacion.*;
 import ucam.poo.mision.tripulacion.Tripulante.Especialidad;
@@ -13,7 +12,6 @@ public class Tripulada extends Mision {
 	public Tripulada (String nombre, TipoMision tipo, String fechaLanzamiento, Cohete cohete, CargaUtil[] cargas, Tripulante[] tripulacion) {
 		super(nombre, tipo, fechaLanzamiento, cohete, cargas);
 		this.asignarTripulacion(tripulacion);
-		this.setMasaTotal(this.calcularMasaTotal()); //Calculo de masas propio sobrescrito con @Override
 	}
 	
 	//Calculo de masas propio sobrescrito con @Override
@@ -40,8 +38,12 @@ public class Tripulada extends Mision {
 	
 	//Asignacion de tripulacion
 	public boolean asignarTripulacion(Tripulante[] tripulacion) {
+		if(this.getEstado() != EstadoMision.planificada) { //Solo se permiten los cambio durante la planificacion de la mision
+			return false;
+		}
+		
 		this.tripulacion = tripulacion;
-		this.lineaBitacora(LocalDate.now() + ": Tripulación asignada."); //Bitacora
+		this.lineaBitacora("Tripulación asignada."); //Bitacora
 		return true;
 	}
 	
@@ -49,11 +51,11 @@ public class Tripulada extends Mision {
 	//2. En una misión tripulada, el número de astronautas no supera las plazas del cohete.
 	public boolean seguridadAforo() {
 		if(this.tripulacion == null) {
-			lineaBitacora(LocalDate.now() + ": (Seguridad) Tripulación no asignada."); //Bitacora
+			lineaBitacora("(Seguridad) Tripulación no asignada."); //Bitacora
 			return false;
 		}
 		if(this.calculaNumAstronautas(this.tripulacion) > this.getCohete().getPlazas()) {
-			lineaBitacora(LocalDate.now() + ": (Seguridad) Exceso de tripulación."); //Bitacora
+			lineaBitacora("(Seguridad) Exceso de tripulación."); //Bitacora
 			return false;
 		}
 		return true;
@@ -81,12 +83,12 @@ public class Tripulada extends Mision {
 		if(coms>0 && pils>0) {
 			return true;
 		}
-		lineaBitacora(LocalDate.now() + ": (Seguridad) Faltan comandantes o pilotos."); //Bitacora
+		lineaBitacora("(Seguridad) Faltan comandantes o pilotos."); //Bitacora
 		return false;
 	}
 	
 	//4. No viajan juntos dos astronautas incompatibles.
-	public boolean seguridadIncompatibles() { //TODO: Primero hay que entender como comparar objetos con equals y @Override
+	public boolean seguridadIncompatibles() {
 		if(this.tripulacion == null) {
 			return false;
 		}
@@ -99,7 +101,7 @@ public class Tripulada extends Mision {
 		for(i=0; i<this.tripulacion.length; i++) {
 			for(j=0; j<listarIncompatibles().length; j++) {
 				if(tripulacion[i].equals(listarIncompatibles()[j])) {
-					lineaBitacora(LocalDate.now() + ": (Seguridad) Existen incompatibilidades en la tripulación."); //Bitacora
+					lineaBitacora("(Seguridad) Existen incompatibilidades en la tripulación."); //Bitacora
 					return false;
 				}
 			}
@@ -165,7 +167,7 @@ public class Tripulada extends Mision {
 		if(medicos>0) {
 			return true;
 		}
-		lineaBitacora(LocalDate.now() + ": (Seguridad) Falta un medico."); //Bitacora
+		lineaBitacora("(Seguridad) Falta un medico."); //Bitacora
 		return false;
 	}
 	

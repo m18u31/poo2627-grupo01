@@ -60,8 +60,6 @@ public class DemoConsola {
 	
 	public static void main(String[] args) {
 		
-		int i;
-		
 		Cohete cohete1 = new Cohete("Delta IV", 1500.0, 3, false);
 		Cohete cohete2 = new Cohete("Atlas V", 5000.0, 3, false);
 		Cohete cohete3 = new Cohete("Starship", 11000.0, 4, true);
@@ -71,19 +69,16 @@ public class DemoConsola {
 		
 		Tripulada rocky1 = new Tripulada ("Rocky I", TipoMision.orbital, "2026-11-15", cohete1, listasCargas(1), listasAstronautas(1));
 		
-		System.out.println("1) Aceptando mision " + rocky1.getCodigo() + ": " + rocky1.misionLista(rocky1.seguridadTotal()));
+		System.out.println("1) Aceptando mision " + rocky1.getCodigo() + ": " + rocky1.misionLista());
 		System.out.println("Reasignando tripulacion a " + rocky1.getCodigo() + ": " + rocky1.asignarTripulacion(listasAstronautas(4)));
-		System.out.println("2) Aceptando mision " + rocky1.getCodigo() + ": " + rocky1.misionLista(rocky1.seguridadTotal()));
+		System.out.println("2) Aceptando mision " + rocky1.getCodigo() + ": " + rocky1.misionLista());
 		System.out.println("Reasignando tripulacion a " + rocky1.getCodigo() + ": " + rocky1.asignarTripulacion(listasAstronautas(5)));
-		System.out.println("3) Aceptando mision " + rocky1.getCodigo() + ": " + rocky1.misionLista(rocky1.seguridadTotal()));
+		System.out.println("3) Aceptando mision " + rocky1.getCodigo() + ": " + rocky1.misionLista());
 		System.out.println("4) Cancelando mision " + rocky1.getCodigo() + ": " + rocky1.misionCancelada());
 		
 		System.out.println("Bitacora de la mision:");
-		for(i=0; i<rocky1.getBitacora().length; i++) {
-			if(rocky1.getBitacora()[i] == null) {
-				continue;
-			}
-			System.out.println(rocky1.getBitacora()[i]);
+		for (String entrada : rocky1.getBitacora()) {
+		    System.out.println(entrada);
 		}
 		
 		//MISION 2
@@ -91,14 +86,11 @@ public class DemoConsola {
 		
 		Tripulada rocky2 = new Tripulada ("Rocky II", TipoMision.lunar, "2026-12-15", cohete1, listasCargas(4), listasAstronautas(2));
 		
-		System.out.println("1) Aceptando mision " + rocky2.getCodigo() + ": " + rocky2.misionLista(rocky2.seguridadTotal()));
+		System.out.println("1) Aceptando mision " + rocky2.getCodigo() + ": " + rocky2.misionLista());
 		
 		System.out.println("Bitacora de la mision:");
-		for(i=0; i<rocky2.getBitacora().length; i++) {
-			if(rocky2.getBitacora()[i] == null) {
-				continue;
-			}
-			System.out.println(rocky2.getBitacora()[i]);
+		for (String entrada : rocky2.getBitacora()) {
+		    System.out.println(entrada);
 		}
 		
 		//MISION 3
@@ -106,20 +98,17 @@ public class DemoConsola {
 		
 		Tripulada rocky3 = new Tripulada ("Rocky III", TipoMision.lunar, "2026-12-15", cohete2, listasCargas(4), listasAstronautas(2));
 		
-		System.out.println("1) Aceptando mision " + rocky3.getCodigo() + ": " + rocky3.misionLista(rocky3.seguridadTotal()));
+		System.out.println("1) Aceptando mision " + rocky3.getCodigo() + ": " + rocky3.misionLista());
 		System.out.println("Reasignando tripulacion a " + rocky3.getCodigo() + ": " + rocky3.asignarTripulacion(listasAstronautas(3)));
-		System.out.println("2) Aceptando mision " + rocky3.getCodigo() + ": " + rocky3.misionLista(rocky3.seguridadTotal()));
+		System.out.println("2) Aceptando mision " + rocky3.getCodigo() + ": " + rocky3.misionLista());
 		System.out.println("Reasignando tripulacion a " + rocky3.getCodigo() + ": " + rocky3.asignarTripulacion(listasAstronautas(5)));
-		System.out.println("3) Aceptando mision " + rocky3.getCodigo() + ": " + rocky3.misionLista(rocky3.seguridadTotal()));
+		System.out.println("3) Aceptando mision " + rocky3.getCodigo() + ": " + rocky3.misionLista());
 		System.out.println("4) Lanzando mision " + rocky3.getCodigo() + ": " + rocky3.misionLanzada());
 		System.out.println("4) Completando mision " + rocky3.getCodigo() + ": " + rocky3.misionCompletada());
 		
 		System.out.println("Bitacora de la mision:");
-		for(i=0; i<rocky3.getBitacora().length; i++) {
-			if(rocky3.getBitacora()[i] == null) {
-				continue;
-			}
-			System.out.println(rocky3.getBitacora()[i]);
+		for (String entrada : rocky3.getBitacora()) {
+		    System.out.println(entrada);
 		}
 		
 		//MISION 4
@@ -127,14 +116,11 @@ public class DemoConsola {
 		
 		Tripulada rocky4 = new Tripulada ("Rocky IV", TipoMision.estacion_espacial, "2027-01-15", cohete2, listasCargas(4), listasAstronautas(5));
 		
-		System.out.println("1) Aceptando mision " + rocky4.getCodigo() + ": " + rocky4.misionLista(rocky4.seguridadTotal()));
+		System.out.println("1) Aceptando mision " + rocky4.getCodigo() + ": " + rocky4.misionLista());
 		
 		System.out.println("Bitacora de la mision:");
-		for(i=0; i<rocky4.getBitacora().length; i++) {
-			if(rocky4.getBitacora()[i] == null) {
-				continue;
-			}
-			System.out.println(rocky4.getBitacora()[i]);
+		for (String entrada : rocky4.getBitacora()) {
+		    System.out.println(entrada);
 		}
 		
 		//MISION 5
@@ -142,16 +128,13 @@ public class DemoConsola {
 		
 		NoTripulada rocky5 = new NoTripulada ("Rocky V", TipoMision.marciana, "2027-02-15", cohete3, listasCargas(5), "Robledo de Chavela");
 		
-		System.out.println("1) Aceptando mision " + rocky5.getCodigo() + ": " + rocky5.misionLista(rocky5.seguridadTotal()));
+		System.out.println("1) Aceptando mision " + rocky5.getCodigo() + ": " + rocky5.misionLista());
 		System.out.println("2) Lanzando mision " + rocky5.getCodigo() + ": " + rocky5.misionLanzada());
 		System.out.println("3) Completando mision " + rocky5.getCodigo() + ": " + rocky5.misionCompletada());
 		
 		System.out.println("Bitacora de la mision:");
-		for(i=0; i<rocky5.getBitacora().length; i++) {
-			if(rocky5.getBitacora()[i] == null) {
-				continue;
-			}
-			System.out.println(rocky5.getBitacora()[i]);
+		for (String entrada : rocky5.getBitacora()) {
+		    System.out.println(entrada);
 		}
 		
 		//MISION 6
@@ -159,16 +142,13 @@ public class DemoConsola {
 		
 		NoTripulada rocky6 = new NoTripulada ("Rocky VI", TipoMision.marciana, "2027-03-15", cohete3, listasCargas(5), "Robledo de Chavela");
 		
-		System.out.println("1) Aceptando mision " + rocky6.getCodigo() + ": " + rocky6.misionLista(rocky6.seguridadTotal()));
+		System.out.println("1) Aceptando mision " + rocky6.getCodigo() + ": " + rocky6.misionLista());
 		System.out.println("2) Lanzando mision " + rocky6.getCodigo() + ": " + rocky6.misionLanzada());
 		System.out.println("3) Completando mision " + rocky6.getCodigo() + ": " + rocky6.misionCompletada());
 		
 		System.out.println("Bitacora de la mision:");
-		for(i=0; i<rocky6.getBitacora().length; i++) {
-			if(rocky6.getBitacora()[i] == null) {
-				continue;
-			}
-			System.out.println(rocky6.getBitacora()[i]);
+		for (String entrada : rocky6.getBitacora()) {
+		    System.out.println(entrada);
 		}
 	}
 }

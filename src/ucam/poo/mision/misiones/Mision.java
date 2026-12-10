@@ -1,7 +1,8 @@
 package ucam.poo.mision.misiones;
 
 //Importar paquetes necesarios del proyecto o externos
-import java.time.LocalDate; //Para las fechas
+import java.util.List;
+
 import ucam.poo.mision.flota.*;
 
 public abstract class Mision {
@@ -13,11 +14,8 @@ public abstract class Mision {
 	private Cohete cohete;
 	private CargaUtil[] cargas;
 	private EstadoMision estado;
-	private String[] bitacora;
-	private static final int MAX_LINEAS_BITACORA = 100;  //Numero maximo de lineas miestras se use un array (estatico)
-	private int indiceBitacora = 0; //Apunta por que linea va
-	private double masaTotal;
-	private final String prefijoCodigo = "MIS-";
+	private final Bitacora bitacora = new Bitacora();
+	private static final String PREFIJO_CODIGO = "MIS-";
 	private static int numCodigo=0;
 	
 	//Constructor
@@ -30,8 +28,7 @@ public abstract class Mision {
 		this.cohete = cohete; //Del paquete flota
 		this.cargas = cargas; //Del paquete flota
 		this.estado = EstadoMision.planificada;
-		this.bitacora = new String[MAX_LINEAS_BITACORA]; //Bitacora creada
-		lineaBitacora(LocalDate.now() + ": Misión planificada."); //Primera linea
+		lineaBitacora("Misión planificada."); //Primera linea
 	}
 	
 	//Getters
@@ -64,17 +61,16 @@ public abstract class Mision {
 	}
 	
 	public double getMasaTotal() {
-		return this.masaTotal;
+		return this.calcularMasaTotal();
 	}
 	
-	public String[] getBitacora() {
-		return this.bitacora;
+	public List<String> getBitacora() {
+		return bitacora.getEntradas();
 	}
 	
 	//Setters
-	public boolean setCodigo() {
-		this.codigo = this.prefijoCodigo + numCodigo;
-		return true;
+	private void setCodigo() {
+		this.codigo = PREFIJO_CODIGO + numCodigo;
 	}
 	
 	public boolean setNombre(String nombre) {
@@ -105,6 +101,10 @@ public abstract class Mision {
 	}
 	
 	public boolean setCohete(Cohete cohete) {
+		if(this.getEstado() != EstadoMision.planificada) { //Solo se permiten los cambio durante la planificacion de la mision
+			return false;
+		}
+		
 		if(cohete != null) {
 			this.cohete = cohete;
 			return true;
@@ -114,6 +114,10 @@ public abstract class Mision {
 	}
 
 	public boolean setCargas(CargaUtil[] cargas) {
+		if(this.getEstado() != EstadoMision.planificada) { //Solo se permiten los cambio durante la planificacion de la mision
+			return false;
+		}
+		
 		if(cargas != null) {
 			this.cargas = cargas;
 			return true;
@@ -122,7 +126,7 @@ public abstract class Mision {
 		}
 	}
 
-	public boolean setEstado(EstadoMision estado) {
+	private boolean setEstado(EstadoMision estado) {
 		if(estado != null) { //!tipo.isBlank() daria error porque "" no esta en la enum
 			this.estado = estado;
 			return true;
@@ -131,21 +135,8 @@ public abstract class Mision {
 		}
 	}
 	
-	public boolean setMasaTotal(double masaTotal) {
-		if(masaTotal < 0) {
-			return false;
-		}
-		this.masaTotal = masaTotal;
-		return true;
-	}
-	
-	public boolean lineaBitacora(String linea) {
-		if(linea == null || linea.isBlank()) {
-			return false;
-		}
-		this.bitacora[this.indiceBitacora] = linea; //Escribe la entrada en la linea correspondiente
-		indiceBitacora++; //Añade una nueva linea
-		return true;
+	protected boolean lineaBitacora(String linea) {
+		return bitacora.anadir(linea);
 	}
 	
 	public double calcularMasaTotal() {
@@ -158,7 +149,7 @@ public abstract class Mision {
 			if(this.cargas[i] == null) { //Si no hay carga, se salta la iteracion
 				continue;
 			}
-			masaTotal = masaTotal + this.cargas[i].getMasa(); //Se van sumando
+			masaTotal = masaTotal + this.cargas[i].getMasaEfectiva(); //Se van sumando
 		}
 		
 		return masaTotal;
@@ -167,19 +158,24 @@ public abstract class Mision {
 	//Metodos de seguridad
 	//1. La masa total de lanzamiento de la misión no supera la capacidad máxima de carga del cohete.
 	public boolean seguridadMasas() {
-		if(this.masaTotal > cohete.getCapacidadCargaMaxima()) {
-			lineaBitacora(LocalDate.now() + ": (Seguridad) Exceso de masa."); //Bitacora
+		if(this.calcularMasaTotal() > cohete.getCapacidadCargaMaxima()) {
+			lineaBitacora("(Seguridad) Exceso de masa."); //Bitacora
 			return false;
 		}
 		return true;
 	}
 	
 	//5. El cohete está disponible: no está en mantenimiento, ni retirado, ni asignado a otra misión activa (planificada, lista o lanzada).
+	//Durante la planificacion, el cohete debe estar DISPONIBLE. Con la mision lista, debe estar ASIGNADO.
 	public boolean seguridadCohete() {
-		if(this.cohete.getEstado() == EstadoCohete.DISPONIBLE) {
+		if(this.getEstado() == EstadoMision.planificada && this.cohete.getEstado() == EstadoCohete.DISPONIBLE) {
 			return true;
 		}
-		lineaBitacora(LocalDate.now() + ": (Seguridad) Cohete no disponible."); //Bitacora
+		if(this.getEstado() == EstadoMision.lista && this.cohete.getEstado() == EstadoCohete.ASIGNADO) {
+			return true;
+		}
+		
+		lineaBitacora("(Seguridad) Cohete no disponible."); //Bitacora
 		return false;
 	}
 	
@@ -193,11 +189,11 @@ public abstract class Mision {
 	}
 	
 	//Cambios de estado de la mision
-	public boolean misionLista(boolean seguridad) {
-		if(seguridad && this.getEstado() == EstadoMision.planificada) { //Solo una mision planificada y que cumpla las medidas de seguridad puede pasar a lista
-			lineaBitacora(LocalDate.now() + ": Cohete asignado."); //Bitacora
+	public boolean misionLista() {
+		if(this.getEstado() == EstadoMision.planificada && this.seguridadTotal()) { //Solo una mision planificada y que cumpla las medidas de seguridad puede pasar a lista
+			lineaBitacora("Cohete asignado."); //Bitacora
 			this.cohete.setEstado(EstadoCohete.ASIGNADO); //Cohete asignado
-			lineaBitacora(LocalDate.now() + ": Misión lista."); //Bitacora
+			lineaBitacora("Misión lista."); //Bitacora
 			return this.setEstado(EstadoMision.lista); //Mision lista
 		}
 		return false; //Fallo
@@ -205,21 +201,21 @@ public abstract class Mision {
 	
 	public boolean misionCancelada() {
 		if(this.getEstado() == EstadoMision.planificada) { //Una mision planificada puede ser cancelada
-			lineaBitacora(LocalDate.now() + ": Misión cancelada."); //Bitacora
+			lineaBitacora("Misión cancelada."); //Bitacora
 			return this.setEstado(EstadoMision.cancelada); //Mision cancelada
 		}
 		if(this.getEstado() == EstadoMision.lista) { //Una mision lista puede ser cancelada
-			lineaBitacora(LocalDate.now() + ": Cohete disponible."); //Bitacora
+			lineaBitacora("Cohete disponible."); //Bitacora
 			this.cohete.setEstado(EstadoCohete.DISPONIBLE); //Cohete disponible
-			lineaBitacora(LocalDate.now() + ": Misión cancelada."); //Bitacora
+			lineaBitacora("Misión cancelada."); //Bitacora
 			return this.setEstado(EstadoMision.cancelada); //Mision cancelada
 		}
 		return false; //Fallo
 	}
 	
 	public boolean misionLanzada() {
-		if(this.getEstado() == EstadoMision.lista) { //Solo una mision lista puede ser lanzada
-			lineaBitacora(LocalDate.now() + ": Misión lanzada."); //Bitacora
+		if(this.getEstado() == EstadoMision.lista && this.seguridadTotal()) { //Solo una mision lista y que cumpla las medidas de seguridad puede ser lanzada
+			lineaBitacora("Misión lanzada."); //Bitacora
 			return this.setEstado(EstadoMision.lanzada); //Mision lanzada
 		}
 		return false; //Fallo
@@ -227,12 +223,12 @@ public abstract class Mision {
 	
 	public boolean misionCompletada() {
 		if(this.getEstado() == EstadoMision.lanzada) { //Solo una miion lanzada puede ser completada
-			lineaBitacora(LocalDate.now() + ": Misión completada."); //Bitacora
+			lineaBitacora("Misión completada."); //Bitacora
 			if(this.cohete.isReutilizable()) {
-				lineaBitacora(LocalDate.now() + ": Cohete disponible."); //Bitacora
+				lineaBitacora("Cohete disponible."); //Bitacora
 				this.cohete.setEstado(EstadoCohete.DISPONIBLE); //Como el cohete es reutilizable, lo ponemos disponible.
 			} else {
-				lineaBitacora(LocalDate.now() + ": Cohete retirado."); //Bitacora
+				lineaBitacora("Cohete retirado."); //Bitacora
 				this.cohete.setEstado(EstadoCohete.RETIRADO); //Como el cohete no es reutilizable, lo retiramos.
 			}
 			
