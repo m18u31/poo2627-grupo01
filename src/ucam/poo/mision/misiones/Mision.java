@@ -8,7 +8,7 @@ import ucam.poo.mision.flota.*;
 
 public abstract class Mision {
 	//Atributos
-	private String codigo;
+	private final String codigo;
 	private String nombre;
 	private TipoMision tipo;
 	private String fechaLanzamiento;
@@ -21,7 +21,7 @@ public abstract class Mision {
 	
 	//Constructor
 	protected Mision(String nombre, TipoMision tipo, String fechaLanzamiento, Cohete cohete, CargaUtil[] cargas) {
-		this.setCodigo();
+		this.codigo = PREFIJO_CODIGO + numCodigo;
 		numCodigo++;
 		this.nombre = nombre;
 		this.tipo = tipo;
@@ -70,10 +70,6 @@ public abstract class Mision {
 	}
 	
 	//Setters
-	private void setCodigo() {
-		this.codigo = PREFIJO_CODIGO + numCodigo;
-	}
-	
 	public boolean setNombre(String nombre) {
 		if(this.getEstado() != EstadoMision.planificada) { //Solo se permiten los cambio durante la planificacion de la mision
 			return false;
