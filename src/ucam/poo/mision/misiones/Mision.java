@@ -277,7 +277,7 @@ public abstract class Mision {
     	}
     	
     	Mision temporal = (Mision) otro;
-        return this.codigo == temporal.codigo;
+        return this.codigo.equals(temporal.codigo);
     }
     @Override
     public int hashCode() {
