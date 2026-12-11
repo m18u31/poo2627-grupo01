@@ -2,18 +2,28 @@ package ucam.poo.mision.tripulacion;
 
 public class AstronautaInvitado extends Tripulante{
 
-	public AstronautaInvitado(String nombre, String apellido1, String apellido2, int anyoNacimiento, Especialidad especialidad,
-			String[] necesidades, Tripulante[] incompatibles, Tripulante[] preferentes, int horasVuelo) {
-		super(nombre, apellido1, apellido2, anyoNacimiento, especialidad, necesidades, incompatibles, preferentes, horasVuelo);
-		// TODO Auto-generated constructor stub
+	private String entidad;
+	public AstronautaInvitado(String nombre, String apellido1, String apellido2,String nacionalidad, int anyoNacimiento, Especialidad especialidad,
+			String[] necesidades, Tripulante[] incompatibles, Tripulante[] preferentes, int horasVuelo, String entidad) {
+		super(nombre, apellido1, apellido2,nacionalidad, anyoNacimiento, especialidad, necesidades, incompatibles, preferentes, horasVuelo);
+		this.entidad = entidad;
+		
 	}
 
 	public int getExperienciaComputable() {
-		// TODO Auto-generated method stub
+		
 		return getHorasVuelo();
 	}
 	
+	public void setEntidad( String entidad) {
+		
+		this.entidad = entidad;
+		
+	}
 	
+	public String getEntidad() {
+		return entidad;
+	}
 	
 
 }

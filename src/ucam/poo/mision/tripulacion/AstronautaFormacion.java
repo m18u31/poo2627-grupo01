@@ -4,17 +4,17 @@ public class AstronautaFormacion extends Tripulante {
 	
 	private int horasSimulador;
 
-	public AstronautaFormacion(String nombre, String apellido1, String apellido2, int anyoNacimiento, Especialidad especialidad,
+	public AstronautaFormacion(String nombre, String apellido1, String apellido2, String nacionalidad, int anyoNacimiento, Especialidad especialidad,
 			String[] necesidades, Tripulante[] incompatibles, Tripulante[] preferentes, int horasVuelo, int horasSimulador) {
 		
-		super(nombre, apellido1, apellido2, anyoNacimiento, especialidad, necesidades, incompatibles, preferentes, horasVuelo);
+		super(nombre, apellido1, apellido2,nacionalidad, anyoNacimiento, especialidad, necesidades, incompatibles, preferentes, horasVuelo);
 		this.horasSimulador = horasSimulador;
-		// TODO Auto-generated constructor stub
+		
 	}
 
 	public int getExperienciaComputable() {
-		// TODO Auto-generated method stub
-		return getHorasVuelo() + (getHorasSimulador() * 100);
+		
+		return getHorasVuelo() + (getHorasSimulador() / 2);
 	}
 		
 

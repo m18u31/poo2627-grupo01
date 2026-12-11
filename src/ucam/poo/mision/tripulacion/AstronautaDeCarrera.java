@@ -4,11 +4,11 @@ public class AstronautaDeCarrera extends Tripulante {
 	private int misionesCompletadas;
 	
 	
-	public AstronautaDeCarrera(String nombre, String apellido1, String apellido2, int anyoNacimiento, Especialidad especialidad,
+	public AstronautaDeCarrera(String nombre, String apellido1, String apellido2, String nacionalidad, int anyoNacimiento, Especialidad especialidad,
 			String[] necesidades, Tripulante[] incompatibles, Tripulante[] preferentes, int horasVuelo, int misionesCompletadas) {
-		super(nombre, apellido1, apellido2, anyoNacimiento, especialidad, necesidades, incompatibles, preferentes, horasVuelo);
+		super(nombre, apellido1, apellido2, nacionalidad, anyoNacimiento, especialidad, necesidades, incompatibles, preferentes, horasVuelo);
 		this.misionesCompletadas = misionesCompletadas;
-		// TODO Auto-generated constructor stub
+		
 	}
 
 	
@@ -19,7 +19,7 @@ public class AstronautaDeCarrera extends Tripulante {
 
 	@Override
 	public int getExperienciaComputable() {
-		// TODO Auto-generated method stub
+		
 		return getHorasVuelo() + (getMisionesCompletadas() * 100);
 	}
 
