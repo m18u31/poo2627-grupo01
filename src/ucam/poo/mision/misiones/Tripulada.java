@@ -16,12 +16,12 @@ public class Tripulada extends Mision {
 	
 	//Calculo de masas propio sobrescrito con @Override
 	@Override
-	public double calcularMasaTotal() {
-		return super.calcularMasaTotal() + calculaNumAstronautas(tripulacion) * 120;
+	protected double calcularMasaTotal() {
+		return super.calcularMasaTotal() + calculaNumAstronautas() * 120;
 	}
 	
 	//Calcular el numero de astronautas asignados a la mision
-	public int calculaNumAstronautas(Tripulante[] tripulacion) {
+	private int calculaNumAstronautas() {
 		if(tripulacion == null) {
 			return 0;
 		}
@@ -49,12 +49,12 @@ public class Tripulada extends Mision {
 	
 	//Metodos de seguridad
 	//2. En una misión tripulada, el número de astronautas no supera las plazas del cohete.
-	public boolean seguridadAforo() {
+	private boolean seguridadAforo() {
 		if(this.tripulacion == null) {
 			lineaBitacora("(Seguridad) Tripulación no asignada."); //Bitacora
 			return false;
 		}
-		if(this.calculaNumAstronautas(this.tripulacion) > this.getCohete().getPlazas()) {
+		if(this.calculaNumAstronautas() > this.getCohete().getPlazas()) {
 			lineaBitacora("(Seguridad) Exceso de tripulación."); //Bitacora
 			return false;
 		}
@@ -62,7 +62,7 @@ public class Tripulada extends Mision {
 	}
 	
 	//3. Toda misión tripulada incluye al menos un comandante y un piloto.
-	public boolean seguridadComPil() {
+	private boolean seguridadComPil() {
 		if(this.tripulacion == null) {
 			return false;
 		}
@@ -88,7 +88,7 @@ public class Tripulada extends Mision {
 	}
 	
 	//4. No viajan juntos dos astronautas incompatibles.
-	public boolean seguridadIncompatibles() {
+	private boolean seguridadIncompatibles() {
 		if(this.tripulacion == null) {
 			return false;
 		}
@@ -109,7 +109,7 @@ public class Tripulada extends Mision {
 		return true;
 	}
 	
-	public Tripulante[] listarIncompatibles() {
+	private Tripulante[] listarIncompatibles() {
 		if(this.tripulacion == null) {
 			return null;
 		}
@@ -133,7 +133,7 @@ public class Tripulada extends Mision {
 		return incompatibles;
 	}
 	
-	public int contarIncompatibles() {
+	private int contarIncompatibles() {
 		if(this.tripulacion == null) {
 			return 0;
 		}
@@ -149,7 +149,7 @@ public class Tripulada extends Mision {
 	}
 	
 	//6. Toda misión tripulada incluye al menos un médico.
-	public boolean seguridadMedico() {
+	private boolean seguridadMedico() {
 		if(this.tripulacion == null) {
 			return false;
 		}
@@ -173,14 +173,17 @@ public class Tripulada extends Mision {
 	
 	//Comprobacion propia de todo sobrescrita con @Override
 	@Override
-	public boolean seguridadTotal() {
-		//A lo comprobado en Mision, le añadimos tres sistemas de seguridad propios de Tripulada
+	protected boolean seguridadTotal() {
+		//A lo comprobado en Mision, le añadimos cuatro sistemas de seguridad propios de Tripulada
 		if(super.seguridadTotal() && seguridadAforo() && seguridadComPil() && seguridadIncompatibles() && seguridadMedico()) {
 			return true;
 		}
 		
 		return false;
 	}
+	
+	@Override
+    public String toString() {
+		return super.toString() + " - Tripulantes: " + calculaNumAstronautas();
+    }
 }
-
-

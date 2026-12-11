@@ -20,6 +20,10 @@ public class NoTripulada extends Mision {
 	
 	//Setters
 	public boolean setCentroControl(String centroControl) {
+		if(this.getEstado() != EstadoMision.planificada) { //Solo se permiten los cambio durante la planificacion de la mision
+			return false;
+		}
+		
 		if(centroControl == null || centroControl.isBlank()) {
 			return false;
 		}
@@ -28,4 +32,8 @@ public class NoTripulada extends Mision {
 		return true;
 	}
 	
+    @Override
+    public String toString() {
+    	return super.toString() + " - Centro de control: " + centroControl;
+    }
 }

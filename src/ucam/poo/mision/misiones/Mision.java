@@ -2,6 +2,7 @@ package ucam.poo.mision.misiones;
 
 //Importar paquetes necesarios del proyecto o externos
 import java.util.List;
+import java.util.Objects;
 
 import ucam.poo.mision.flota.*;
 
@@ -19,7 +20,7 @@ public abstract class Mision {
 	private static int numCodigo=0;
 	
 	//Constructor
-	public Mision(String nombre, TipoMision tipo, String fechaLanzamiento, Cohete cohete, CargaUtil[] cargas) {
+	protected Mision(String nombre, TipoMision tipo, String fechaLanzamiento, Cohete cohete, CargaUtil[] cargas) {
 		this.setCodigo();
 		numCodigo++;
 		this.nombre = nombre;
@@ -74,6 +75,10 @@ public abstract class Mision {
 	}
 	
 	public boolean setNombre(String nombre) {
+		if(this.getEstado() != EstadoMision.planificada) { //Solo se permiten los cambio durante la planificacion de la mision
+			return false;
+		}
+		
 		if(nombre != null && !nombre.isBlank()) {
 			this.nombre = nombre;
 			return true;
@@ -83,6 +88,10 @@ public abstract class Mision {
 	}
 	
 	public boolean setTipo(TipoMision tipo) {
+		if(this.getEstado() != EstadoMision.planificada) { //Solo se permiten los cambio durante la planificacion de la mision
+			return false;
+		}
+		
 		if(tipo != null) { //!tipo.isBlank() daria error porque "" no esta en la enum
 			this.tipo = tipo;
 			return true;
@@ -92,6 +101,10 @@ public abstract class Mision {
 	}
 	
 	public boolean setFechaLanzamiento(String fechaLanzamiento) {
+		if(this.getEstado() != EstadoMision.planificada) { //Solo se permiten los cambio durante la planificacion de la mision
+			return false;
+		}
+		
 		if(fechaLanzamiento != null && !fechaLanzamiento.isBlank()) {
 			this.fechaLanzamiento = fechaLanzamiento;
 			return true;
@@ -139,7 +152,23 @@ public abstract class Mision {
 		return bitacora.anadir(linea);
 	}
 	
-	public double calcularMasaTotal() {
+	//Calcular el numero de cargas asignadas a la mision
+	public int calculaNumCargas() {
+		if(cargas == null) {
+			return 0;
+		}
+		
+		int i, contador=0;
+		for(i=0; i<cargas.length; i++){ //Recorremos y sumamos
+			if(cargas[i] == null) {
+				continue;
+			}
+			contador++;
+		}
+		return contador;
+	}
+	
+	protected double calcularMasaTotal() {
 		if(this.cargas == null) {
 			return 0.0;
 		}
@@ -157,7 +186,7 @@ public abstract class Mision {
 	
 	//Metodos de seguridad
 	//1. La masa total de lanzamiento de la misión no supera la capacidad máxima de carga del cohete.
-	public boolean seguridadMasas() {
+	private boolean seguridadMasas() {
 		if(this.calcularMasaTotal() > cohete.getCapacidadCargaMaxima()) {
 			lineaBitacora("(Seguridad) Exceso de masa."); //Bitacora
 			return false;
@@ -167,7 +196,7 @@ public abstract class Mision {
 	
 	//5. El cohete está disponible: no está en mantenimiento, ni retirado, ni asignado a otra misión activa (planificada, lista o lanzada).
 	//Durante la planificacion, el cohete debe estar DISPONIBLE. Con la mision lista, debe estar ASIGNADO.
-	public boolean seguridadCohete() {
+	private boolean seguridadCohete() {
 		if(this.getEstado() == EstadoMision.planificada && this.cohete.getEstado() == EstadoCohete.DISPONIBLE) {
 			return true;
 		}
@@ -180,7 +209,7 @@ public abstract class Mision {
 	}
 	
 	//Comprobacion de todo
-	public boolean seguridadTotal() {
+	protected boolean seguridadTotal() {
 		if(seguridadMasas() && seguridadCohete()) {
 			return true;
 		}
@@ -237,4 +266,33 @@ public abstract class Mision {
 		return false; //Fallo
 	}
 	
+    // Dos misiones son la misma si tienen el mismo codigo
+    @Override
+    public boolean equals(Object otro) {
+    	if(this == otro) {
+    		return true;
+    	}
+    	if(otro == null || this.getClass() != otro.getClass()) {
+    		return false;
+    	}
+    	
+    	Mision temporal = (Mision) otro;
+        return this.codigo == temporal.codigo;
+    }
+    @Override
+    public int hashCode() {
+    	return Objects.hash(this.codigo);
+    }
+    
+    @Override
+    public String toString() {
+        String texto = "Misión [" + codigo + "] " + nombre
+        		+ " - Tipo: " + tipo
+        		+ " - Fecha: " + fechaLanzamiento
+        		+ " - Estado: " + estado
+        		+ " - Cohete: " + (cohete != null ? cohete.getCodigo() : "no asignado")
+        		+ " - Cargas: " + calculaNumCargas()
+        		+ " - Masa total: " + getMasaTotal() + " kg";
+        return texto;
+    }
 }
