@@ -6,6 +6,14 @@ import ucam.poo.mision.tripulacion.*;
 
 public class DemoConsola {
 	
+	//Metodo para imprimir la bitacora de una mision
+	public static void imprimirBitacora(Mision mision) {
+		System.out.println("Bitacora de la mision " + mision.getCodigo() + ":");
+		for (String entrada : mision.getBitacora()) {
+			System.out.println(entrada);
+		}
+	}
+	
 	//Metodo para generar listas de astronautas
 	public static Tripulante[] listasAstronautas(int opcion) {
 		AstronautaDeCarrera astronauta1 = new AstronautaDeCarrera("Pedro","Duque","España", null, 1990,Tripulante.Especialidad.COMANDANTE,new String[] {"Insulina"},null,null,250,2);
@@ -76,10 +84,7 @@ public class DemoConsola {
 		System.out.println("3) Aceptando mision " + rocky1.getCodigo() + ": " + rocky1.misionLista());
 		System.out.println("4) Cancelando mision " + rocky1.getCodigo() + ": " + rocky1.misionCancelada());
 		
-		System.out.println("Bitacora de la mision:");
-		for (String entrada : rocky1.getBitacora()) {
-		    System.out.println(entrada);
-		}
+		imprimirBitacora(rocky1);
 		
 		//MISION 2
 		System.out.println("-----MISION 2-----");
@@ -88,10 +93,7 @@ public class DemoConsola {
 		
 		System.out.println("1) Aceptando mision " + rocky2.getCodigo() + ": " + rocky2.misionLista());
 		
-		System.out.println("Bitacora de la mision:");
-		for (String entrada : rocky2.getBitacora()) {
-		    System.out.println(entrada);
-		}
+		imprimirBitacora(rocky2);
 		
 		//MISION 3
 		System.out.println("-----MISION 3-----");
@@ -106,10 +108,7 @@ public class DemoConsola {
 		System.out.println("4) Lanzando mision " + rocky3.getCodigo() + ": " + rocky3.misionLanzada());
 		System.out.println("4) Completando mision " + rocky3.getCodigo() + ": " + rocky3.misionCompletada());
 		
-		System.out.println("Bitacora de la mision:");
-		for (String entrada : rocky3.getBitacora()) {
-		    System.out.println(entrada);
-		}
+		imprimirBitacora(rocky3);
 		
 		//MISION 4
 		System.out.println("-----MISION 4-----");
@@ -118,10 +117,7 @@ public class DemoConsola {
 		
 		System.out.println("1) Aceptando mision " + rocky4.getCodigo() + ": " + rocky4.misionLista());
 		
-		System.out.println("Bitacora de la mision:");
-		for (String entrada : rocky4.getBitacora()) {
-		    System.out.println(entrada);
-		}
+		imprimirBitacora(rocky4);
 		
 		//MISION 5
 		System.out.println("-----MISION 5-----");
@@ -132,10 +128,7 @@ public class DemoConsola {
 		System.out.println("2) Lanzando mision " + rocky5.getCodigo() + ": " + rocky5.misionLanzada());
 		System.out.println("3) Completando mision " + rocky5.getCodigo() + ": " + rocky5.misionCompletada());
 		
-		System.out.println("Bitacora de la mision:");
-		for (String entrada : rocky5.getBitacora()) {
-		    System.out.println(entrada);
-		}
+		imprimirBitacora(rocky5);
 		
 		//MISION 6
 		System.out.println("-----MISION 6-----");
@@ -146,9 +139,6 @@ public class DemoConsola {
 		System.out.println("2) Lanzando mision " + rocky6.getCodigo() + ": " + rocky6.misionLanzada());
 		System.out.println("3) Completando mision " + rocky6.getCodigo() + ": " + rocky6.misionCompletada());
 		
-		System.out.println("Bitacora de la mision:");
-		for (String entrada : rocky6.getBitacora()) {
-		    System.out.println(entrada);
-		}
+		imprimirBitacora(rocky6);
 	}
 }
