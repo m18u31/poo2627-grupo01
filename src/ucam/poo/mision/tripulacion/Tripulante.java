@@ -119,7 +119,9 @@ public abstract class Tripulante {
 
 
 	public String[] getNecesidades() {
+		if (necesidades != null)
 		return necesidades.clone();// Si devolvemos el array sin compiarlo, desde fuera se podrían cambiar sus elementos.
+		else return null;
 	}
 
 
@@ -133,7 +135,9 @@ public abstract class Tripulante {
 
 
 	public Tripulante[] getIncompatibles() {
+		if (incompatibles != null)
 		return incompatibles.clone();
+		else return null;
 	}
 
 
