@@ -6,6 +6,10 @@ public class Satelite extends CargaUtil {
     public Satelite(String nombre, double masa, double combustibleManiobra) {
         super(nombre, masa);
         
+        if (!validarCombustible(combustibleManiobra)) {
+            throw new IllegalArgumentException("Combustible no válido: " + combustibleManiobra);
+        }
+        
         this.combustibleManiobra = combustibleManiobra;
     }
 

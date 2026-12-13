@@ -11,6 +11,13 @@ public abstract class CargaUtil {
     private double masa;
 
     protected CargaUtil(String nombre, double masa) {
+    	
+    	if (!validarTexto(nombre)) {
+            throw new IllegalArgumentException("El nombre no puede estar vacío");
+        }
+        if (!validarMasa(masa)) {
+            throw new IllegalArgumentException("La masa debe ser positiva: " + masa);
+        }
         
     	numIdentificador++;
         this.identificador = "CAR-" + numIdentificador;

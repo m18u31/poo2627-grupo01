@@ -7,6 +7,13 @@ public class Sonda extends CargaUtil {
     public Sonda(String nombre, double masa, double combustibleTrayectoria, String destino) {
         super(nombre, masa);
         
+        if (!validarCombustible(combustibleTrayectoria)) {
+            throw new IllegalArgumentException("Combustible no válido: " + combustibleTrayectoria);
+        }
+        if (!validarTexto(destino)) {
+            throw new IllegalArgumentException("El destino no puede estar vacío");
+        }
+        
         this.combustibleTrayectoria = combustibleTrayectoria;
         this.destino = destino;
     }
