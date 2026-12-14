@@ -215,6 +215,12 @@ public abstract class Tripulante {
 		return this.id;
 	}
 	
+	public static boolean validaTripulante(Object obj) {
+		
+		if (obj instanceof Tripulante && obj != null) return true;
+		return false;
+	}
+	
 	
 	@Override
 	
@@ -251,8 +257,10 @@ public abstract class Tripulante {
 		this.anyoNacimiento = anyoNacimiento;
 		this.especialidad = especialidad;
 		this.necesidades = necesidades;
-		this.incompatibles = incompatibles;
-		this.preferentes = preferentes;
+		if (validaTripulante(incompatibles))this.incompatibles = incompatibles;
+		else this.incompatibles = new HashSet<>();
+		if (validaTripulante(preferentes))this.preferentes = preferentes;
+		else this.preferentes = new HashSet<>();
 		this.horasVuelo = horasVuelo;
 		this.id = prefijoId + numId++;
 		
