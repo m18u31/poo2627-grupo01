@@ -5,6 +5,10 @@ public class Rover extends CargaUtil {
 
     public Rover(String nombre, double masa, double baterias) {
         super(nombre, masa);
+        
+        if (!validarBaterias(baterias)) {
+            throw new IllegalArgumentException("Baterías no válidas: " + baterias);
+        }
 
         this.baterias = baterias;
     }

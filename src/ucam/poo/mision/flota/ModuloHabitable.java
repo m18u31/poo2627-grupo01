@@ -8,6 +8,10 @@ public class ModuloHabitable extends CargaUtil {
     public ModuloHabitable(String nombre, double masa, int plazas) {
         super(nombre, masa);
         
+        if (!validarPlazas(plazas)) {
+            throw new IllegalArgumentException("Plazas no válidas: " + plazas);
+        }
+        
         this.plazas = plazas;
     }
 

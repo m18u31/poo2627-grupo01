@@ -15,6 +15,16 @@ public class Cohete {
 	
 	public Cohete(String modelo, double capacidadCargaMaxima, int plazas, boolean reutilizable) {
         
+		if (!validarTexto(modelo)) {
+		    throw new IllegalArgumentException("El modelo no puede estar vacío");
+		}
+		if (!validarCapacidad(capacidadCargaMaxima)) {
+		    throw new IllegalArgumentException("Capacidad no válida: " + capacidadCargaMaxima);
+		}
+		if (!validarPlazas(plazas)) {
+		    throw new IllegalArgumentException("Plazas no válidas: " + plazas);
+		}
+		
 		numCodigo++;
         this.codigo = "COH-" + numCodigo;
         
