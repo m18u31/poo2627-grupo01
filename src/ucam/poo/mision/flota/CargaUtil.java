@@ -2,14 +2,18 @@ package ucam.poo.mision.flota;
 
 import java.util.Objects;
 
+//Carga útil que viaja en una misión, cada tipo calcula su masa efectiva
 public abstract class CargaUtil {
 	
+	// Contador para generar los identificadores
 	private static int numIdentificador = 0;
 	
+	// Atributos
 	private final String identificador;
     private String nombre;
     private double masa;
 
+    // Crea una carga con identificador automático, lanza IllegalArgumentException si el nombre o la masa no son válidos
     protected CargaUtil(String nombre, double masa) {
     	
     	if (!validarTexto(nombre)) {
@@ -27,22 +31,27 @@ public abstract class CargaUtil {
     }
 
 
+    // Comprueba que el texto no es null ni está vacío
     protected static boolean validarTexto(String texto) {
         return texto != null && !texto.isBlank();
     }
 
+    // Comprueba que la masa es positiva y finita
     protected static boolean validarMasa(double masa) {
         return masa > 0 && Double.isFinite(masa);
     }
     
+    // Devuelve el identificador
     public String getIdentificador() {
         return identificador;
     }
 
+    // Devuelve el nombre
     public String getNombre() {
         return nombre;
     }
     
+    // Cambia el nombre si es válido
     public boolean setNombre(String nombre) {
         if (validarTexto(nombre)) {
             this.nombre = nombre;
@@ -51,10 +60,12 @@ public abstract class CargaUtil {
         return false;
     }
 
+    // Devuelve la masa sin añadidos
     public double getMasa() {
         return masa;
     }
 
+    // Cambia la masa si es válida
     public boolean setMasa(double masa) {
         if (validarMasa(masa)) {
             this.masa = masa;
@@ -63,9 +74,16 @@ public abstract class CargaUtil {
         return false;
     }
 
-    public abstract double getMasaEfectiva();
+    // Calcula la masa efectiva: la masa más lo que añade cada tipo de carga
+    public final double getMasaEfectiva() {
+    	return masa + getMasaAdicional();
+    }
+    
+    // Devuelve lo que cada tipo de carga suma a su masa (combustible, baterías...)
+    protected abstract double getMasaAdicional();
 
     @Override
+    // Dos cargas son iguales si tienen el mismo identificador
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
@@ -74,11 +92,13 @@ public abstract class CargaUtil {
     }
 
     @Override
+    // Código hash a partir del identificador
     public int hashCode() {
         return Objects.hash(identificador);
     }
 
     @Override
+    // Texto con los datos de la carga
     public String toString() {
         return "Carga [" + identificador + "] " + nombre + " - Masa: " + masa + " kg";
     }

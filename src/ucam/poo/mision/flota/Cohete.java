@@ -2,10 +2,13 @@ package ucam.poo.mision.flota;
 
 import java.util.Objects;
 
+//Cohete de la agencia, guarda su capacidad, plazas y estado y solo permite cambios de estado válidos
 public class Cohete {
 	
+	// Contador para generar los códigos
 	private static int numCodigo = 0;
 	
+	// Atributos
 	private final String codigo;
 	private String modelo;
 	private double capacidadCargaMaxima;
@@ -13,6 +16,7 @@ public class Cohete {
 	private boolean reutilizable;
 	private EstadoCohete estado;
 	
+	// Crea un cohete DISPONIBLE con código automático, lanza IllegalArgumentException si algún dato no es válido
 	public Cohete(String modelo, double capacidadCargaMaxima, int plazas, boolean reutilizable) {
         
 		if (!validarTexto(modelo)) {
@@ -36,7 +40,7 @@ public class Cohete {
 	}
 	
 
-	
+	// Comprobaciones de los datos
 	private static boolean validarTexto(String texto) {
         return texto != null && !texto.isBlank();
     }
@@ -49,6 +53,7 @@ public class Cohete {
         return plazas >= 0;
     } 
 	
+    // Getters y setters
 	public String getCodigo() {
 		return codigo;
 	}
@@ -101,18 +106,62 @@ public class Cohete {
 		return estado;
 	}
 
-	public boolean setEstado(EstadoCohete nuevoEstado) {
-        if (nuevoEstado == null) {
+	// Pasa de DISPONIBLE a ASIGNADO
+	public boolean asignar() {
+        if (estado != EstadoCohete.DISPONIBLE) {
             return false;
         }
-        if (this.estado == EstadoCohete.RETIRADO) {
+        estado = EstadoCohete.ASIGNADO;
+        return true;
+    }
+
+	// Pasa de ASIGNADO a DISPONIBLE (misión cancelada)
+	public boolean liberar() { 
+        if (estado != EstadoCohete.ASIGNADO) {
             return false;
         }
-        this.estado = nuevoEstado;
+        estado = EstadoCohete.DISPONIBLE;
+        return true;
+    }
+
+	// Cierra la misión: DISPONIBLE si es reutilizable, RETIRADO si no
+	public boolean completarMision() {
+        if (estado != EstadoCohete.ASIGNADO) {
+            return false;
+        }
+        estado = reutilizable ? EstadoCohete.DISPONIBLE : EstadoCohete.RETIRADO;
+        return true;
+    }
+
+	// Pasa de DISPONIBLE a MANTENIMIENTO
+	public boolean enviarAMantenimiento() {
+        if (estado != EstadoCohete.DISPONIBLE) {
+            return false;
+        }
+        estado = EstadoCohete.MANTENIMIENTO;
+        return true;
+    }
+
+	// Pasa de MANTENIMIENTO a DISPONIBLE
+	public boolean terminarMantenimiento() {
+        if (estado != EstadoCohete.MANTENIMIENTO) {
+            return false;
+        }
+        estado = EstadoCohete.DISPONIBLE;
+        return true;
+    }
+
+	// Retira el cohete si no está asignado a una misión
+	public boolean retirar() {
+        if (estado == EstadoCohete.ASIGNADO || estado == EstadoCohete.RETIRADO) {
+            return false;
+        }
+        estado = EstadoCohete.RETIRADO;
         return true;
     }
 
 	@Override
+	// Dos cohetes son iguales si tienen el mismo código
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
@@ -121,11 +170,13 @@ public class Cohete {
     }
 
     @Override
+    // Código hash a partir del código
     public int hashCode() {
         return Objects.hash(codigo);
     }
 
 	@Override
+	// Texto con los datos del cohete
 	public String toString() {
 		return "Cohete [" + codigo + "-" + modelo + "] Estado: " + estado + ", Capacidad: " + capacidadCargaMaxima + " Kg, Plazas: " + plazas;	
 		}

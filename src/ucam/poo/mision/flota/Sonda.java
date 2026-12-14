@@ -1,9 +1,13 @@
 package ucam.poo.mision.flota;
 
+//Sonda con destino: masa efectiva = masa + combustible de trayectoria
 public class Sonda extends CargaUtil {
+	
+	// Atributos
 	private double combustibleTrayectoria;
     private String destino;
 
+    // Crea la sonda; lanza IllegalArgumentException si algún dato no es válido
     public Sonda(String nombre, double masa, double combustibleTrayectoria, String destino) {
         super(nombre, masa);
         
@@ -18,10 +22,12 @@ public class Sonda extends CargaUtil {
         this.destino = destino;
     }
 
+    // Comprueba que el combustible no es negativo
     private static boolean validarCombustible(double combustible) {
         return combustible >= 0 && Double.isFinite(combustible);
     }
 
+    // Getters y setters
     public double getCombustibleTrayectoria() {
         return combustibleTrayectoria;
     }
@@ -47,11 +53,13 @@ public class Sonda extends CargaUtil {
     }
 
     @Override
-    public double getMasaEfectiva() {
-        return getMasa() + combustibleTrayectoria;
+    // Lo que suma la sonda: el combustible de trayectoria
+    protected double getMasaAdicional() {
+        return combustibleTrayectoria;
     }
 
     @Override
+    // Texto con los datos de la sonda
     public String toString() {
         return super.toString() + " [Sonda - Destino: " + destino + ", Combustible: " + combustibleTrayectoria + " kg, Efectiva: " + getMasaEfectiva() + " kg]";
     }
