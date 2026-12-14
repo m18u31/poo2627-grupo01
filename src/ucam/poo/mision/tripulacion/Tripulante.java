@@ -1,4 +1,6 @@
 package ucam.poo.mision.tripulacion;
+import java.util.*;
+
 
 import java.sql.Date;
 import java.time.LocalDate;
@@ -19,8 +21,11 @@ public abstract class Tripulante {
 	private int anyoNacimiento;
 	private Especialidad especialidad;
 	private String[] necesidades;
-	private Tripulante[] incompatibles;
-	private Tripulante[] preferentes;
+	private Set<Tripulante> incompatibles = new HashSet<>(); 
+	/*Utilizamos una colección con la interfaz Set 
+	a través de la clase HashSet. Nos poermite almacenar objetos que no se repiten. Sobreescribimos equals 
+	y hashcode para aplicar criterios de comparacion */
+	private Set<Tripulante> preferentes = new HashSet<>();
 	private int horasVuelo;
 	private final String prefijoId = "AST-";
 	private static int numId=0;
@@ -34,14 +39,10 @@ public abstract class Tripulante {
 	}
 
 
-
-
 	public void setNombre(String nombre) {
 		
 		if((nombre!=null)&&(!nombre.isEmpty()&&(!nombre.isBlank())))	this.nombre = nombre;
 	}
-
-
 
 
 	public String getApellido1() {
@@ -58,8 +59,7 @@ public abstract class Tripulante {
 		this.apellido1 = apellido1;
 	}
 
-
-
+	
 
 	public String getApellido2() {
 		if (apellido2 == null)return "";
@@ -74,6 +74,12 @@ public abstract class Tripulante {
 		if((apellido2!=null)&&(!apellido2.isEmpty())&&(!apellido2.isBlank()))
 			
 		this.apellido2 = apellido2;
+	}
+	
+	public String getApellidosNombre() {
+		
+		return this.getApellido1().trim()+this.getApellido2().trim()+this.getNombre().trim();
+		
 	}
 	
 	public String getNacionalidad() {
@@ -132,33 +138,40 @@ public abstract class Tripulante {
 	}
 
 
-
-
-	public Tripulante[] getIncompatibles() {
-		if (incompatibles != null)
-		return incompatibles.clone();
-		else return null;
+//para los getters de incompatibles y preferentes, se devuelve una copia como método de encapsulación.
+	public Set<Tripulante> getIncompatibles(){
+		
+		return Set.copyOf(incompatibles);
+		
+		
 	}
-
-
-
-
-	public void setIncompatibles(Tripulante[] incompatibles) {
-		this.incompatibles = incompatibles.clone();
+	
+	public Set<Tripulante> getPreferentes(){
+		
+		return Set.copyOf(preferentes);
 	}
-
-
-
-
-	public Tripulante[] getPreferentes() {
-		return preferentes.clone();
+	
+	public boolean anadirIncompatible(Tripulante tripulante) {
+		if (tripulante instanceof Tripulante) {
+		return incompatibles.add(tripulante);
+		} return false;
 	}
-
-
-
-
-	public void setPreferentes(Tripulante[] preferentes) {
-		this.preferentes = preferentes.clone();
+	
+	public boolean eliminarIncompatible(Tripulante tripulante) {
+		if (tripulante instanceof Tripulante) {
+		return incompatibles.remove(tripulante);
+		} return false;
+	}
+	
+	public boolean anadirPreferente(Tripulante tripulante) {
+		if (tripulante instanceof Tripulante) {
+		return preferentes.add(tripulante);
+		} return false;
+	}
+	public boolean eliminarPreferentes(Tripulante tripulante) {
+		if (tripulante instanceof Tripulante) {
+		return preferentes.remove(tripulante);
+		} return false;
 	}
 
 
@@ -229,7 +242,7 @@ public abstract class Tripulante {
 
 
 	public Tripulante(String nombre, String apellido1, String apellido2, String nacionalidad, int anyoNacimiento, Especialidad especialidad, String[] necesidades,
-			Tripulante[] incompatibles, Tripulante[] preferentes, int horasVuelo) {
+			Set<Tripulante> incompatibles, Set<Tripulante> preferentes, int horasVuelo) {
 		super();
 		this.nombre = nombre;
 		this.apellido1 = apellido1;
