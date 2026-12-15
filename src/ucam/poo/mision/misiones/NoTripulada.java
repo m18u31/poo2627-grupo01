@@ -1,5 +1,7 @@
 package ucam.poo.mision.misiones;
 
+import java.util.Set;
+
 //Importar paquetes necesarios del proyecto o externos
 import ucam.poo.mision.flota.*;
 
@@ -8,7 +10,7 @@ public class NoTripulada extends Mision {
 	private String centroControl;
 	
 	//Constructor
-	public NoTripulada(String nombre, TipoMision tipo, String fechaLanzamiento, Cohete cohete, CargaUtil[] cargas, String centroControl) {
+	public NoTripulada(String nombre, TipoMision tipo, String fechaLanzamiento, Cohete cohete, Set<CargaUtil> cargas, String centroControl) {
 		super(nombre, tipo, fechaLanzamiento, cohete, cargas);
 		this.setCentroControl(centroControl);
 	}

@@ -1,5 +1,7 @@
 package ucam.poo.mision.misiones;
 
+import java.util.Set;
+
 //Importar paquetes necesarios del proyecto o externos
 import ucam.poo.mision.flota.*;
 import ucam.poo.mision.tripulacion.*;
@@ -9,7 +11,7 @@ public class Tripulada extends Mision {
 	//Atributos
 	private Tripulante[] tripulacion;
 	
-	public Tripulada (String nombre, TipoMision tipo, String fechaLanzamiento, Cohete cohete, CargaUtil[] cargas, Tripulante[] tripulacion) {
+	public Tripulada (String nombre, TipoMision tipo, String fechaLanzamiento, Cohete cohete, Set<CargaUtil> cargas, Tripulante[] tripulacion) {
 		super(nombre, tipo, fechaLanzamiento, cohete, cargas);
 		this.asignarTripulacion(tripulacion);
 	}

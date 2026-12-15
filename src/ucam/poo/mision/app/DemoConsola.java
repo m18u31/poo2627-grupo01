@@ -1,5 +1,6 @@
 package ucam.poo.mision.app;
 
+import java.util.HashSet;
 import java.util.Set;
 
 import ucam.poo.mision.flota.*;
@@ -46,26 +47,41 @@ public class DemoConsola {
 	}
 	
 	//Metodo para generar listas de cargas
-	public static CargaUtil[] listasCargas(int opcion) {
+	public static Set<CargaUtil> listasCargas(int opcion) {
 		Satelite satelite = new Satelite("Satelite", 2623.0, 3469.0);
 		Sonda sonda = new Sonda("Sonda", 750.0, 104.0, "Luna");
 		ModuloHabitable moduloHabitable = new ModuloHabitable("Modulo Habitable N4", 1400.0, 4);
 		Rover rover = new Rover("Rover", 953.3, 71.7);
 		
+		Set<CargaUtil> cargasUtiles = new HashSet<>();
+		
 		switch (opcion) {
 			case 1: //Nada
 				return null;    
 			case 2: //Solo satelite
-		    	return new CargaUtil[] {satelite};
+		    	cargasUtiles.add(satelite);
+		    	return cargasUtiles;
 		    case 3: //Solo sonda
-		    	return new CargaUtil[] {sonda};
+		    	cargasUtiles.add(sonda);
+		    	return cargasUtiles;
 		    case 4: //Todo sin satelite
-		    	return new CargaUtil[] {sonda, moduloHabitable, rover};
+		    	cargasUtiles.add(sonda);
+		    	cargasUtiles.add(moduloHabitable);
+		    	cargasUtiles.add(rover);
+		    	return cargasUtiles;
 		    case 5: //Todo
-		    	return new CargaUtil[] {satelite, sonda, moduloHabitable, rover};
+		    	cargasUtiles.add(satelite);
+		    	cargasUtiles.add(sonda);
+		    	cargasUtiles.add(moduloHabitable);
+		    	cargasUtiles.add(rover);
+		    	return cargasUtiles;
 		}
 		//En caso de error en el switch, se devuelve el kit completo
-		return new CargaUtil[] {satelite, sonda, moduloHabitable, rover};
+		cargasUtiles.add(satelite);
+    	cargasUtiles.add(sonda);
+    	cargasUtiles.add(moduloHabitable);
+    	cargasUtiles.add(rover);
+    	return cargasUtiles;
 	}
 	
 	public static void main(String[] args) {

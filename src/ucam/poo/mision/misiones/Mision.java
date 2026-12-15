@@ -1,8 +1,11 @@
 package ucam.poo.mision.misiones;
 
+import java.util.ArrayList;
+import java.util.HashSet;
 //Importar paquetes necesarios del proyecto o externos
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 
 import ucam.poo.mision.flota.*;
 
@@ -13,23 +16,23 @@ public abstract class Mision {
 	private TipoMision tipo;
 	private String fechaLanzamiento;
 	private Cohete cohete;
-	private CargaUtil[] cargas;
+	private Set<CargaUtil> cargas = new HashSet<>();
 	private EstadoMision estado;
 	private final Bitacora bitacora = new Bitacora();
 	private static final String PREFIJO_CODIGO = "MIS-";
 	private static int numCodigo=0;
 	
 	//Constructor
-	protected Mision(String nombre, TipoMision tipo, String fechaLanzamiento, Cohete cohete, CargaUtil[] cargas) {
+	protected Mision(String nombre, TipoMision tipo, String fechaLanzamiento, Cohete cohete, Set<CargaUtil> cargas) {
 		this.codigo = PREFIJO_CODIGO + numCodigo;
 		numCodigo++;
-		this.nombre = nombre;
-		this.tipo = tipo;
-		this.fechaLanzamiento = fechaLanzamiento;
-		this.cohete = cohete; //Del paquete flota
-		this.cargas = cargas; //Del paquete flota
 		this.estado = EstadoMision.planificada;
 		lineaBitacora("Misión planificada."); //Primera linea
+		this.setNombre(nombre);
+		this.setTipo(tipo);
+		this.setFechaLanzamiento(fechaLanzamiento);
+		this.setCohete(cohete); //Del paquete flota
+		this.setCargas(cargas); //Del paquete flota
 	}
 	
 	//Getters
@@ -53,8 +56,9 @@ public abstract class Mision {
 		return this.cohete;
 	}
 	
-	public CargaUtil[] getCargas() {
-		return this.cargas;
+	public Set<CargaUtil> getCargas() {
+	    Set<CargaUtil> copia = new HashSet<>(this.cargas);
+    	return copia;
 	}
 	
 	public EstadoMision getEstado() {
@@ -122,17 +126,27 @@ public abstract class Mision {
 		}
 	}
 
-	public boolean setCargas(CargaUtil[] cargas) {
+	public boolean setCargas(Set<CargaUtil> cargas) {
 		if(this.getEstado() != EstadoMision.planificada) { //Solo se permiten los cambio durante la planificacion de la mision
 			return false;
 		}
 		
-		if(cargas != null) {
-			this.cargas = cargas;
+		
+		if(cargas == null) { //cargas == null significa "sin cargas", por lo tanto...
+			this.cargas = new HashSet<>(); //...guardamos un conjunto vacio y asi nunca es null
+			lineaBitacora("Misión sin cargas."); //Bitacora
 			return true;
-		} else {
-			return false;
 		}
+		
+		for(CargaUtil carga : cargas) { //Ninguna carga puede ser null
+			if(carga == null) {
+				return false;
+			}
+		}
+		
+		this.cargas = new HashSet<>(cargas); //Guardamos una copia
+		lineaBitacora("Cargas asignadas."); //Bitacora
+		return true;
 	}
 
 	private boolean setEstado(EstadoMision estado) {
@@ -150,33 +164,14 @@ public abstract class Mision {
 	
 	//Calcular el numero de cargas asignadas a la mision
 	public int calculaNumCargas() {
-		if(cargas == null) {
-			return 0;
-		}
-		
-		int i, contador=0;
-		for(i=0; i<cargas.length; i++){ //Recorremos y sumamos
-			if(cargas[i] == null) {
-				continue;
-			}
-			contador++;
-		}
-		return contador;
+		return cargas.size();
 	}
 	
 	protected double calcularMasaTotal() {
-		if(this.cargas == null) {
-			return 0.0;
-		}
-		int i;
 		double masaTotal=0;
-		for(i=0; i<this.cargas.length; i++) { //Recorremos las cargas
-			if(this.cargas[i] == null) { //Si no hay carga, se salta la iteracion
-				continue;
-			}
-			masaTotal = masaTotal + this.cargas[i].getMasaEfectiva(); //Se van sumando
+		for (CargaUtil carga : cargas) { //Recorremos las cargas
+		    masaTotal = masaTotal + carga.getMasaEfectiva(); //Se van sumando
 		}
-		
 		return masaTotal;
 	}
 	
