@@ -212,7 +212,7 @@ public abstract class Mision {
 	public boolean misionLista() {
 		if(this.getEstado() == EstadoMision.planificada && this.seguridadTotal()) { //Solo una mision planificada y que cumpla las medidas de seguridad puede pasar a lista
 			lineaBitacora("Cohete asignado."); //Bitacora
-			this.cohete.setEstado(EstadoCohete.ASIGNADO); //Cohete asignado
+			this.cohete.asignar(); //Cohete asignado
 			lineaBitacora("Misión lista."); //Bitacora
 			return this.setEstado(EstadoMision.lista); //Mision lista
 		}
@@ -226,7 +226,7 @@ public abstract class Mision {
 		}
 		if(this.getEstado() == EstadoMision.lista) { //Una mision lista puede ser cancelada
 			lineaBitacora("Cohete disponible."); //Bitacora
-			this.cohete.setEstado(EstadoCohete.DISPONIBLE); //Cohete disponible
+			this.cohete.liberar(); //Cohete disponible
 			lineaBitacora("Misión cancelada."); //Bitacora
 			return this.setEstado(EstadoMision.cancelada); //Mision cancelada
 		}
@@ -246,10 +246,10 @@ public abstract class Mision {
 			lineaBitacora("Misión completada."); //Bitacora
 			if(this.cohete.isReutilizable()) {
 				lineaBitacora("Cohete disponible."); //Bitacora
-				this.cohete.setEstado(EstadoCohete.DISPONIBLE); //Como el cohete es reutilizable, lo ponemos disponible.
+				this.cohete.completarMision(); //Como el cohete es reutilizable, se pondra disponible.
 			} else {
 				lineaBitacora("Cohete retirado."); //Bitacora
-				this.cohete.setEstado(EstadoCohete.RETIRADO); //Como el cohete no es reutilizable, lo retiramos.
+				this.cohete.completarMision(); //Como el cohete no es reutilizable, se retirará.
 			}
 			
 			return this.setEstado(EstadoMision.completada); //Mision completada
