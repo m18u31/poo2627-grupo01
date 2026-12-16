@@ -153,6 +153,7 @@ public abstract class Tripulante {
 	
 	public boolean anadirIncompatible(Tripulante tripulante) {
 		if (tripulante instanceof Tripulante) {
+			
 		return incompatibles.add(tripulante);
 		} return false;
 	}
@@ -215,20 +216,27 @@ public abstract class Tripulante {
 		return this.id;
 	}
 	
-	public static boolean validaTripulante(Object obj) {
+	public void reciprocoIncompatible (Set<Tripulante> incompatibles) {
 		
-		if (obj instanceof Tripulante && obj != null) return true;
-		return false;
+		for (Tripulante tripulante : incompatibles) {
+			
+			tripulante.anadirIncompatible(this);
+		}
+		
+		
 	}
+	
+		
 	
 	
 	@Override
 	
 	public boolean equals(Object obj) {
-		
 		if (this == obj) return true;
-		else return false;
-		
+		if (!(obj instanceof Tripulante))return false;
+		Tripulante tripulante = (Tripulante)obj;
+		return this.getId().equals(tripulante.getId());//se utiliza equals de la clase String
+				
 	}
 	@Override
 	public int hashCode() {
@@ -257,9 +265,11 @@ public abstract class Tripulante {
 		this.anyoNacimiento = anyoNacimiento;
 		this.especialidad = especialidad;
 		this.necesidades = necesidades;
-		if (validaTripulante(incompatibles))this.incompatibles = incompatibles;
+		if (incompatibles != null)
+			this.incompatibles.addAll(incompatibles);
 		else this.incompatibles = new HashSet<>();
-		if (validaTripulante(preferentes))this.preferentes = preferentes;
+		if (preferentes != null)
+			this.preferentes.addAll(preferentes);
 		else this.preferentes = new HashSet<>();
 		this.horasVuelo = horasVuelo;
 		this.id = prefijoId + numId++;
@@ -267,9 +277,6 @@ public abstract class Tripulante {
 		
 	}
 
-	
 
-
-	
 
 }
