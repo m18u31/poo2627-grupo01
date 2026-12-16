@@ -1,5 +1,6 @@
 package ucam.poo.mision.misiones;
 
+import java.util.HashSet;
 import java.util.Set;
 
 //Importar paquetes necesarios del proyecto o externos
@@ -9,9 +10,9 @@ import ucam.poo.mision.tripulacion.Tripulante.Especialidad;
 
 public class Tripulada extends Mision {
 	//Atributos
-	private Tripulante[] tripulacion;
+	private Set<Tripulante> tripulacion;
 	
-	public Tripulada (String nombre, TipoMision tipo, String fechaLanzamiento, Cohete cohete, Set<CargaUtil> cargas, Tripulante[] tripulacion) {
+	public Tripulada (String nombre, TipoMision tipo, String fechaLanzamiento, Cohete cohete, Set<CargaUtil> cargas, Set<Tripulante> tripulacion) {
 		super(nombre, tipo, fechaLanzamiento, cohete, cargas);
 		this.asignarTripulacion(tripulacion);
 	}
@@ -23,36 +24,37 @@ public class Tripulada extends Mision {
 	}
 	
 	//Calcular el numero de astronautas asignados a la mision
-	private int calculaNumAstronautas() {
-		if(tripulacion == null) {
-			return 0;
-		}
-		
-		int i, contador=0;
-		for(i=0; i<tripulacion.length; i++){ //Recorremos y sumamos
-			if(tripulacion[i] == null) {
-				continue;
-			}
-			contador++;
-		}
-		return contador;
+	public int calculaNumAstronautas() {
+		return tripulacion.size();
 	}
 	
 	//Asignacion de tripulacion
-	public boolean asignarTripulacion(Tripulante[] tripulacion) {
+	public boolean asignarTripulacion(Set<Tripulante> tripulacion) {
 		if(this.getEstado() != EstadoMision.planificada) { //Solo se permiten los cambio durante la planificacion de la mision
 			return false;
 		}
 		
-		this.tripulacion = tripulacion;
-		this.lineaBitacora("Tripulación asignada."); //Bitacora
+		if(tripulacion == null) { //tripulacion == null significa "sin tripulacion", por lo tanto...
+			this.tripulacion = new HashSet<>(); //...guardamos un conjunto vacio y asi nunca es null
+			lineaBitacora("Tripulación asignada."); //Bitacora
+			return true;
+		}
+		
+		for(Tripulante tripulante : tripulacion) { //Ningun tripulante puede ser null
+			if(tripulante == null) {
+				return false;
+			}
+		}
+		
+		this.tripulacion = new HashSet<>(tripulacion); //Guardamos una copia
+		lineaBitacora("Tripulación asignada."); //Bitacora
 		return true;
 	}
-	
+
 	//Metodos de seguridad
 	//2. En una misión tripulada, el número de astronautas no supera las plazas del cohete.
 	private boolean seguridadAforo() {
-		if(this.tripulacion == null) {
+		if(this.tripulacion.size() == 0) {
 			lineaBitacora("(Seguridad) Tripulación no asignada."); //Bitacora
 			return false;
 		}
@@ -65,19 +67,13 @@ public class Tripulada extends Mision {
 	
 	//3. Toda misión tripulada incluye al menos un comandante y un piloto.
 	private boolean seguridadComPil() {
-		if(this.tripulacion == null) {
-			return false;
-		}
+		int coms=0, pils=0;
 		
-		int i, coms=0, pils=0;
-		for(i=0; i<tripulacion.length; i++) {
-			if(tripulacion[i] == null) {
-				continue;
-			}
-			if(this.tripulacion[i].getEspecialidad() == Especialidad.COMANDANTE) {
+		for(Tripulante tripulante : tripulacion) {
+			if(tripulante.getEspecialidad() == Especialidad.COMANDANTE) {
 				coms++;
 			}
-			if(this.tripulacion[i].getEspecialidad() == Especialidad.PILOTO) {
+			if(tripulante.getEspecialidad() == Especialidad.PILOTO) {
 				pils++;
 			}
 		}
@@ -91,77 +87,40 @@ public class Tripulada extends Mision {
 	
 	//4. No viajan juntos dos astronautas incompatibles.
 	private boolean seguridadIncompatibles() {
-		if(this.tripulacion == null) {
-			return false;
-		}
-		
-		if(listarIncompatibles() == null) {
+		if(listarIncompatibles().size() == 0) {
 			return true;
 		}
 		
-		int i, j;
-		for(i=0; i<this.tripulacion.length; i++) {
-			for(j=0; j<listarIncompatibles().length; j++) {
-				if(tripulacion[i].equals(listarIncompatibles()[j])) {
+		for(Tripulante tripulante : tripulacion) {
+			for(Tripulante incompatible : tripulante.getIncompatibles()) {
+				if(tripulante.equals(incompatible)) {
 					lineaBitacora("(Seguridad) Existen incompatibilidades en la tripulación."); //Bitacora
 					return false;
 				}
 			}
 		}
+		
 		return true;
 	}
 	
-	private Tripulante[] listarIncompatibles() {
-		if(this.tripulacion == null) {
-			return null;
-		}
+	private Set<Tripulante> listarIncompatibles() {
+		Set<Tripulante> incompatibles = new HashSet<>();
 		
-		Tripulante[] incompatibles = new Tripulante[contarIncompatibles()];
-		int i, j, contador=0;
-		for(i=0; i<tripulacion.length; i++) {
-			if(tripulacion[i] == null || tripulacion[i].getIncompatibles() == null) {
-				continue;
-			}
-			
-			for(j=0; j<tripulacion[i].getIncompatibles().length; j++) {
-				if(tripulacion[i].getIncompatibles()[j] == null) {
-					continue;
-				}
-				incompatibles[contador] = tripulacion[i].getIncompatibles()[j];
-				contador++;
+		for(Tripulante tripulante : tripulacion) {
+			for(Tripulante incompatible : tripulante.getIncompatibles()) {
+				incompatibles.add(incompatible);
 			}
 		}
 		
 		return incompatibles;
 	}
 	
-	private int contarIncompatibles() {
-		if(this.tripulacion == null) {
-			return 0;
-		}
-		
-		int i, contador=0;
-		for(i=0; i<this.tripulacion.length; i++) {
-			if(tripulacion[i] == null || tripulacion[i].getIncompatibles() == null) {
-				continue;
-			}
-			contador = contador + tripulacion[i].getIncompatibles().length;
-		}
-		return contador;
-	}
-	
 	//6. Toda misión tripulada incluye al menos un médico.
 	private boolean seguridadMedico() {
-		if(this.tripulacion == null) {
-			return false;
-		}
-			
-		int i, medicos=0;
-		for(i=0; i<tripulacion.length; i++) {
-			if(tripulacion[i] == null) {
-				continue;
-			}
-			if(this.tripulacion[i].getEspecialidad() == Especialidad.MEDICO) {
+		int medicos=0;
+		
+		for(Tripulante tripulante : tripulacion) {
+			if(tripulante.getEspecialidad() == Especialidad.MEDICO) {
 				medicos++;
 			}
 		}

@@ -18,8 +18,8 @@ public class DemoConsola {
 	}
 	
 	//Metodo para generar listas de astronautas
-	public static Tripulante[] listasAstronautas(int opcion) {
-		AstronautaDeCarrera astronauta1 = new AstronautaDeCarrera("Pedro","Duque","España", null, 1990,Tripulante.Especialidad.COMANDANTE,new String[] {"Insulina"},null,null,250,2);
+	public static Set<Tripulante> listasAstronautas(int opcion) {
+		AstronautaDeCarrera astronauta1 = new AstronautaDeCarrera("Pedro","Duque","Duque", "España", 1990,Tripulante.Especialidad.COMANDANTE,new String[] {"Insulina"},null,null,250,2);
 		AstronautaDeCarrera astronauta2 = new AstronautaDeCarrera("Paco","Fernandez","Orihuela","México",1997,Tripulante.Especialidad.PILOTO,null,null,null,320,3);
 		AstronautaInvitado astronauta3 = new AstronautaInvitado("Isabel","García","Sánchez","Colombia",1990,Tripulante.Especialidad.PILOTO,new String[] {"Gafas","Vitamina D"},null,null,420, "ESA");
 		AstronautaFormacion astronauta4 = new AstronautaFormacion("Ana","Pascual","Riquelme","Argentina", 2002,Tripulante.Especialidad.INGENIERO,null,null,null,250,2);
@@ -30,20 +30,43 @@ public class DemoConsola {
 		AstronautaDeCarrera astronauta9 = new AstronautaDeCarrera("Daniel", "Serrano", "Gil","España", 1985,Tripulante.Especialidad.COMANDANTE,null, Set.of(astronauta3), Set.of(astronauta6),720, 8);
 		AstronautaInvitado astronauta10 = new AstronautaInvitado("Nerea", "Campos", "León","España", 1995, Tripulante.Especialidad.MEDICO, new String[] {"Vitamina D"}, null, Set.of(astronauta5),310, "ESA");
 		
+		Set<Tripulante> tripulantes = new HashSet<>();
+		
 		switch (opcion) {
 		    case 1: //Astronautas incompatibles
-		    	return new Tripulante[] {astronauta1,astronauta3,astronauta5};
+		    	tripulantes.add(astronauta1);
+		    	tripulantes.add(astronauta3);
+		    	tripulantes.add(astronauta5);
+		    	return tripulantes;
 		    case 2: //Falta piloto
-		    	return new Tripulante[] {astronauta1,astronauta4,astronauta6};
+		    	tripulantes.add(astronauta1);
+		    	tripulantes.add(astronauta4);
+		    	tripulantes.add(astronauta6);
+		    	return tripulantes;
 		    case 3: //Falta medico
-		    	return new Tripulante[] {astronauta1,astronauta2,astronauta3};
+		    	tripulantes.add(astronauta1);
+		    	tripulantes.add(astronauta2);
+		    	tripulantes.add(astronauta3);
+		    	return tripulantes;
 		    case 4: //Demasiados astronautas
-		    	return new Tripulante[] {astronauta1,astronauta2, astronauta3,astronauta4,astronauta6,astronauta10};
+		    	tripulantes.add(astronauta1);
+		    	tripulantes.add(astronauta2);
+		    	tripulantes.add(astronauta3);
+		    	tripulantes.add(astronauta4);
+		    	tripulantes.add(astronauta6);
+		    	tripulantes.add(astronauta10);
+		    	return tripulantes;
 		    case 5: //Grupo correcto
-		    	return new Tripulante[] {astronauta8,astronauta9,astronauta10};
+		    	tripulantes.add(astronauta8);
+		    	tripulantes.add(astronauta9);
+		    	tripulantes.add(astronauta10);
+		    	return tripulantes;
 		}
 		//En caso de error en el switch, se devuelve el grupo correcto
-		return new Tripulante[] {astronauta8,astronauta9,astronauta10};
+		tripulantes.add(astronauta8);
+    	tripulantes.add(astronauta9);
+    	tripulantes.add(astronauta10);
+    	return tripulantes;
 	}
 	
 	//Metodo para generar listas de cargas
