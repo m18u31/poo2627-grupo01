@@ -87,13 +87,9 @@ public class Tripulada extends Mision {
 	
 	//4. No viajan juntos dos astronautas incompatibles.
 	private boolean seguridadIncompatibles() {
-		if(listarIncompatibles().size() == 0) {
-			return true;
-		}
-		
 		for(Tripulante tripulante : tripulacion) {
 			for(Tripulante incompatible : tripulante.getIncompatibles()) {
-				if(tripulante.equals(incompatible)) {
+				if(tripulacion.contains(incompatible)) {
 					lineaBitacora("(Seguridad) Existen incompatibilidades en la tripulación."); //Bitacora
 					return false;
 				}
@@ -101,18 +97,6 @@ public class Tripulada extends Mision {
 		}
 		
 		return true;
-	}
-	
-	private Set<Tripulante> listarIncompatibles() {
-		Set<Tripulante> incompatibles = new HashSet<>();
-		
-		for(Tripulante tripulante : tripulacion) {
-			for(Tripulante incompatible : tripulante.getIncompatibles()) {
-				incompatibles.add(incompatible);
-			}
-		}
-		
-		return incompatibles;
 	}
 	
 	//6. Toda misión tripulada incluye al menos un médico.
