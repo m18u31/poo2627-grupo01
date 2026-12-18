@@ -147,7 +147,7 @@ public class DemoConsola {
 		System.out.println("Reasignando tripulacion a " + rocky3.getCodigo() + ": " + rocky3.asignarTripulacion(listasAstronautas(5)));
 		System.out.println("3) Aceptando mision " + rocky3.getCodigo() + ": " + rocky3.misionLista());
 		System.out.println("4) Lanzando mision " + rocky3.getCodigo() + ": " + rocky3.misionLanzada());
-		System.out.println("4) Completando mision " + rocky3.getCodigo() + ": " + rocky3.misionCompletada());
+		System.out.println("5) Completando mision " + rocky3.getCodigo() + ": " + rocky3.misionCompletada());
 		
 		imprimirBitacora(rocky3);
 		

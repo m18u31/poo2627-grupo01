@@ -132,7 +132,7 @@ public abstract class Mision {
 		
 		if(cohete != null) {
 			this.cohete = cohete;
-			lineaBitacora("Cohete asignado."); //Bitacora
+			lineaBitacora("Cohete seleccionado: " + cohete.getCodigo()); //Bitacora
 			return true;
 		} else {
 			return false;
