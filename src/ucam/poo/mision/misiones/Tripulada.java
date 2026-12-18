@@ -14,7 +14,9 @@ public class Tripulada extends Mision {
 	
 	public Tripulada (String nombre, TipoMision tipo, String fechaLanzamiento, Cohete cohete, Set<CargaUtil> cargas, Set<Tripulante> tripulacion) {
 		super(nombre, tipo, fechaLanzamiento, cohete, cargas);
-		this.asignarTripulacion(tripulacion);
+		if(!this.asignarTripulacion(tripulacion)) {
+			throw new IllegalArgumentException("La tripulación no puede contener tripulantes nulos.");
+		}
 	}
 	
 	//Calculo de masas propio sobrescrito con @Override

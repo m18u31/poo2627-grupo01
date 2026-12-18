@@ -12,7 +12,9 @@ public class NoTripulada extends Mision {
 	//Constructor
 	public NoTripulada(String nombre, TipoMision tipo, String fechaLanzamiento, Cohete cohete, Set<CargaUtil> cargas, String centroControl) {
 		super(nombre, tipo, fechaLanzamiento, cohete, cargas);
-		this.setCentroControl(centroControl);
+		if(!this.setCentroControl(centroControl)) {
+			throw new IllegalArgumentException("El centro de control no puede estar vacío.");
+		}
 	}
 	
 	//Getters

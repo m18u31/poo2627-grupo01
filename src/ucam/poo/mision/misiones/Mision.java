@@ -23,15 +23,28 @@ public abstract class Mision {
 	
 	//Constructor
 	protected Mision(String nombre, TipoMision tipo, String fechaLanzamiento, Cohete cohete, Set<CargaUtil> cargas) {
-		this.codigo = PREFIJO_CODIGO + numCodigo;
-		numCodigo++;
 		this.estado = EstadoMision.planificada;
 		lineaBitacora("Misión planificada."); //Primera linea
-		this.setNombre(nombre);
-		this.setTipo(tipo);
-		this.setFechaLanzamiento(fechaLanzamiento);
-		this.setCohete(cohete); //Del paquete flota
-		this.setCargas(cargas); //Del paquete flota
+		
+		if(!this.setNombre(nombre)) {
+			throw new IllegalArgumentException("El nombre de la misión no puede estar vacío.");
+		}
+		if(!this.setTipo(tipo)) {
+			throw new IllegalArgumentException("El tipo de misión no puede ser nulo.");
+		}
+		if(!this.setFechaLanzamiento(fechaLanzamiento)) {
+			throw new IllegalArgumentException("La fecha de lanzamiento no puede estar vacía.");
+		}
+		if(!this.setCohete(cohete)) { //Del paquete flota
+			throw new IllegalArgumentException("La misión debe tener un cohete asignado.");
+		}
+		if(!this.setCargas(cargas)) { //Del paquete flota
+			throw new IllegalArgumentException("Las cargas no pueden contener elementos nulos.");
+		}
+		
+		//Asignamos el codigo al final para no gastar ningun numero si la mision devuelve una excepcion
+		this.codigo = PREFIJO_CODIGO + numCodigo;
+		numCodigo++;
 	}
 	
 	//Getters
