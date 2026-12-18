@@ -10,6 +10,7 @@ import ucam.poo.mision.tripulacion.Tripulante.Especialidad;
 
 public class Tripulada extends Mision {
 	//Atributos
+	private static final double MASA_POR_ASTRONAUTA = 120.0;
 	private Set<Tripulante> tripulacion;
 	
 	public Tripulada (String nombre, TipoMision tipo, String fechaLanzamiento, Cohete cohete, Set<CargaUtil> cargas, Set<Tripulante> tripulacion) {
@@ -22,7 +23,7 @@ public class Tripulada extends Mision {
 	//Calculo de masas propio sobrescrito con @Override
 	@Override
 	protected double calcularMasaTotal() {
-		return super.calcularMasaTotal() + calculaNumAstronautas() * 120;
+		return super.calcularMasaTotal() + calculaNumAstronautas() * MASA_POR_ASTRONAUTA;
 	}
 	
 	//Calcular el numero de astronautas asignados a la mision
@@ -32,7 +33,7 @@ public class Tripulada extends Mision {
 	
 	//Asignacion de tripulacion
 	public boolean asignarTripulacion(Set<Tripulante> tripulacion) {
-		if(this.getEstado() != EstadoMision.planificada) { //Solo se permiten los cambio durante la planificacion de la mision
+		if(this.getEstado() != EstadoMision.PLANIFICADA) { //Solo se permiten los cambio durante la planificacion de la mision
 			return false;
 		}
 		

@@ -6,7 +6,7 @@ import java.util.Set;
 import ucam.poo.mision.flota.*;
 
 public class NoTripulada extends Mision {
-	//Atriburos
+	//Atributos
 	private String centroControl;
 	
 	//Constructor
@@ -24,7 +24,7 @@ public class NoTripulada extends Mision {
 	
 	//Setters
 	public boolean setCentroControl(String centroControl) {
-		if(this.getEstado() != EstadoMision.planificada) { //Solo se permiten los cambio durante la planificacion de la mision
+		if(this.getEstado() != EstadoMision.PLANIFICADA) { //Solo se permiten los cambios durante la planificacion de la mision
 			return false;
 		}
 		

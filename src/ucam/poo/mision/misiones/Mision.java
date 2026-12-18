@@ -23,7 +23,7 @@ public abstract class Mision {
 	
 	//Constructor
 	protected Mision(String nombre, TipoMision tipo, String fechaLanzamiento, Cohete cohete, Set<CargaUtil> cargas) {
-		this.estado = EstadoMision.planificada;
+		this.estado = EstadoMision.PLANIFICADA;
 		lineaBitacora("Misión planificada."); //Primera linea
 		
 		if(!this.setNombre(nombre)) {
@@ -87,7 +87,7 @@ public abstract class Mision {
 	
 	//Setters
 	public boolean setNombre(String nombre) {
-		if(this.getEstado() != EstadoMision.planificada) { //Solo se permiten los cambio durante la planificacion de la mision
+		if(this.getEstado() != EstadoMision.PLANIFICADA) { //Solo se permiten los cambio durante la planificacion de la mision
 			return false;
 		}
 		
@@ -100,7 +100,7 @@ public abstract class Mision {
 	}
 	
 	public boolean setTipo(TipoMision tipo) {
-		if(this.getEstado() != EstadoMision.planificada) { //Solo se permiten los cambio durante la planificacion de la mision
+		if(this.getEstado() != EstadoMision.PLANIFICADA) { //Solo se permiten los cambio durante la planificacion de la mision
 			return false;
 		}
 		
@@ -113,7 +113,7 @@ public abstract class Mision {
 	}
 	
 	public boolean setFechaLanzamiento(String fechaLanzamiento) {
-		if(this.getEstado() != EstadoMision.planificada) { //Solo se permiten los cambio durante la planificacion de la mision
+		if(this.getEstado() != EstadoMision.PLANIFICADA) { //Solo se permiten los cambio durante la planificacion de la mision
 			return false;
 		}
 		
@@ -126,12 +126,13 @@ public abstract class Mision {
 	}
 	
 	public boolean setCohete(Cohete cohete) {
-		if(this.getEstado() != EstadoMision.planificada) { //Solo se permiten los cambio durante la planificacion de la mision
+		if(this.getEstado() != EstadoMision.PLANIFICADA) { //Solo se permiten los cambio durante la planificacion de la mision
 			return false;
 		}
 		
 		if(cohete != null) {
 			this.cohete = cohete;
+			lineaBitacora("Cohete asignado."); //Bitacora
 			return true;
 		} else {
 			return false;
@@ -139,7 +140,7 @@ public abstract class Mision {
 	}
 
 	public boolean setCargas(Set<CargaUtil> cargas) {
-		if(this.getEstado() != EstadoMision.planificada) { //Solo se permiten los cambio durante la planificacion de la mision
+		if(this.getEstado() != EstadoMision.PLANIFICADA) { //Solo se permiten los cambio durante la planificacion de la mision
 			return false;
 		}
 		
@@ -200,10 +201,10 @@ public abstract class Mision {
 	//5. El cohete está disponible: no está en mantenimiento, ni retirado, ni asignado a otra misión activa (planificada, lista o lanzada).
 	//Durante la planificacion, el cohete debe estar DISPONIBLE. Con la mision lista, debe estar ASIGNADO.
 	private boolean seguridadCohete() {
-		if(this.getEstado() == EstadoMision.planificada && this.cohete.getEstado() == EstadoCohete.DISPONIBLE) {
+		if(this.getEstado() == EstadoMision.PLANIFICADA && this.cohete.getEstado() == EstadoCohete.DISPONIBLE) {
 			return true;
 		}
-		if(this.getEstado() == EstadoMision.lista && this.cohete.getEstado() == EstadoCohete.ASIGNADO) {
+		if(this.getEstado() == EstadoMision.LISTA && this.cohete.getEstado() == EstadoCohete.ASIGNADO) {
 			return true;
 		}
 		
@@ -222,7 +223,7 @@ public abstract class Mision {
 	
 	//Cambios de estado de la mision
 	public boolean misionLista() {
-		if(this.getEstado() != EstadoMision.planificada || !this.seguridadTotal()) { //Solo una mision planificada y que cumpla las medidas de seguridad puede pasar a lista
+		if(this.getEstado() != EstadoMision.PLANIFICADA || !this.seguridadTotal()) { //Solo una mision planificada y que cumpla las medidas de seguridad puede pasar a lista
 			return false; //Fallo
 		}
 		
@@ -233,16 +234,16 @@ public abstract class Mision {
 		
 		lineaBitacora("Cohete asignado."); //Bitacora
 		lineaBitacora("Misión lista."); //Bitacora
-		return this.setEstado(EstadoMision.lista); //Mision lista
+		return this.setEstado(EstadoMision.LISTA); //Mision lista
 	}
 	
 	public boolean misionCancelada() {
-		if(this.getEstado() == EstadoMision.planificada) { //Una mision planificada puede ser cancelada
+		if(this.getEstado() == EstadoMision.PLANIFICADA) { //Una mision planificada puede ser cancelada
 			lineaBitacora("Misión cancelada."); //Bitacora
-			return this.setEstado(EstadoMision.cancelada); //Mision cancelada
+			return this.setEstado(EstadoMision.CANCELADA); //Mision cancelada
 		}
 		
-		if(this.getEstado() == EstadoMision.lista) { //Una mision lista puede ser cancelada
+		if(this.getEstado() == EstadoMision.LISTA) { //Una mision lista puede ser cancelada
 			if(!this.cohete.liberar()) { //Intentamos liberar el cohete. Si no se puede...
 				lineaBitacora("(Error) No se ha podido liberar el cohete."); //... Bitacora...
 				return false; //...y no cancelamos la misión
@@ -250,22 +251,22 @@ public abstract class Mision {
 			
 			lineaBitacora("Cohete disponible."); //Bitacora
 			lineaBitacora("Misión cancelada."); //Bitacora
-			return this.setEstado(EstadoMision.cancelada); //Mision cancelada
+			return this.setEstado(EstadoMision.CANCELADA); //Mision cancelada
 		}
 		
 		return false; //Fallo
 	}
 	
 	public boolean misionLanzada() {
-		if(this.getEstado() == EstadoMision.lista && this.seguridadTotal()) { //Solo una mision lista y que cumpla las medidas de seguridad puede ser lanzada
+		if(this.getEstado() == EstadoMision.LISTA && this.seguridadTotal()) { //Solo una mision lista y que cumpla las medidas de seguridad puede ser lanzada
 			lineaBitacora("Misión lanzada."); //Bitacora
-			return this.setEstado(EstadoMision.lanzada); //Mision lanzada
+			return this.setEstado(EstadoMision.LANZADA); //Mision lanzada
 		}
 		return false; //Fallo
 	}
 	
 	public boolean misionCompletada() {
-		if(this.getEstado() != EstadoMision.lanzada) { //Solo una mision lanzada puede ser completada
+		if(this.getEstado() != EstadoMision.LANZADA) { //Solo una mision lanzada puede ser completada
 			return false; //Fallo
 		}
 		
@@ -281,7 +282,7 @@ public abstract class Mision {
 			lineaBitacora("Cohete retirado."); //Bitacora
 		}
 		
-		return this.setEstado(EstadoMision.completada); //Mision completada
+		return this.setEstado(EstadoMision.COMPLETADA); //Mision completada
 	}
 	
     // Dos misiones son la misma si tienen el mismo codigo

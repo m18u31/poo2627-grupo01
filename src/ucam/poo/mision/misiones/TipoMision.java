@@ -1,8 +1,8 @@
 package ucam.poo.mision.misiones;
 
 public enum TipoMision {
-	orbital,
-	estacion_espacial,
-	lunar,
-	marciana
+	ORBITAL,
+	ESTACION_ESPACIAL,
+	LUNAR,
+	MARCIANA
 }
