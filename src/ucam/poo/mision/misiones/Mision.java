@@ -222,13 +222,18 @@ public abstract class Mision {
 	
 	//Cambios de estado de la mision
 	public boolean misionLista() {
-		if(this.getEstado() == EstadoMision.planificada && this.seguridadTotal()) { //Solo una mision planificada y que cumpla las medidas de seguridad puede pasar a lista
-			lineaBitacora("Cohete asignado."); //Bitacora
-			this.cohete.asignar(); //Cohete asignado
-			lineaBitacora("Misión lista."); //Bitacora
-			return this.setEstado(EstadoMision.lista); //Mision lista
+		if(this.getEstado() != EstadoMision.planificada || !this.seguridadTotal()) { //Solo una mision planificada y que cumpla las medidas de seguridad puede pasar a lista
+			return false; //Fallo
 		}
-		return false; //Fallo
+		
+		if(!this.cohete.asignar()) { //Si el cohete no se puede asignar, la mision no pasa a lista
+			lineaBitacora("(Error) Cohete no asignado."); //Bitacora
+			return false; //Fallo
+		}
+		
+		lineaBitacora("Cohete asignado."); //Bitacora
+		lineaBitacora("Misión lista."); //Bitacora
+		return this.setEstado(EstadoMision.lista); //Mision lista
 	}
 	
 	public boolean misionCancelada() {
@@ -236,12 +241,18 @@ public abstract class Mision {
 			lineaBitacora("Misión cancelada."); //Bitacora
 			return this.setEstado(EstadoMision.cancelada); //Mision cancelada
 		}
+		
 		if(this.getEstado() == EstadoMision.lista) { //Una mision lista puede ser cancelada
+			if(!this.cohete.liberar()) { //Intentamos liberar el cohete. Si no se puede...
+				lineaBitacora("(Error) No se ha podido liberar el cohete."); //... Bitacora...
+				return false; //...y no cancelamos la misión
+			}
+			
 			lineaBitacora("Cohete disponible."); //Bitacora
-			this.cohete.liberar(); //Cohete disponible
 			lineaBitacora("Misión cancelada."); //Bitacora
 			return this.setEstado(EstadoMision.cancelada); //Mision cancelada
 		}
+		
 		return false; //Fallo
 	}
 	
@@ -254,19 +265,23 @@ public abstract class Mision {
 	}
 	
 	public boolean misionCompletada() {
-		if(this.getEstado() == EstadoMision.lanzada) { //Solo una miion lanzada puede ser completada
-			lineaBitacora("Misión completada."); //Bitacora
-			if(this.cohete.isReutilizable()) {
-				lineaBitacora("Cohete disponible."); //Bitacora
-				this.cohete.completarMision(); //Como el cohete es reutilizable, se pondra disponible.
-			} else {
-				lineaBitacora("Cohete retirado."); //Bitacora
-				this.cohete.completarMision(); //Como el cohete no es reutilizable, se retirará.
-			}
-			
-			return this.setEstado(EstadoMision.completada); //Mision completada
+		if(this.getEstado() != EstadoMision.lanzada) { //Solo una mision lanzada puede ser completada
+			return false; //Fallo
 		}
-		return false; //Fallo
+		
+		if(!this.cohete.completarMision()) { //Si el cohete es reutilizable, se pondra disponible, si no, se retirará.
+			lineaBitacora("(Error) Cohete no cerrado."); //Bitacora
+			return false; //Fallo
+		}
+		
+		lineaBitacora("Misión completada."); //Bitacora
+		if(this.cohete.getEstado() == EstadoCohete.DISPONIBLE) {
+			lineaBitacora("Cohete disponible."); //Bitacora
+		} else {
+			lineaBitacora("Cohete retirado."); //Bitacora
+		}
+		
+		return this.setEstado(EstadoMision.completada); //Mision completada
 	}
 	
     // Dos misiones son la misma si tienen el mismo codigo
