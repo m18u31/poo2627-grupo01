@@ -1,9 +1,10 @@
 package ucam.poo.mision.flota;
 
 import java.util.Objects;
+import ucam.poo.mision.comun.Identificable;
 
 //Cohete de la agencia, guarda su capacidad, plazas y estado y solo permite cambios de estado válidos
-public class Cohete {
+public class Cohete implements Identificable {
 	
 	// Contador para generar los códigos
 	private static int numCodigo = 0;
@@ -54,6 +55,7 @@ public class Cohete {
     } 
 	
     // Getters y setters
+    @Override
 	public String getCodigo() {
 		return codigo;
 	}

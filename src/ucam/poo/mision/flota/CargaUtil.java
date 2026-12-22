@@ -1,9 +1,10 @@
 package ucam.poo.mision.flota;
 
 import java.util.Objects;
+import ucam.poo.mision.comun.Identificable;
 
 //Carga útil que viaja en una misión, cada tipo calcula su masa efectiva
-public abstract class CargaUtil {
+public abstract class CargaUtil implements Identificable {
 	
 	// Contador para generar los identificadores
 	private static int numIdentificador = 0;
@@ -41,8 +42,9 @@ public abstract class CargaUtil {
         return masa > 0 && Double.isFinite(masa);
     }
     
-    // Devuelve el identificador
-    public String getIdentificador() {
+    // Devuelve el codigo de la carga
+    @Override
+    public String getCodigo() {
         return identificador;
     }
 
