@@ -7,9 +7,22 @@ import ucam.poo.mision.flota.*;
 import ucam.poo.mision.misiones.*;
 import ucam.poo.mision.tripulacion.*;
 
+/**
+ * Programa de demostración del Centro de Control de Misiones.
+ * <p>
+ * Crea cohetes, cargas y astronautas de ejemplo y recorre los casos válidos y los que deben fallar.
+ * <p>
+ * Después de cada misión muestra su bitácora.
+ * <p>
+ * Ninguna excepción llega al usuario sin tratar.
+ */
 public class DemoConsola {
 	
-	//Metodo para imprimir la bitacora de una mision
+	/**
+	 * Metodo para imprimir la bitacora de una mision.
+	 *
+	 * @param mision misión cuya bitácora se muestra
+	 */
 	public static void imprimirBitacora(Mision mision) {
 		System.out.println("Bitacora de la mision " + mision.getCodigo() + ":");
 		for (String entrada : mision.getBitacora()) {
@@ -18,9 +31,12 @@ public class DemoConsola {
 	}
 	
 	/**
-	 * Metodo que intenta cambiar el estado de una misión y gestiona las excepciones.
+	 * Metodo que intenta cambiar el estado de una misión e imprime el resultado.
+	 * <p>
+	 * Si la operación se rechaza, muestra la regla incumplida o el motivo.
+	 *
 	 * @param mision    misión sobre la que se actúa
-	 * @param operacion "listar", "lanzar", "completar" o "cancelar"
+	 * @param operacion operación que se intenta ("listar", "lanzar", "completar" o "cancelar")
 	 */
 	private static void intentar(Mision mision, String operacion) {
 	    try {
@@ -51,8 +67,9 @@ public class DemoConsola {
 	}
 	
 	/**
-	 * Metodo que intenta reasignar la tripulación de una misión tripulada y gestiona las excepciones.
-	 * @param mision misión tripulada
+	 * Metodo que intenta reasignar la tripulación de una misión tripulada e imprime el resultado con la nueva masa total.
+	 *
+	 * @param mision      misión tripulada
 	 * @param tripulacion nueva tripulación
 	 */
 	private static void reasignar(Tripulada mision, Set<Tripulante> tripulacion) {
@@ -66,7 +83,12 @@ public class DemoConsola {
 	    }
 	}
 	
-	//Metodo para generar listas de astronautas
+	/**
+	 * Metodo para generar Sets de astronautas de prueba.
+	 *
+	 * @param opcion elección de la tripulación
+	 * @return Set con los tripulantes de la opción elegida
+	 */
 	public static Set<Tripulante> listasAstronautas(int opcion) {
 		AstronautaDeCarrera astronauta1 = new AstronautaDeCarrera("Pedro","Duque","Duque", "España", 1990,Tripulante.Especialidad.COMANDANTE,new String[] {"Insulina"},null,null,250,2);
 		AstronautaDeCarrera astronauta2 = new AstronautaDeCarrera("Paco","Fernandez","Orihuela","México",1997,Tripulante.Especialidad.PILOTO,null,null,null,320,3);
@@ -118,7 +140,12 @@ public class DemoConsola {
     	return tripulantes;
 	}
 	
-	//Metodo para generar listas de cargas
+	/**
+	 * Metodo para generar Sets de cargas de prueba.
+	 *
+	 * @param opcion elección del lote
+	 * @return Set con las cargas de la opción elegida
+	 */
 	public static Set<CargaUtil> listasCargas(int opcion) {
 		Satelite satelite = new Satelite("Satelite", 2623.0, 3469.0);
 		Sonda sonda = new Sonda("Sonda", 750.0, 104.0, "Luna");
@@ -156,6 +183,12 @@ public class DemoConsola {
     	return cargasUtiles;
 	}
 	
+	/**
+	 * Punto de entrada de la demostración. Ejecuta todos los casos y captura cualquier error inesperado
+	 * para que no llegue al usuario sin tratar.
+	 *
+	 * @param args argumentos propios de main
+	 */
 	public static void main(String[] args) {
 		try {
 			ejecutarDemo();
