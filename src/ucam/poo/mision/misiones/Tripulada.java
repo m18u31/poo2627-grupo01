@@ -18,6 +18,11 @@ public class Tripulada extends Mision {
 		asignarTripulacion(tripulacion);
 	}
 	
+	public Set<Tripulante> getTripulacion() {
+	    Set<Tripulante> copia = new HashSet<>(this.tripulacion);
+    	return copia;
+	}
+	
 	//Calculo de masas propio sobrescrito con @Override
 	@Override
 	protected double calcularMasaTotal() {
