@@ -6,9 +6,10 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
+import ucam.poo.mision.comun.Identificable;
 import ucam.poo.mision.flota.*;
 
-public abstract class Mision {
+public abstract class Mision implements Identificable {
 	//Atributos
 	private final String codigo;
 	private String nombre;
@@ -39,6 +40,7 @@ public abstract class Mision {
 	}
 	
 	//Getters
+	@Override
 	public String getCodigo() {
 		return this.codigo;
 	}
