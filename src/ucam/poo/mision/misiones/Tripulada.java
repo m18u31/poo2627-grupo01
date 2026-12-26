@@ -15,9 +15,7 @@ public class Tripulada extends Mision {
 	
 	public Tripulada (String nombre, TipoMision tipo, String fechaLanzamiento, Cohete cohete, Set<CargaUtil> cargas, Set<Tripulante> tripulacion) {
 		super(nombre, tipo, fechaLanzamiento, cohete, cargas);
-		if(!this.asignarTripulacion(tripulacion)) {
-			throw new IllegalArgumentException("La tripulación no puede contener tripulantes nulos.");
-		}
+		asignarTripulacion(tripulacion);
 	}
 	
 	//Calculo de masas propio sobrescrito con @Override
@@ -32,44 +30,46 @@ public class Tripulada extends Mision {
 	}
 	
 	//Asignacion de tripulacion
-	public boolean asignarTripulacion(Set<Tripulante> tripulacion) {
-		if(this.getEstado() != EstadoMision.PLANIFICADA) { //Solo se permiten los cambio durante la planificacion de la mision
-			return false;
-		}
-		
-		if(tripulacion == null) { //tripulacion == null significa "sin tripulacion", por lo tanto...
-			this.tripulacion = new HashSet<>(); //...guardamos un conjunto vacio y asi nunca es null
-			lineaBitacora("Tripulación asignada."); //Bitacora
-			return true;
-		}
-		
-		for(Tripulante tripulante : tripulacion) { //Ningun tripulante puede ser null
+	public void asignarTripulacion(Set<Tripulante> tripulacion) {
+	    comprobarPlanificada("cambiar la tripulación de"); //Solo se permiten los cambio durante la planificacion de la mision
+	    
+	    if (tripulacion == null) { //tripulacion == null significa "sin tripulacion", por lo tanto...
+	    	this.tripulacion = new HashSet<>(); //...guardamos un conjunto vacio y asi nunca es null
+	    	lineaBitacora("Tripulación asignada."); //Bitacora
+			return;
+	    }
+	    
+	    for(Tripulante tripulante : tripulacion) { //Ningun tripulante puede ser null
 			if(tripulante == null) {
-				return false;
+				throw new IllegalArgumentException("La tripulación no puede contener tripulantes nulos.");
 			}
 		}
-		
-		this.tripulacion = new HashSet<>(tripulacion); //Guardamos una copia
+	    
+	    this.tripulacion = new HashSet<>(tripulacion); //Guardamos una copia
 		lineaBitacora("Tripulación asignada."); //Bitacora
-		return true;
-	}
-
-	//Metodos de seguridad
-	//2. En una misión tripulada, el número de astronautas no supera las plazas del cohete.
-	private boolean seguridadAforo() {
-		if(this.tripulacion.size() == 0) {
-			lineaBitacora("(Seguridad) Tripulación no asignada."); //Bitacora
-			return false;
-		}
-		if(this.calculaNumAstronautas() > this.getCohete().getPlazas()) {
-			lineaBitacora("(Seguridad) Exceso de tripulación."); //Bitacora
-			return false;
-		}
-		return true;
 	}
 	
-	//3. Toda misión tripulada incluye al menos un comandante y un piloto.
-	private boolean seguridadComPil() {
+	//Metodos de seguridad
+	
+	/**
+	 * Regla 2: En una misión tripulada, el número de astronautas no supera las plazas del cohete.
+	 * @throws ReglaSeguridadException si no hay tripulantes
+	 */
+	private void seguridadAforo() throws ReglaSeguridadException {
+	    if (this.tripulacion.size() == 0) {
+	        throw new ReglaSeguridadException(ReglaSeguridad.AFORO, "La misión tripulada no tiene tripulación.");
+	    }
+	    
+	    if (calculaNumAstronautas() > this.getCohete().getPlazas()) {
+	        throw new ReglaSeguridadException(ReglaSeguridad.AFORO, calculaNumAstronautas() + " astronautas para " + getCohete().getPlazas() + " plazas.");
+	    }
+	}
+	
+	/**
+	 * Regla 3: Toda misión tripulada incluye al menos un comandante y un piloto.
+	 * @throws ReglaSeguridadException si falta el comandante, el piloto o ambos
+	 */
+	private void seguridadComPil() throws ReglaSeguridadException {
 		int coms=0, pils=0;
 		
 		for(Tripulante tripulante : tripulacion) {
@@ -81,29 +81,36 @@ public class Tripulada extends Mision {
 			}
 		}
 		
-		if(coms>0 && pils>0) {
-			return true;
-		}
-		lineaBitacora("(Seguridad) Faltan comandantes o pilotos."); //Bitacora
-		return false;
+		if (coms == 0 && pils == 0) {
+	    	throw new ReglaSeguridadException(ReglaSeguridad.COMANDANTE_PILOTO, "La tripulación no tiene ni comandante ni piloto.");
+	    }
+	    if (coms == 0) {
+	    	throw new ReglaSeguridadException(ReglaSeguridad.COMANDANTE_PILOTO, "La tripulación no tiene comandante.");
+	    }
+	    if (pils == 0) {
+	        throw new ReglaSeguridadException(ReglaSeguridad.COMANDANTE_PILOTO, "La tripulación no tiene piloto.");
+	    }
 	}
 	
-	//4. No viajan juntos dos astronautas incompatibles.
-	private boolean seguridadIncompatibles() {
+	/**
+	 * Regla 4: no viajan juntos dos astronautas incompatibles.
+	 * @throws ReglaSeguridadException si los tripulantes son incompatibles
+	 */
+	private void seguridadIncompatibles() throws ReglaSeguridadException {
 		for(Tripulante tripulante : tripulacion) {
 			for(Tripulante incompatible : tripulante.getIncompatibles()) {
 				if(tripulacion.contains(incompatible)) {
-					lineaBitacora("(Seguridad) Existen incompatibilidades en la tripulación."); //Bitacora
-					return false;
-				}
+					throw new ReglaSeguridadException(ReglaSeguridad.INCOMPATIBLES, tripulante.getNombre() + " " + tripulante.getApellido1() + " y " + incompatible.getNombre() + " " + incompatible.getApellido1() + " son incompatibles.");
+	            }
 			}
 		}
-		
-		return true;
 	}
 	
-	//6. Toda misión tripulada incluye al menos un médico.
-	private boolean seguridadMedico() {
+	/**
+	 * Regla 6: Toda misión tripulada incluye al menos un médico.
+	 * @throws ReglaSeguridadException si falta el medico
+	 */
+	private void seguridadMedico() throws ReglaSeguridadException {
 		int medicos=0;
 		
 		for(Tripulante tripulante : tripulacion) {
@@ -112,22 +119,20 @@ public class Tripulada extends Mision {
 			}
 		}
 		
-		if(medicos>0) {
-			return true;
-		}
-		lineaBitacora("(Seguridad) Falta un medico."); //Bitacora
-		return false;
+		if (medicos == 0) {
+	        throw new ReglaSeguridadException(ReglaSeguridad.MEDICO, "La tripulación no tiene medico.");
+	    }
 	}
 	
 	//Comprobacion propia de todo sobrescrita con @Override
 	@Override
-	protected boolean seguridadTotal() {
+	protected void seguridadTotal() throws ReglaSeguridadException {
 		//A lo comprobado en Mision, le añadimos cuatro sistemas de seguridad propios de Tripulada
-		if(super.seguridadTotal() && seguridadAforo() && seguridadComPil() && seguridadIncompatibles() && seguridadMedico()) {
-			return true;
-		}
-		
-		return false;
+	    super.seguridadTotal(); // Reglas 1 y 5 (Comunes)
+	    seguridadAforo(); // Regla 2
+	    seguridadComPil(); // Regla 3
+	    seguridadIncompatibles(); // Regla 4
+	    seguridadMedico(); // Regla 6 (Variante A)
 	}
 	
 	@Override

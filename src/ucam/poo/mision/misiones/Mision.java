@@ -26,21 +26,12 @@ public abstract class Mision {
 		this.estado = EstadoMision.PLANIFICADA;
 		lineaBitacora("Misión planificada."); //Primera linea
 		
-		if(!this.setNombre(nombre)) {
-			throw new IllegalArgumentException("El nombre de la misión no puede estar vacío.");
-		}
-		if(!this.setTipo(tipo)) {
-			throw new IllegalArgumentException("El tipo de misión no puede ser nulo.");
-		}
-		if(!this.setFechaLanzamiento(fechaLanzamiento)) {
-			throw new IllegalArgumentException("La fecha de lanzamiento no puede estar vacía.");
-		}
-		if(!this.setCohete(cohete)) { //Del paquete flota
-			throw new IllegalArgumentException("La misión debe tener un cohete asignado.");
-		}
-		if(!this.setCargas(cargas)) { //Del paquete flota
-			throw new IllegalArgumentException("Las cargas no pueden contener elementos nulos.");
-		}
+		// Si algo falla, lanza IllegalArgumentException
+		setNombre(nombre);
+		setTipo(tipo);
+		setFechaLanzamiento(fechaLanzamiento);
+		setCohete(cohete);
+		setCargas(cargas);
 		
 		//Asignamos el codigo al final para no gastar ningun numero si la mision devuelve una excepcion
 		this.codigo = PREFIJO_CODIGO + numCodigo;
@@ -86,93 +77,103 @@ public abstract class Mision {
 	}
 	
 	//Setters
-	public boolean setNombre(String nombre) {
-		if(this.getEstado() != EstadoMision.PLANIFICADA) { //Solo se permiten los cambio durante la planificacion de la mision
-			return false;
-		}
-		
-		if(nombre != null && !nombre.isBlank()) {
-			this.nombre = nombre;
-			return true;
-		} else {
-			return false;
-		}
-	}
-	
-	public boolean setTipo(TipoMision tipo) {
-		if(this.getEstado() != EstadoMision.PLANIFICADA) { //Solo se permiten los cambio durante la planificacion de la mision
-			return false;
-		}
-		
-		if(tipo != null) { //!tipo.isBlank() daria error porque "" no esta en la enum
-			this.tipo = tipo;
-			return true;
-		} else {
-			return false;
-		}
-	}
-	
-	public boolean setFechaLanzamiento(String fechaLanzamiento) {
-		if(this.getEstado() != EstadoMision.PLANIFICADA) { //Solo se permiten los cambio durante la planificacion de la mision
-			return false;
-		}
-		
-		if(fechaLanzamiento != null && !fechaLanzamiento.isBlank()) {
-			this.fechaLanzamiento = fechaLanzamiento;
-			return true;
-		} else {
-			return false;
-		}
-	}
-	
-	public boolean setCohete(Cohete cohete) {
-		if(this.getEstado() != EstadoMision.PLANIFICADA) { //Solo se permiten los cambio durante la planificacion de la mision
-			return false;
-		}
-		
-		if(cohete != null) {
-			this.cohete = cohete;
-			lineaBitacora("Cohete seleccionado: " + cohete.getCodigo()); //Bitacora
-			return true;
-		} else {
-			return false;
-		}
-	}
 
-	public boolean setCargas(Set<CargaUtil> cargas) {
-		if(this.getEstado() != EstadoMision.PLANIFICADA) { //Solo se permiten los cambio durante la planificacion de la mision
-			return false;
+	/**
+	 * @param nombre nombre de la misión
+	 * @throws IllegalArgumentException si el nombre es null o está vacío
+	 */
+	public void setNombre(String nombre) {
+		comprobarPlanificada("cambiar el nombre de"); //Solo se permiten los cambio durante la planificacion de la mision
+		
+		if (nombre == null || nombre.isBlank()) {
+			throw new IllegalArgumentException("El nombre de la misión no puede estar vacío.");
 		}
 		
+		this.nombre = nombre;
+		this.lineaBitacora("Nombre de mision asignado."); //Bitacora
+	}
+	
+	/**
+	 * @param tipo tipo de la misión
+	 * @throws IllegalArgumentException si el tipo es null
+	 */
+	public void setTipo(TipoMision tipo) {
+		comprobarPlanificada("cambiar el tipo de"); //Solo se permiten los cambio durante la planificacion de la mision
+		
+		if (tipo == null) {
+			throw new IllegalArgumentException("El tipo de misión no puede ser nulo.");
+		}
+		
+		this.tipo = tipo;
+		this.lineaBitacora("Tipo de mision asignado."); //Bitacora
+	}
+	
+	/**
+	 * @param fechaLanzamiento fecha de lanzamiento de la misión
+	 * @throws IllegalArgumentException si la fecha de lanzamiento es null o está vacía
+	 */
+	public void setFechaLanzamiento(String fechaLanzamiento) {
+		comprobarPlanificada("cambiar la fecha de lanzamiento de"); //Solo se permiten los cambio durante la planificacion de la mision
+		
+		if (fechaLanzamiento == null || fechaLanzamiento.isBlank()) {
+			throw new IllegalArgumentException("La fecha de lanzamiento no puede estar vacía.");
+		}
+		
+		this.fechaLanzamiento = fechaLanzamiento;
+		this.lineaBitacora("Fecha de lanzamiento asignada."); //Bitacora
+	}
+	
+	/**
+	 * @param cohete cohete seleccionado para la misión
+	 * @throws IllegalArgumentException si el cohete es null
+	 */
+	public void setCohete(Cohete cohete) {
+		comprobarPlanificada("cambiar el cohete de"); //Solo se permiten los cambio durante la planificacion de la mision
+		
+		if (cohete == null) {
+			throw new IllegalArgumentException("La misión debe tener un cohete asignado.");
+		}
+		
+		this.cohete = cohete;
+		lineaBitacora("Cohete seleccionado: " + cohete.getCodigo()); //Bitacora
+	}
+	
+	/**
+	 * @param cargas cargas seleccionadas para la misión
+	 * @throws IllegalArgumentException si existen cargas nulas
+	 */
+	public void setCargas(Set<CargaUtil> cargas) {
+		comprobarPlanificada("cambiar las cargas de"); //Solo se permiten los cambio durante la planificacion de la mision
 		
 		if(cargas == null) { //cargas == null significa "sin cargas", por lo tanto...
 			this.cargas = new HashSet<>(); //...guardamos un conjunto vacio y asi nunca es null
 			lineaBitacora("Misión sin cargas."); //Bitacora
-			return true;
+			return;
 		}
 		
 		for(CargaUtil carga : cargas) { //Ninguna carga puede ser null
 			if(carga == null) {
-				return false;
+				throw new IllegalArgumentException("Las cargas no pueden contener elementos nulos.");
 			}
 		}
 		
 		this.cargas = new HashSet<>(cargas); //Guardamos una copia
 		lineaBitacora("Cargas asignadas."); //Bitacora
-		return true;
-	}
-
-	private boolean setEstado(EstadoMision estado) {
-		if(estado != null) { //!tipo.isBlank() daria error porque "" no esta en la enum
-			this.estado = estado;
-			return true;
-		} else {
-			return false;
-		}
 	}
 	
 	protected boolean lineaBitacora(String linea) {
 		return bitacora.anadir(linea);
+	}
+	
+	/**
+	 * Comprueba que la misión está planificada; si no, impide la operación.
+	 * @param operacion descripción de la operación, para el mensaje de error
+	 * @throws OperacionNoPermitidaException si la misión no está planificada
+	 */
+	protected void comprobarPlanificada(String operacion) {
+		if (this.getEstado() != EstadoMision.PLANIFICADA) {
+			throw new OperacionNoPermitidaException("No se puede " + operacion + " la misión " + this.getCodigo() + " en estado " + this.getEstado() + ".");
+		}
 	}
 	
 	//Calcular el numero de cargas asignadas a la mision
@@ -189,100 +190,128 @@ public abstract class Mision {
 	}
 	
 	//Metodos de seguridad
-	//1. La masa total de lanzamiento de la misión no supera la capacidad máxima de carga del cohete.
-	private boolean seguridadMasas() {
-		if(this.calcularMasaTotal() > cohete.getCapacidadCargaMaxima()) {
-			lineaBitacora("(Seguridad) Exceso de masa."); //Bitacora
-			return false;
+	
+	/** Regla 1: La masa total de lanzamiento de la misión no supera la capacidad máxima de carga del cohete. */
+	private void seguridadMasas() throws ReglaSeguridadException {
+		double masa = calcularMasaTotal();
+		if (masa > cohete.getCapacidadCargaMaxima()) {
+			throw new ReglaSeguridadException(ReglaSeguridad.MASA, "La masa total (" + masa + " kg) supera la capacidad del cohete " + cohete.getCodigo() + " (" + cohete.getCapacidadCargaMaxima() + " kg).");
 		}
-		return true;
 	}
 	
-	//5. El cohete está disponible: no está en mantenimiento, ni retirado, ni asignado a otra misión activa (planificada, lista o lanzada).
-	//Durante la planificacion, el cohete debe estar DISPONIBLE. Con la mision lista, debe estar ASIGNADO.
-	private boolean seguridadCohete() {
-		if(this.getEstado() == EstadoMision.PLANIFICADA && this.cohete.getEstado() == EstadoCohete.DISPONIBLE) {
-			return true;
-		}
-		if(this.getEstado() == EstadoMision.LISTA && this.cohete.getEstado() == EstadoCohete.ASIGNADO) {
-			return true;
-		}
-		
-		lineaBitacora("(Seguridad) Cohete no disponible."); //Bitacora
-		return false;
+	/** Regla 5: Durante la planificacion, el cohete debe estar DISPONIBLE. Con la mision lista, debe estar ASIGNADO. */
+	private void seguridadCohete() throws ReglaSeguridadException {
+		boolean correcto = (this.getEstado() == EstadoMision.PLANIFICADA && cohete.getEstado() == EstadoCohete.DISPONIBLE) || (this.getEstado() == EstadoMision.LISTA && cohete.getEstado() == EstadoCohete.ASIGNADO);
+		if (!correcto) {
+			throw new ReglaSeguridadException(ReglaSeguridad.COHETE, "El cohete " + cohete.getCodigo() + " no está disponible (estado: " + cohete.getEstado() + ").");
+	    }
 	}
-	
+
 	//Comprobacion de todo
-	protected boolean seguridadTotal() {
-		if(seguridadMasas() && seguridadCohete()) {
-			return true;
-		}
-		
-		return false;
+	
+	/**
+	 * Comprueba todas las reglas de seguridad de la misión.
+	 * @throws ReglaSeguridadException con la primera regla incumplida
+	 */
+	protected void seguridadTotal() throws ReglaSeguridadException {
+		seguridadMasas();
+		seguridadCohete();
 	}
 	
 	//Cambios de estado de la mision
-	public boolean misionLista() {
-		if(this.getEstado() != EstadoMision.PLANIFICADA || !this.seguridadTotal()) { //Solo una mision planificada y que cumpla las medidas de seguridad puede pasar a lista
-			return false; //Fallo
-		}
+	
+	/**
+	 * Pasa la misión de planificada a lista si cumple todas las reglas de seguridad.
+	 * @throws ReglaSeguridadException si incumple alguna regla (se anota en la bitácora)
+	 * @throws OperacionNoPermitidaException si la misión no está planificada
+	 */
+	public void misionLista() throws ReglaSeguridadException {
+		comprobarPlanificada("pasar a lista");
 		
-		if(!this.cohete.asignar()) { //Si el cohete no se puede asignar, la mision no pasa a lista
-			lineaBitacora("(Error) Cohete no asignado."); //Bitacora
-			return false; //Fallo
-		}
-		
-		lineaBitacora("Cohete asignado."); //Bitacora
-		lineaBitacora("Misión lista."); //Bitacora
-		return this.setEstado(EstadoMision.LISTA); //Mision lista
+	    try {
+	    	seguridadTotal();
+	        if (!cohete.asignar()) { //Si el cohete no se puede asignar, la mision no pasa a lista
+	            throw new ReglaSeguridadException(ReglaSeguridad.COHETE, "No se ha podido asignar el cohete " + cohete.getCodigo() + ".");
+	        }
+	    } catch (ReglaSeguridadException e) {
+	        lineaBitacora("(Seguridad) Rechazada por " + e.getRegla() + ": " + e.getMessage()); //Bitacora
+	        throw e; // La relanzamos
+	    }
+	    
+	    lineaBitacora("Cohete asignado."); //Bitacora
+	    lineaBitacora("Misión lista."); //Bitacora
+	    this.estado = EstadoMision.LISTA; //Mision lista
 	}
 	
-	public boolean misionCancelada() {
-		if(this.getEstado() == EstadoMision.PLANIFICADA) { //Una mision planificada puede ser cancelada
-			lineaBitacora("Misión cancelada."); //Bitacora
-			return this.setEstado(EstadoMision.CANCELADA); //Mision cancelada
-		}
-		
-		if(this.getEstado() == EstadoMision.LISTA) { //Una mision lista puede ser cancelada
-			if(!this.cohete.liberar()) { //Intentamos liberar el cohete. Si no se puede...
-				lineaBitacora("(Error) No se ha podido liberar el cohete."); //... Bitacora...
-				return false; //...y no cancelamos la misión
-			}
-			
-			lineaBitacora("Cohete disponible."); //Bitacora
-			lineaBitacora("Misión cancelada."); //Bitacora
-			return this.setEstado(EstadoMision.CANCELADA); //Mision cancelada
-		}
-		
-		return false; //Fallo
+	/**
+	 * Pasa la misión de lista a lanzada si cumple todas las reglas de seguridad.
+	 * @throws ReglaSeguridadException si incumple alguna regla (se anota en la bitácora)
+	 * @throws OperacionNoPermitidaException si la misión no está lista
+	 */
+	public void misionLanzada() throws ReglaSeguridadException {
+	    if (this.getEstado() != EstadoMision.LISTA) {
+	    	//Solo una mision lista y que cumpla las medidas de seguridad puede ser lanzada
+	        throw new OperacionNoPermitidaException("Solo una misión lista puede lanzarse (estado actual: " + this.getEstado() + ").");
+	    }
+	    
+	    try {
+	    	seguridadTotal();
+	    } catch (ReglaSeguridadException e) {
+	        lineaBitacora("(Seguridad) Lanzamiento abortado por " + e.getRegla() + ": " + e.getMessage()); //Bitacora
+	        throw e; //La relanzamos
+	    }
+	    
+	    lineaBitacora("Misión lanzada."); //Bitacora
+	    this.estado = EstadoMision.LANZADA; //Mision lanzada
 	}
 	
-	public boolean misionLanzada() {
-		if(this.getEstado() == EstadoMision.LISTA && this.seguridadTotal()) { //Solo una mision lista y que cumpla las medidas de seguridad puede ser lanzada
-			lineaBitacora("Misión lanzada."); //Bitacora
-			return this.setEstado(EstadoMision.LANZADA); //Mision lanzada
-		}
-		return false; //Fallo
-	}
-	
-	public boolean misionCompletada() {
-		if(this.getEstado() != EstadoMision.LANZADA) { //Solo una mision lanzada puede ser completada
-			return false; //Fallo
-		}
-		
-		if(!this.cohete.completarMision()) { //Si el cohete es reutilizable, se pondra disponible, si no, se retirará.
-			lineaBitacora("(Error) Cohete no cerrado."); //Bitacora
-			return false; //Fallo
-		}
-		
-		lineaBitacora("Misión completada."); //Bitacora
-		if(this.cohete.getEstado() == EstadoCohete.DISPONIBLE) {
+	public void misionCompletada() {
+	    if (this.getEstado() != EstadoMision.LANZADA) { //Solo una mision lanzada puede ser completada
+	        throw new OperacionNoPermitidaException("Solo una misión lanzada puede completarse (estado actual: " + this.getEstado() + ").");
+	    }
+	    
+	    if (!this.cohete.completarMision()) { //Si el cohete es reutilizable, se pondra disponible, si no, se retirará.
+	        throw new OperacionNoPermitidaException("El cohete " + cohete.getCodigo() + " no estaba asignado; no se puede cerrar la misión.");
+	    }
+	    
+	    lineaBitacora("Misión completada."); //Bitacora
+	    
+	    if(this.cohete.getEstado() == EstadoCohete.DISPONIBLE) {
 			lineaBitacora("Cohete disponible."); //Bitacora
 		} else {
 			lineaBitacora("Cohete retirado."); //Bitacora
 		}
-		
-		return this.setEstado(EstadoMision.COMPLETADA); //Mision completada
+	    
+	    this.estado = EstadoMision.COMPLETADA; //Mision completada
+	}
+	
+	/**
+	 * Cancela la misión. Solo se puede cancelar una misión planificada o lista.
+	 * Si estaba lista, el cohete vuelve a quedar disponible.
+	 * @throws OperacionNoPermitidaException si la misión no está planificada ni lista o si el cohete no se puede liberar
+	 */
+	public void misionCancelada() {
+	    if (this.getEstado() == EstadoMision.PLANIFICADA) { //Una mision planificada puede ser cancelada
+	        // El cohete todavía no está ASIGNADO, no hay que liberarlo
+	        lineaBitacora("Misión cancelada."); //Bitacora
+	        this.estado = EstadoMision.CANCELADA; //Mision cancelada
+	        return;
+	    }
+
+	    if (this.getEstado() == EstadoMision.LISTA) { //Una mision lista puede ser cancelada
+	        // El cohete está ASIGNADO a esta misión y hay que liberarlo
+	        if (!this.cohete.liberar()) { //Intentamos liberar el cohete. Si no se puede, excepcion
+	            throw new OperacionNoPermitidaException("No se ha podido liberar el cohete " + cohete.getCodigo() + " (estado: " + cohete.getEstado() + "); la misión no se cancela.");
+	        }
+	        
+	        lineaBitacora("Cohete disponible."); //Bitacora
+	        lineaBitacora("Misión cancelada."); //Bitacora
+	        this.estado = EstadoMision.CANCELADA; //Mision cancelada
+	        return;
+	    }
+
+	    // Si la mision esta LANZADA, COMPLETADA o CANCELADA: no se puede cancelar
+	    throw new OperacionNoPermitidaException("No se puede cancelar la misión " + this.getCodigo() + " en estado " + this.getEstado() + ".");
 	}
 	
     // Dos misiones son la misma si tienen el mismo codigo

@@ -17,6 +17,55 @@ public class DemoConsola {
 		}
 	}
 	
+	/**
+	 * Metodo que intenta cambiar el estado de una misión y gestiona las excepciones.
+	 * @param mision    misión sobre la que se actúa
+	 * @param operacion "listar", "lanzar", "completar" o "cancelar"
+	 */
+	private static void intentar(Mision mision, String operacion) {
+	    try {
+	        switch (operacion) {
+	            case "listar":
+	            	mision.misionLista();
+	            	break;
+	            case "lanzar":
+	            	mision.misionLanzada();
+	            	break;
+	            case "completar":
+	            	mision.misionCompletada();
+	            	break;
+	            case "cancelar":
+	            	mision.misionCancelada();
+	            	break;
+	            default:
+	                System.out.println("Operación desconocida: " + operacion);
+	                return;
+	        }
+	        System.out.println("OK: " + mision.getCodigo() + " -> " + mision.getEstado());
+	        
+	    } catch (ReglaSeguridadException e) {
+	        System.out.println("RECHAZADA [" + e.getRegla() + "]: " + e.getMessage());
+	    } catch (OperacionNoPermitidaException e) {
+	        System.out.println("NO PERMITIDO: " + e.getMessage());
+	    }
+	}
+	
+	/**
+	 * Metodo que intenta reasignar la tripulación de una misión tripulada y gestiona las excepciones.
+	 * @param mision misión tripulada
+	 * @param tripulacion nueva tripulación
+	 */
+	private static void reasignar(Tripulada mision, Set<Tripulante> tripulacion) {
+	    try {
+	        mision.asignarTripulacion(tripulacion);
+	        System.out.println("OK: tripulación reasignada en " + mision.getCodigo() + " (masa total: " + mision.getMasaTotal() + " kg)");
+	    } catch (OperacionNoPermitidaException e) {
+	        System.out.println("NO PERMITIDO: " + e.getMessage());
+	    } catch (IllegalArgumentException e) {
+	        System.out.println("DATOS INVÁLIDOS: " + e.getMessage());
+	    }
+	}
+	
 	//Metodo para generar listas de astronautas
 	public static Set<Tripulante> listasAstronautas(int opcion) {
 		AstronautaDeCarrera astronauta1 = new AstronautaDeCarrera("Pedro","Duque","Duque", "España", 1990,Tripulante.Especialidad.COMANDANTE,new String[] {"Insulina"},null,null,250,2);
@@ -108,78 +157,122 @@ public class DemoConsola {
 	}
 	
 	public static void main(String[] args) {
+		try {
+			ejecutarDemo();
+		} catch (Exception e) {
+			System.out.println("Error inesperado: " + e.getMessage());
+		}
+	}
+	
+	/** Ejecuta todos los casos de la demostración. */
+	private static void ejecutarDemo() {
 		
 		Cohete cohete1 = new Cohete("Delta IV", 1500.0, 3, false);
 		Cohete cohete2 = new Cohete("Atlas V", 5000.0, 3, false);
 		Cohete cohete3 = new Cohete("Starship", 11000.0, 4, true);
 		
-		//MISION 1
-		System.out.println("-----MISION 1-----");
 		
-		Tripulada rocky1 = new Tripulada ("Rocky I", TipoMision.ORBITAL, "2026-11-15", cohete1, listasCargas(1), listasAstronautas(1));
+		//MISION 0 con datos invalidos: el objeto no llega a crearse
+		//Se prueba al principio para evitar el try/catch en toda la prueba
+	    System.out.println("-----MISION 0-----");
+	    try {
+	        new NoTripulada("", TipoMision.ORBITAL, "2026-10-15", cohete3, null, "Robledo de Chavela");
+	    } catch (IllegalArgumentException e) {
+	        System.out.println("DATOS INVÁLIDOS: " + e.getMessage());
+	    }
+	    try {
+	        new Tripulada("Rocky VII", TipoMision.ORBITAL, "2026-10-15", null, null, listasAstronautas(5));
+	    } catch (IllegalArgumentException e) {
+	        System.out.println("DATOS INVÁLIDOS: " + e.getMessage());
+	    }
 		
-		System.out.println("1) Aceptando mision " + rocky1.getCodigo() + ": " + rocky1.misionLista());
-		System.out.println("Reasignando tripulacion a " + rocky1.getCodigo() + ": " + rocky1.asignarTripulacion(listasAstronautas(4)));
-		System.out.println("2) Aceptando mision " + rocky1.getCodigo() + ": " + rocky1.misionLista());
-		System.out.println("Reasignando tripulacion a " + rocky1.getCodigo() + ": " + rocky1.asignarTripulacion(listasAstronautas(5)));
-		System.out.println("3) Aceptando mision " + rocky1.getCodigo() + ": " + rocky1.misionLista());
-		System.out.println("4) Cancelando mision " + rocky1.getCodigo() + ": " + rocky1.misionCancelada());
 		
-		imprimirBitacora(rocky1);
-		
-		//MISION 2
-		System.out.println("-----MISION 2-----");
-		
-		Tripulada rocky2 = new Tripulada ("Rocky II", TipoMision.LUNAR, "2026-12-15", cohete1, listasCargas(4), listasAstronautas(2));
-		
-		System.out.println("1) Aceptando mision " + rocky2.getCodigo() + ": " + rocky2.misionLista());
-		
-		imprimirBitacora(rocky2);
-		
-		//MISION 3
-		System.out.println("-----MISION 3-----");
-		
-		Tripulada rocky3 = new Tripulada ("Rocky III", TipoMision.LUNAR, "2026-12-15", cohete2, listasCargas(4), listasAstronautas(2));
-		
-		System.out.println("1) Aceptando mision " + rocky3.getCodigo() + ": " + rocky3.misionLista());
-		System.out.println("Reasignando tripulacion a " + rocky3.getCodigo() + ": " + rocky3.asignarTripulacion(listasAstronautas(3)));
-		System.out.println("2) Aceptando mision " + rocky3.getCodigo() + ": " + rocky3.misionLista());
-		System.out.println("Reasignando tripulacion a " + rocky3.getCodigo() + ": " + rocky3.asignarTripulacion(listasAstronautas(5)));
-		System.out.println("3) Aceptando mision " + rocky3.getCodigo() + ": " + rocky3.misionLista());
-		System.out.println("4) Lanzando mision " + rocky3.getCodigo() + ": " + rocky3.misionLanzada());
-		System.out.println("5) Completando mision " + rocky3.getCodigo() + ": " + rocky3.misionCompletada());
-		
-		imprimirBitacora(rocky3);
-		
-		//MISION 4
-		System.out.println("-----MISION 4-----");
-		
-		Tripulada rocky4 = new Tripulada ("Rocky IV", TipoMision.ESTACION_ESPACIAL, "2027-01-15", cohete2, listasCargas(4), listasAstronautas(5));
-		
-		System.out.println("1) Aceptando mision " + rocky4.getCodigo() + ": " + rocky4.misionLista());
-		
-		imprimirBitacora(rocky4);
-		
-		//MISION 5
-		System.out.println("-----MISION 5-----");
-		
-		NoTripulada rocky5 = new NoTripulada ("Rocky V", TipoMision.MARCIANA, "2027-02-15", cohete3, listasCargas(5), "Robledo de Chavela");
-		
-		System.out.println("1) Aceptando mision " + rocky5.getCodigo() + ": " + rocky5.misionLista());
-		System.out.println("2) Lanzando mision " + rocky5.getCodigo() + ": " + rocky5.misionLanzada());
-		System.out.println("3) Completando mision " + rocky5.getCodigo() + ": " + rocky5.misionCompletada());
-		
-		imprimirBitacora(rocky5);
-		
-		//MISION 6
-		System.out.println("-----MISION 6-----");
-		
-		NoTripulada rocky6 = new NoTripulada ("Rocky VI", TipoMision.MARCIANA, "2027-03-15", cohete3, listasCargas(5), "Robledo de Chavela");
-		
-		System.out.println("1) Aceptando mision " + rocky6.getCodigo() + ": " + rocky6.misionLista());
-		System.out.println("2) Lanzando mision " + rocky6.getCodigo() + ": " + rocky6.misionLanzada());
-		System.out.println("3) Completando mision " + rocky6.getCodigo() + ": " + rocky6.misionCompletada());
-		
-		imprimirBitacora(rocky6);
+		//MISION 1:
+	    System.out.println("-----MISION 1-----");
+	    
+	    Tripulada rocky1 = new Tripulada("Rocky I", TipoMision.ORBITAL, "2026-11-15", cohete1, listasCargas(1), listasAstronautas(1));
+	    System.out.println("Masa total inicial: " + rocky1.getMasaTotal() + " kg");
+	    
+	    intentar(rocky1, "listar");                  // RECHAZADA: incompatibles
+	    reasignar(rocky1, listasAstronautas(4));
+	    
+	    intentar(rocky1, "listar");                  // RECHAZADA: aforo
+	    reasignar(rocky1, listasAstronautas(5));
+	    
+	    intentar(rocky1, "listar");                  // OK
+	    reasignar(rocky1, listasAstronautas(1));     // NO PERMITIDO: ya está lista
+	    
+	    intentar(rocky1, "cancelar");                // OK
+	    
+	    imprimirBitacora(rocky1);
+
+	    
+	    //MISION 2:
+	    System.out.println("-----MISION 2-----");
+	    
+	    Tripulada rocky2 = new Tripulada("Rocky II", TipoMision.LUNAR, "2026-12-15", cohete1, listasCargas(4), listasAstronautas(2));
+	    System.out.println("Masa total inicial: " + rocky2.getMasaTotal() + " kg");
+	    
+	    intentar(rocky2, "listar");                  // RECHAZADA: masa
+	    
+	    imprimirBitacora(rocky2);
+
+	    
+	    //MISION 3:
+	    System.out.println("-----MISION 3-----");
+	    
+	    Tripulada rocky3 = new Tripulada("Rocky III", TipoMision.LUNAR, "2026-12-15", cohete2, listasCargas(4), listasAstronautas(2));
+	    System.out.println("Masa total inicial: " + rocky3.getMasaTotal() + " kg");
+	    
+	    intentar(rocky3, "listar");                  // RECHAZADA: falta piloto
+	    reasignar(rocky3, listasAstronautas(3));
+	    
+	    intentar(rocky3, "listar");                  // RECHAZADA: falta médico (variante A)
+	    reasignar(rocky3, listasAstronautas(5));
+	    
+	    intentar(rocky3, "listar");                  // OK
+	    intentar(rocky3, "lanzar");                  // OK
+	    intentar(rocky3, "completar");               // OK: cohete no reutilizable -> retirado
+	    intentar(rocky3, "completar");               // NO PERMITIDO: ya completada
+	    
+	    imprimirBitacora(rocky3);
+
+	    
+	    //MISION 4:
+	    System.out.println("-----MISION 4-----");
+	    
+	    Tripulada rocky4 = new Tripulada("Rocky IV", TipoMision.ESTACION_ESPACIAL, "2027-01-15", cohete2, listasCargas(4), listasAstronautas(5));
+	    System.out.println("Masa total inicial: " + rocky4.getMasaTotal() + " kg");
+	    
+	    intentar(rocky4, "listar");                  // RECHAZADA: cohete retirado
+	    
+	    imprimirBitacora(rocky4);
+
+	    
+	    //MISION 5:
+	    System.out.println("-----MISION 5-----");
+	    
+	    NoTripulada rocky5 = new NoTripulada("Rocky V", TipoMision.MARCIANA, "2027-02-15", cohete3, listasCargas(5), "Robledo de Chavela");
+	    System.out.println("Masa total inicial: " + rocky5.getMasaTotal() + " kg");
+	    
+	    intentar(rocky5, "lanzar");                  // NO PERMITIDO: aún planificada
+	    intentar(rocky5, "listar");
+	    intentar(rocky5, "lanzar");
+	    intentar(rocky5, "completar");               // cohete reutilizable -> disponible
+	    
+	    imprimirBitacora(rocky5);
+
+	    
+	    //MISION 6:
+	    System.out.println("-----MISION 6-----");
+	    
+	    NoTripulada rocky6 = new NoTripulada("Rocky VI", TipoMision.MARCIANA, "2027-03-15", cohete3, listasCargas(5), "Robledo de Chavela");
+	    System.out.println("Masa total inicial: " + rocky6.getMasaTotal() + " kg");
+	    
+	    intentar(rocky6, "listar");
+	    intentar(rocky6, "lanzar");
+	    intentar(rocky6, "completar");
+	    
+	    imprimirBitacora(rocky6);
 	}
 }

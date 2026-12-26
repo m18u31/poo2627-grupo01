@@ -12,9 +12,7 @@ public class NoTripulada extends Mision {
 	//Constructor
 	public NoTripulada(String nombre, TipoMision tipo, String fechaLanzamiento, Cohete cohete, Set<CargaUtil> cargas, String centroControl) {
 		super(nombre, tipo, fechaLanzamiento, cohete, cargas);
-		if(!this.setCentroControl(centroControl)) {
-			throw new IllegalArgumentException("El centro de control no puede estar vacío.");
-		}
+		setCentroControl(centroControl);
 	}
 	
 	//Getters
@@ -23,17 +21,20 @@ public class NoTripulada extends Mision {
 	}
 	
 	//Setters
-	public boolean setCentroControl(String centroControl) {
-		if(this.getEstado() != EstadoMision.PLANIFICADA) { //Solo se permiten los cambios durante la planificacion de la mision
-			return false;
+	
+	/**
+	 * @param centroControl centro de control de la misión
+	 * @throws IllegalArgumentException si el centroControl es null o está vacío
+	 */
+	public void setCentroControl(String centroControl) {
+		comprobarPlanificada("cambiar el centro de control de"); //Solo se permiten los cambio durante la planificacion de la mision
+		
+		if (centroControl == null || centroControl.isBlank()) {
+			throw new IllegalArgumentException("El centro de control de la misión no puede estar vacío.");
 		}
 		
-		if(centroControl == null || centroControl.isBlank()) {
-			return false;
-		}
 		this.centroControl = centroControl;
 		this.lineaBitacora("Centro de control asignado."); //Bitacora
-		return true;
 	}
 	
     @Override
