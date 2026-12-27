@@ -9,8 +9,6 @@ import ucam.poo.mision.misiones.EstadoMision;
 import ucam.poo.mision.misiones.Mision;
 import ucam.poo.mision.misiones.OperacionNoPermitidaException;
 import ucam.poo.mision.misiones.RegistroMisiones;
-import ucam.poo.mision.tripulacion.Tripulante;
-
 import ucam.poo.mision.tripulacion.*;
 
 /**
@@ -38,7 +36,7 @@ public class AgenciaEspacial {
 	/** Registro de misiones. */
 	private final RegistroMisiones misiones = new RegistroMisiones();
 	
-	/** Registro de astronautas. */
+	/** Registro de tripulantes. */
 	private final RegistroTripulantes tripulantes = new RegistroTripulantes();
 
 	
@@ -113,6 +111,40 @@ public class AgenciaEspacial {
 	
 	// ---------------------------------------------------------------- Astronautas
 	
+	/**
+	 * Da de alta un tripulante en la agencia espacial
+	 * @param tripulante
+	 * @throws IllegalArgumentException si el tripulante es null o ya existe otro con el mismo código
+	 */
+	public void altaTripulante (Tripulante tripulante) {
+		tripulantes.altaTripulante(tripulante);
+	}
+	
+	/**
+	 * Busca un Tripulante por un código 
+	 * @param codigo
+	 * @return Objeto de tipo Tripulante encontrado
+	 * @throws ElementoNoEncontradoException si no existe ningún tripulante con el código indicado
+	 */
+	public Tripulante buscarTripulante (String codigo) throws ElementoNoEncontradoException {
+		return tripulantes.buscar(codigo);
+	}
+	/**
+	 * Da de baja un tripulante de la agencia espacial
+	 * @param codigo
+	 * @throws ElementoNoEncontradoException si no existe ningún tripulante con el código indicado
+	 */
+	public void bajaTripulante (String codigo) throws ElementoNoEncontradoException {
+		tripulantes.baja(codigo);
+	}
+	/**
+	 * Devuelve la lista de tripulantes contenida en el registro ordenados por apellidos y nombre
+	 * @return
+	 */
+	public List<Tripulante> listarTripulantes(){
+		return tripulantes.listadoTripulantes();
+	}
+	
 	
 	
 	// ---------------------------------------------------------------- Misiones
@@ -159,24 +191,13 @@ public class AgenciaEspacial {
 	}
 	
 	
-	public void altaTripulante (Tripulante tripulante) {
-		tripulantes.altaTripulante(tripulante);
-	}
 	
-	
-	public Tripulante buscarTripulante (Tripulante tripulante) throws ElementoNoEncontradoException {
-		return tripulantes.buscar(tripulante.getCodigo());
-	}
-	
-	public void bajaTripulante (Tripulante tripulante) throws ElementoNoEncontradoException {
-		tripulantes.baja(tripulante.getCodigo());
-	}
 	
 	// ---------------------------------------------------------------- Informes
 	
 	/**
 	 * Escribe en un fichero el listado de misiones planificadas y listas.
-	 * Escribe en un fichero el listado de astronautas ordenado por apellidos y nombre (variante A).
+	 * 
 	 *
 	 * @param fichero      ruta del fichero
 	 * @throws IOException si no se puede escribir el fichero
@@ -184,12 +205,16 @@ public class AgenciaEspacial {
 	public void generarInformeMisiones(String fichero) throws IOException {
 		GeneradorInformes.informeMisiones(fichero, misiones.listar());
 	}
+	/**
+	 * Escribe en un fichero el listado de astronautas ordenado por apellidos y nombre (variante A). Están incluidos su código y experiencia computable.
+	 * @param fichero nombre del fichero
+	 * @throws IOException si no se puede escribir en el fichero
+	 */
 	
-	public void generarInformeAstronautas(String fichero) throws IOException{
-		GeneradorInformes.informeTripulantes(fichero, null);
+	public void generarInformeTripulantes(String fichero) throws IOException{
+		GeneradorInformes.informeTripulantes(fichero, tripulantes.listadoTripulantes());
 	}
 	
-	//TODO: Informe Astronautas
 	
 	// ---------------------------------------------------------------- Otros
 	
