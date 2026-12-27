@@ -7,7 +7,7 @@ public class AstronautaDeCarrera extends Tripulante {
 	
 	
 	public AstronautaDeCarrera(String nombre, String apellido1, String apellido2, String nacionalidad, int anyoNacimiento, Especialidad especialidad,
-			String[] necesidades, Set<Tripulante> incompatibles, Set<Tripulante> preferentes, int horasVuelo, int misionesCompletadas) {
+			Set<String> necesidades, Set<Tripulante> incompatibles, Set<Tripulante> preferentes, int horasVuelo, int misionesCompletadas) {
 		super(nombre, apellido1, apellido2, nacionalidad, anyoNacimiento, especialidad, necesidades, incompatibles, preferentes, horasVuelo);
 		this.misionesCompletadas = misionesCompletadas;
 		

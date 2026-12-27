@@ -20,7 +20,7 @@ public abstract class Tripulante {
 	private String nacionalidad;
 	private int anyoNacimiento;
 	private Especialidad especialidad;
-	private String[] necesidades;
+	private Set<String> necesidades = new HashSet<>();
 	private Set<Tripulante> incompatibles = new HashSet<>(); 
 	/*Utilizamos una colección con la interfaz Set 
 	a través de la clase HashSet. Nos poermite almacenar objetos que no se repiten. Sobreescribimos equals 
@@ -123,20 +123,11 @@ public abstract class Tripulante {
 	}
 
 
-
-	public String[] getNecesidades() {
-		if (necesidades != null)
-		return necesidades.clone();// Si devolvemos el array sin compiarlo, desde fuera se podrían cambiar sus elementos.
-		else return null;
+	public Set<String> getNecesidades(){
+		
+		 return Set.copyOf(necesidades);
 	}
-
-
-
-
-	public void setNecesidades(String[] necesidades) {
-		this.necesidades = necesidades.clone(); //Necesitamos hacer una copia del array para protegerlo con encapsulación. De otro modo se modrían modificar los elementos del array desde la clase con la que se llamó al método.
-	}
-
+	
 
 //para los getters de incompatibles y preferentes, se devuelve una copia como método de encapsulación.
 	public Set<Tripulante> getIncompatibles(){
@@ -174,6 +165,24 @@ public abstract class Tripulante {
 		return preferentes.remove(tripulante);
 		} return false;
 	}
+	public boolean anadirNecesidad(String necesidad) {
+		if (this.necesidades.add(necesidad)) return true;
+		return false;
+		
+	}
+	
+	public boolean eliminarNecesidad(String necesidad) {
+		
+		if (this.necesidades.isEmpty()) return false;
+		if (this.necesidades.contains(necesidad))
+		{
+			this.necesidades.remove(necesidad);
+			return true;
+			}
+		
+		else return false;
+		}
+	
 
 
 
@@ -255,7 +264,7 @@ public abstract class Tripulante {
 	}
 
 
-	public Tripulante(String nombre, String apellido1, String apellido2, String nacionalidad, int anyoNacimiento, Especialidad especialidad, String[] necesidades,
+	public Tripulante(String nombre, String apellido1, String apellido2, String nacionalidad, int anyoNacimiento, Especialidad especialidad, Set<String> necesidades,
 			Set<Tripulante> incompatibles, Set<Tripulante> preferentes, int horasVuelo) {
 		super();
 		this.nombre = nombre;
@@ -264,13 +273,12 @@ public abstract class Tripulante {
 		this.nacionalidad = nacionalidad;
 		this.anyoNacimiento = anyoNacimiento;
 		this.especialidad = especialidad;
-		this.necesidades = necesidades;
+		if (necesidades != null)
+			this.necesidades.addAll(necesidades);
 		if (incompatibles != null)
 			this.incompatibles.addAll(incompatibles);
-		else this.incompatibles = new HashSet<>();
 		if (preferentes != null)
 			this.preferentes.addAll(preferentes);
-		else this.preferentes = new HashSet<>();
 		this.horasVuelo = horasVuelo;
 		this.id = prefijoId + numId++;
 		
