@@ -1,10 +1,14 @@
 package ucam.poo.mision.comun;
 
 import java.io.IOException;
+
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import ucam.poo.mision.flota.RegistroFlota;
+import ucam.poo.mision.flota.Cohete;
+import ucam.poo.mision.flota.CargaUtil;
+import ucam.poo.mision.flota.CoheteNoDisponibleException;
 import ucam.poo.mision.misiones.EstadoMision;
 import ucam.poo.mision.misiones.Mision;
 import ucam.poo.mision.misiones.OperacionNoPermitidaException;
@@ -105,10 +109,90 @@ public class AgenciaEspacial {
 	
 	// ---------------------------------------------------------------- Cohetes
 	
+	/**
+	 * Da de alta un cohete.
+	 *
+	 * @param cohete                    cohete que se registra
+	 * @throws IllegalArgumentException si el cohete es null o ya existe
+	 */
+	public void altaCohete(Cohete cohete) {
+		flota.altaCohete(cohete);
+	}
+
+	/**
+	 * Da de baja un cohete que no esté asignado a una misión.
+	 *
+	 * @param codigo                         código del cohete
+	 * @throws ElementoNoEncontradoException si no existe ese cohete
+	 * @throws CoheteNoDisponibleException   si el cohete está asignado a una misión
+	 */
+	public void bajaCohete(String codigo) throws ElementoNoEncontradoException, CoheteNoDisponibleException {
+		flota.bajaCohete(codigo);
+	}
+
+	/**
+	 * Busca un cohete por su código.
+	 *
+	 * @param codigo                         código del cohete
+	 * @throws ElementoNoEncontradoException si no existe ese cohete
+	 * @return el cohete encontrado
+	 */
+	public Cohete buscarCohete(String codigo) throws ElementoNoEncontradoException {
+		return flota.buscarCohete(codigo);
+	}
+
+	/**
+	 * Devuelve una copia de la lista de cohetes.
+	 *
+	 * @return lista nueva con los cohetes
+	 */
+	public List<Cohete> listarCohetes() {
+		return flota.listarCohetes();
+	}
+	
 	
 	
 	// ---------------------------------------------------------------- Cargas
 	
+	/**
+	 * Da de alta una carga útil.
+	 *
+	 * @param carga                     carga que se registra
+	 * @throws IllegalArgumentException si la carga es null o ya existe
+	 */
+	public void altaCarga(CargaUtil carga) {
+		flota.altaCarga(carga);
+	}
+
+	/**
+	 * Da de baja una carga útil.
+	 *
+	 * @param codigo                         código de la carga
+	 * @throws ElementoNoEncontradoException si no existe esa carga
+	 */
+	public void bajaCarga(String codigo) throws ElementoNoEncontradoException {
+		flota.bajaCarga(codigo);
+	}
+
+	/**
+	 * Busca una carga útil por su código.
+	 *
+	 * @param codigo                         código de la carga
+	 * @throws ElementoNoEncontradoException si no existe esa carga
+	 * @return la carga encontrada
+	 */
+	public CargaUtil buscarCarga(String codigo) throws ElementoNoEncontradoException {
+		return flota.buscarCarga(codigo);
+	}
+
+	/**
+	 * Devuelve una copia de la lista de cargas.
+	 *
+	 * @return lista nueva con las cargas
+	 */
+	public List<CargaUtil> listarCargas() {
+		return flota.listarCargas();
+	}
 	
 	
 	// ---------------------------------------------------------------- Astronautas
