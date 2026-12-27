@@ -3,6 +3,7 @@ package ucam.poo.mision.app;
 import java.util.HashSet;
 import java.util.Set;
 
+import ucam.poo.mision.comun.ElementoInvalidoException;
 import ucam.poo.mision.flota.*;
 import ucam.poo.mision.misiones.*;
 import ucam.poo.mision.tripulacion.*;
@@ -88,8 +89,9 @@ public class DemoConsola {
 	 *
 	 * @param opcion elección de la tripulación
 	 * @return Set con los tripulantes de la opción elegida
+	 * @throws ElementoInvalidoException 
 	 */
-	public static Set<Tripulante> listasAstronautas(int opcion) {
+	public static Set<Tripulante> listasAstronautas(int opcion) throws ElementoInvalidoException {
 		AstronautaDeCarrera astronauta1 = new AstronautaDeCarrera("Pedro","Duque","Duque", "España", 1990,Tripulante.Especialidad.COMANDANTE, Set.of("Insulina"),null,null,250,2);
 		AstronautaDeCarrera astronauta2 = new AstronautaDeCarrera("Paco","Fernandez","Orihuela","México",1997,Tripulante.Especialidad.PILOTO,null,null,null,320,3);
 		AstronautaInvitado astronauta3 = new AstronautaInvitado("Isabel","García","Sánchez","Colombia",1990,Tripulante.Especialidad.PILOTO,Set.of("Gafas","Vitamina D"),null,null,420, "ESA");
@@ -197,8 +199,9 @@ public class DemoConsola {
 		}
 	}
 	
-	/** Ejecuta todos los casos de la demostración. */
-	private static void ejecutarDemo() {
+	/** Ejecuta todos los casos de la demostración. 
+	 * @throws ElementoInvalidoException */
+	private static void ejecutarDemo() throws ElementoInvalidoException {
 		
 		Cohete cohete1 = new Cohete("Delta IV", 1500.0, 3, false);
 		Cohete cohete2 = new Cohete("Atlas V", 5000.0, 3, false);

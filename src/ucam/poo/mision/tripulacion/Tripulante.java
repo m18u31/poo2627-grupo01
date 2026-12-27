@@ -1,4 +1,7 @@
 package ucam.poo.mision.tripulacion;
+import ucam.poo.mision.comun.*;
+
+
 import java.util.*;
 
 
@@ -142,7 +145,20 @@ public abstract class Tripulante {
 		return Set.copyOf(preferentes);
 	}
 	
-	public boolean anadirIncompatible(Tripulante tripulante) {
+	public boolean anadirIncompatible(Tripulante tripulante) throws ElementoInvalidoException {
+		
+		if (tripulante == null) {
+			throw new ElementoInvalidoException ("No se puede introducir un tripulante incompatible con valor null");
+		}
+		
+		if (this.equals(tripulante)) {
+			throw new ElementoInvalidoException ("Un tripulante no se puede declarar como incompatible de si mismo");
+		}
+		
+		if (this.preferentes.contains(tripulante)) {
+			throw new ElementoInvalidoException ("No se puede declarar como incompatible un tripulante que ya ha sido declarado como preferente");
+		}
+		
 		if (tripulante instanceof Tripulante) {
 			
 		return incompatibles.add(tripulante);
@@ -155,35 +171,43 @@ public abstract class Tripulante {
 		} return false;
 	}
 	
-	public boolean anadirPreferente(Tripulante tripulante) {
+	public boolean anadirPreferente(Tripulante tripulante)throws ElementoInvalidoException {
+		
+		if (tripulante == null) {
+			throw new ElementoInvalidoException ("No se puede introducir un tripulante preferente con valor null");
+		}
+		
+		if (this.equals(tripulante)) {
+			throw new ElementoInvalidoException ("Un tripulante no se puede declarar como preferente de si mismo");
+		}
+		
+		if (this.incompatibles.contains(tripulante)) {
+			throw new ElementoInvalidoException ("No se puede declarar como preferente un tripulante que ya ha sido declarado como incompatible");
+		}
+		
 		if (tripulante instanceof Tripulante) {
 		return preferentes.add(tripulante);
 		} return false;
 	}
 	public boolean eliminarPreferentes(Tripulante tripulante) {
+		
 		if (tripulante instanceof Tripulante) {
 		return preferentes.remove(tripulante);
 		} return false;
 	}
-	public boolean anadirNecesidad(String necesidad) {
-		if (this.necesidades.add(necesidad)) return true;
-		return false;
+	public boolean anadirNecesidad(String necesidad)throws ElementoInvalidoException {
+		
+		if (necesidad == null || necesidad.isBlank()) {
+			throw new ElementoInvalidoException("La necesidad no puede ser nula, estar vacía ni contener únicamente espacios en blanco");
+		}
+		return this.necesidades.add(necesidad);
 		
 	}
 	
 	public boolean eliminarNecesidad(String necesidad) {
 		
-		if (this.necesidades.isEmpty()) return false;
-		if (this.necesidades.contains(necesidad))
-		{
-			this.necesidades.remove(necesidad);
-			return true;
-			}
-		
-		else return false;
-		}
-	
-
+		return this.necesidades.remove(necesidad);
+	}
 
 
 
@@ -225,7 +249,7 @@ public abstract class Tripulante {
 		return this.id;
 	}
 	
-	public void reciprocoIncompatible (Set<Tripulante> incompatibles) {
+	public void reciprocoIncompatible (Set<Tripulante> incompatibles) throws ElementoInvalidoException {
 		
 		for (Tripulante tripulante : incompatibles) {
 			
@@ -265,22 +289,43 @@ public abstract class Tripulante {
 
 
 	public Tripulante(String nombre, String apellido1, String apellido2, String nacionalidad, int anyoNacimiento, Especialidad especialidad, Set<String> necesidades,
-			Set<Tripulante> incompatibles, Set<Tripulante> preferentes, int horasVuelo) {
+			Set<Tripulante> incompatibles, Set<Tripulante> preferentes, int horasVuelo) throws ElementoInvalidoException {
 		super();
+		this.id = prefijoId + numId++; //El atributo id debe inicializarse al ppio del constructor ya que la inicialización de incompatibles y preferentes dependen del mismo a través de equals.
+		// De otro modo se inicializarán los preferentes e incompatibles violando la restricción equals ya que el ID no existiría todavía.
 		this.nombre = nombre;
 		this.apellido1 = apellido1;
 		this.apellido2 = apellido2;
 		this.nacionalidad = nacionalidad;
 		this.anyoNacimiento = anyoNacimiento;
 		this.especialidad = especialidad;
-		if (necesidades != null)
-			this.necesidades.addAll(necesidades);
-		if (incompatibles != null)
-			this.incompatibles.addAll(incompatibles);
-		if (preferentes != null)
-			this.preferentes.addAll(preferentes);
+		if (necesidades != null) {
+			
+			for (String necesidad : necesidades) {
+				
+				this.anadirNecesidad(necesidad);
+				
+			}
+		}
+			
+		if (incompatibles != null) {
+			
+			for (Tripulante tripulante : incompatibles) {
+				this.anadirIncompatible(tripulante);
+			}
+			
+		}
+			
+		if (preferentes != null) {
+			
+			for (Tripulante preferente : preferentes) {
+				
+				this.anadirPreferente(preferente);
+			}
+		}
+		
 		this.horasVuelo = horasVuelo;
-		this.id = prefijoId + numId++;
+		
 		
 		
 	}
