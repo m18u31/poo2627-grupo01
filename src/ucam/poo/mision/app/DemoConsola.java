@@ -4,11 +4,8 @@ import java.io.IOException;
 import java.util.HashSet;
 import java.util.Set;
 
-<<<<<<< HEAD
-import ucam.poo.mision.comun.ElementoInvalidoException;
-=======
-import ucam.poo.mision.comun.GeneradorInformes;
->>>>>>> branch 'main' of https://github.com/m18u31/poo2627-grupo01
+
+import ucam.poo.mision.comun.*;
 import ucam.poo.mision.flota.*;
 import ucam.poo.mision.misiones.*;
 import ucam.poo.mision.tripulacion.*;

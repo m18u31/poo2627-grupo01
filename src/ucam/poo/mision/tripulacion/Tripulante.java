@@ -42,9 +42,13 @@ public abstract class Tripulante {
 	}
 
 
-	public void setNombre(String nombre) {
+	public void setNombre(String nombre)throws ElementoInvalidoException {
 		
-		if((nombre!=null)&&(!nombre.isEmpty()&&(!nombre.isBlank())))	this.nombre = nombre;
+		if((nombre!=null)&&(!nombre.isBlank()))	
+		this.nombre = nombre;
+		else {
+			throw new ElementoInvalidoException("Los valores introducidos en 'nombre' no son válidos");
+		}
 	}
 
 
@@ -56,10 +60,13 @@ public abstract class Tripulante {
 
 
 
-	public void setApellido1(String apellido1) {
+	public void setApellido1(String apellido1) throws ElementoInvalidoException {
 		
-		if((apellido1!=null)&&(!apellido1.isEmpty())&&(!apellido1.isBlank()))
+		if((apellido1!=null)&&(!apellido1.isBlank()))
 		this.apellido1 = apellido1;
+		else {
+			throw new ElementoInvalidoException("Los valores introducidos en 'apellido1' no son válidos");
+		}
 	}
 
 	
@@ -73,10 +80,14 @@ public abstract class Tripulante {
 
 
 
-	public void setApellido2(String apellido2) {
-		if((apellido2!=null)&&(!apellido2.isEmpty())&&(!apellido2.isBlank()))
-			
+	public void setApellido2(String apellido2)throws ElementoInvalidoException {
+		
+		
+		if (apellido2 == null || !apellido2.isBlank())			
 		this.apellido2 = apellido2;
+		else  {
+			throw new ElementoInvalidoException ("El valor de 'apellido2' no es válido");
+		}
 	}
 	
 	public String getApellidosNombre() {
@@ -89,10 +100,13 @@ public abstract class Tripulante {
 		return nacionalidad;
 	}
 	
-	public void setNacionalidad(String nacionalidad) {
+	public void setNacionalidad(String nacionalidad)throws ElementoInvalidoException {
 		
-		if((nacionalidad!=null)&&(!nacionalidad.isEmpty())&&(nacionalidad.isBlank()))
+		if((nacionalidad!=null)&&(!nacionalidad.isBlank()))
 		this.nacionalidad = nacionalidad;
+		else{
+			throw new ElementoInvalidoException ("El valor de 'nacionalidad' no es válido");
+		}
 		
 	}
 
@@ -106,8 +120,7 @@ public abstract class Tripulante {
 
 
 
-	public void setAnyoNacimiento(int anyoNacimiento) {
-		
+	public void setAnyoNacimiento(int anyoNacimiento)throws ElementoInvalidoException {
 		
 		LocalDate fechaHoy = LocalDate.now();
 		int anyoHoy = fechaHoy.getYear();
@@ -115,14 +128,20 @@ public abstract class Tripulante {
 		
 		if((anyoNacimiento < (anyoHoy-18))&&(anyoNacimiento > (anyoHoy-120)))
 		this.anyoNacimiento = anyoNacimiento;
+		else {
+			throw new ElementoInvalidoException ("El valor de 'anyoNacimineto' está fuera de rango. Debe ser menor que " +(anyoHoy-18)+ " y mayor que "+(anyoHoy-120));
+		}
 	}
 	
 	public Especialidad getEspecialidad() {
 		return especialidad;
 	}
 	
-	public void setEspecialidad(Especialidad especialidad) {
+	public void setEspecialidad(Especialidad especialidad) throws ElementoInvalidoException {
+		if (especialidad!=null) {
 		this.especialidad = especialidad;
+		}
+		else throw new ElementoInvalidoException ("No se permiten valores null para 'especialidad'");
 	}
 
 
@@ -218,8 +237,12 @@ public abstract class Tripulante {
 
 
 
-	public void setHorasVuelo(int horasVuelo) {
+	public void setHorasVuelo(int horasVuelo)throws ElementoInvalidoException {
+		if (horasVuelo >= 0)
 		this.horasVuelo = horasVuelo;
+		else {
+			throw new ElementoInvalidoException ("No se admiten valores negativos para 'horasVuelo'");
+		}
 	}
 
 
@@ -293,12 +316,12 @@ public abstract class Tripulante {
 		super();
 		this.id = prefijoId + numId++; //El atributo id debe inicializarse al ppio del constructor ya que la inicialización de incompatibles y preferentes dependen del mismo a través de equals.
 		// De otro modo se inicializarán los preferentes e incompatibles violando la restricción equals ya que el ID no existiría todavía.
-		this.nombre = nombre;
-		this.apellido1 = apellido1;
-		this.apellido2 = apellido2;
-		this.nacionalidad = nacionalidad;
-		this.anyoNacimiento = anyoNacimiento;
-		this.especialidad = especialidad;
+		this.setNombre(nombre);
+		this.setApellido1(apellido1);
+		this.setApellido2(apellido2);
+		this.setNacionalidad(nacionalidad);
+		this.setAnyoNacimiento(anyoNacimiento);
+		this.setEspecialidad(especialidad);
 		if (necesidades != null) {
 			
 			for (String necesidad : necesidades) {
@@ -324,7 +347,7 @@ public abstract class Tripulante {
 			}
 		}
 		
-		this.horasVuelo = horasVuelo;
+		this.setHorasVuelo(horasVuelo);
 		
 		
 		
