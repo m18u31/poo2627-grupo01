@@ -1,13 +1,20 @@
 package ucam.poo.mision.flota;
 
-//Sonda con destino: masa efectiva = masa + combustible de trayectoria
+/** Sonda con destino: masa efectiva = masa + combustible de trayectoria */
 public class Sonda extends CargaUtil {
 	
 	// Atributos
 	private double combustibleTrayectoria;
     private String destino;
 
-    // Crea la sonda; lanza IllegalArgumentException si algún dato no es válido
+    /**
+     * Crea la sonda. Si algún dato no es válido, da un error.
+     *
+     * @param nombre nombre de la sonda, no vacío
+     * @param masa masa en kg, mayor que 0
+     * @param combustibleTrayectoria combustible de la trayectoria en kg, no negativo
+     * @param destino destino de la sonda (por ejemplo, Marte), no vacío
+     */
     public Sonda(String nombre, double masa, double combustibleTrayectoria, String destino) {
         super(nombre, masa);
         
@@ -27,11 +34,21 @@ public class Sonda extends CargaUtil {
         return combustible >= 0 && Double.isFinite(combustible);
     }
 
-    // Getters y setters
+    /**
+     * Devuelve el combustible de la trayectoria.
+     *
+     * @return el combustible en kg
+     */
     public double getCombustibleTrayectoria() {
         return combustibleTrayectoria;
     }
 
+    /**
+     * Cambia el combustible de la trayectoria si el nuevo valor es válido.
+     *
+     * @param combustibleTrayectoria nuevo combustible en kg, no negativo
+     * @return true si se ha cambiado, false si no era válido
+     */
     public boolean setCombustibleTrayectoria(double combustibleTrayectoria) {
         if (validarCombustible(combustibleTrayectoria)) {
             this.combustibleTrayectoria = combustibleTrayectoria;
@@ -40,10 +57,21 @@ public class Sonda extends CargaUtil {
         return false;
     }
 
+    /**
+     * Devuelve el destino de la sonda.
+     *
+     * @return el destino
+     */
     public String getDestino() {
         return destino;
     }
 
+    /**
+     * Cambia el destino si el nuevo valor es válido.
+     *
+     * @param destino nuevo destino, no vacío
+     * @return true si se ha cambiado, false si no era válido
+     */
     public boolean setDestino(String destino) {
         if (validarTexto(destino)) {
             this.destino = destino;
@@ -53,13 +81,21 @@ public class Sonda extends CargaUtil {
     }
 
     @Override
-    // Lo que suma la sonda: el combustible de trayectoria
+    /**
+     * Devuelve lo que suma la sonda a su masa: el combustible de la trayectoria.
+     *
+     * @return el combustible de la trayectoria en kg
+     */
     protected double getMasaAdicional() {
         return combustibleTrayectoria;
     }
 
     @Override
-    // Texto con los datos de la sonda
+    /**
+     * Devuelve un texto con los datos de la sonda.
+     *
+     * @return el texto con los datos de la carga, el destino, el combustible y la masa efectiva
+     */
     public String toString() {
         return super.toString() + " [Sonda - Destino: " + destino + ", Combustible: " + combustibleTrayectoria + " kg, Efectiva: " + getMasaEfectiva() + " kg]";
     }
