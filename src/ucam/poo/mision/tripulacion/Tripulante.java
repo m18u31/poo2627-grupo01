@@ -8,7 +8,7 @@ import java.util.*;
 import java.sql.Date;
 import java.time.LocalDate;
 
-public abstract class Tripulante {
+public abstract class Tripulante implements Identificable {
 	// Declaramos la especialidad como enumeración
 	public enum Especialidad {
 		COMANDANTE,
@@ -36,7 +36,10 @@ public abstract class Tripulante {
 	
 		
 	
-
+	@Override
+	public String getCodigo() {
+		return this.id;
+	}
 	public String getNombre() {
 		return nombre;
 	}
@@ -267,11 +270,7 @@ public abstract class Tripulante {
 		return prefijoId;
 	}
 
-	public String getId() {
-			
-		return this.id;
-	}
-	
+		
 	public void reciprocoIncompatible (Set<Tripulante> incompatibles) throws ElementoInvalidoException {
 		
 		for (Tripulante tripulante : incompatibles) {
@@ -291,7 +290,7 @@ public abstract class Tripulante {
 		if (this == obj) return true;
 		if (!(obj instanceof Tripulante))return false;
 		Tripulante tripulante = (Tripulante)obj;
-		return this.getId().equals(tripulante.getId());//se utiliza equals de la clase String
+		return this.getCodigo().equals(tripulante.getCodigo());//se utiliza equals de la clase String
 				
 	}
 	@Override

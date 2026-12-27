@@ -1,10 +1,11 @@
 package ucam.poo.mision.comun;
-
+import ucam.poo.mision.tripulacion.*;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 import ucam.poo.mision.misiones.EstadoMision;
 import ucam.poo.mision.misiones.Mision;
@@ -12,6 +13,22 @@ import ucam.poo.mision.misiones.Mision;
 public class GeneradorInformes {
 	
 	//TODO: Escribe el listado de astronautas ordenado por apellidos y nombre (variante A).
+	
+	
+	public static void informeTripulantes(String fichero, List<Tripulante> lista) throws IOException {
+		
+		List<String> lineas = new ArrayList<>();
+		lineas.add("LISTADO DE ASTRONAUTAS");
+		for (Tripulante tripulante : lista) {
+			lineas.add("ID\t" +tripulante.getCodigo() + "\n" + "Primer Apellido\t" + tripulante.getApellido1() + "\n" + "Segundo Apellido\t" + tripulante.getApellido2() 
+			+"\n" + "Nombre\t" + tripulante.getNombre() + "\n" + "Experiencia Computable\t" + tripulante.getExperienciaComputable());
+			lineas.add("");
+		}
+		
+		
+		escribirFichero(fichero,lineas);
+		
+	}
 	
 	/**
 	 * Escribe el listado de misiones planificadas y listas.
