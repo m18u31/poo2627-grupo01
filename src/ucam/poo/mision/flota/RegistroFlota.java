@@ -8,12 +8,16 @@ import java.util.Map;
 import ucam.poo.mision.comun.ElementoNoEncontradoException;
 import ucam.poo.mision.comun.Identificable;
 
-//Registro de cohetes y cargas de la agencia, se localizan por su código
+/** Guarda los cohetes y las cargas de la agencia y permite buscarlos por su código. */
 public class RegistroFlota {
 	private final Map<String, Cohete> cohetes = new HashMap<>();
 	private final Map<String, CargaUtil> cargas = new HashMap<>();
 
-	//Alta de un cohete, lanza IllegalArgumentException si es null o ya existe
+	/**
+	 * Da de alta un cohete. Da un error si es null o si ya existe.
+	 *
+	 * @param cohete cohete que se quiere guardar
+	 */
 	public void altaCohete(Cohete cohete) {
 		if (cohete == null) {
 			throw new IllegalArgumentException("El cohete no puede ser null");
@@ -24,7 +28,11 @@ public class RegistroFlota {
 		cohetes.put(cohete.getCodigo(), cohete);
 	}
 
-	//Alta de una carga, lanza IllegalArgumentException si es null o ya existe
+	/**
+	 * Da de alta una carga. Da un error si es null o si ya existe.
+	 *
+	 * @param carga carga que se quiere guardar
+	 */
 	public void altaCarga(CargaUtil carga) {
 		if (carga == null) {
 			throw new IllegalArgumentException("La carga no puede ser null");
@@ -35,7 +43,13 @@ public class RegistroFlota {
 		cargas.put(carga.getCodigo(), carga);
 	}
 
-	//Baja de un cohete, no se puede si está asignado a una misión
+	/**
+	 * Da de baja un cohete. Da un error si no existe o si está asignado a una misión.
+	 *
+	 * @param codigo código del cohete
+	 * @throws ElementoNoEncontradoException si no existe ese cohete
+	 * @throws CoheteNoDisponibleException si el cohete está asignado a una misión
+	 */
 	public void bajaCohete(String codigo) throws ElementoNoEncontradoException, CoheteNoDisponibleException {
 		Cohete cohete = buscarCohete(codigo);
 		if (cohete.getEstado() == EstadoCohete.ASIGNADO) {
@@ -44,13 +58,24 @@ public class RegistroFlota {
 		cohetes.remove(codigo);
 	}
 
-	//Baja de una carga (la agencia debe comprobar antes que no esté en una misión activa)
+	/**
+	 * Da de baja una carga. Antes hay que comprobar que no está en una misión activa.
+	 *
+	 * @param codigo código de la carga
+	 * @throws ElementoNoEncontradoException si no existe esa carga
+	 */
 	public void bajaCarga(String codigo) throws ElementoNoEncontradoException {
 		buscarCarga(codigo);
 		cargas.remove(codigo);
 	}
 
-	//Busca un cohete, para modificarlo se usan sus setters
+	/**
+	 * Busca un cohete por su código. Para cambiar sus datos se usan sus setters.
+	 *
+	 * @param codigo código del cohete
+	 * @return el cohete encontrado
+	 * @throws ElementoNoEncontradoException si no existe ese cohete
+	 */
 	public Cohete buscarCohete(String codigo) throws ElementoNoEncontradoException {
 		Cohete cohete = cohetes.get(codigo);
 		if (cohete == null) {
@@ -59,7 +84,13 @@ public class RegistroFlota {
 		return cohete;
 	}
 
-	//Busca una carga, para modificarla se usan sus setters
+	/**
+	 * Busca una carga por su código. Para cambiar sus datos se usan sus setters.
+	 *
+	 * @param codigo código de la carga
+	 * @return la carga encontrada
+	 * @throws ElementoNoEncontradoException si no existe esa carga
+	 */
 	public CargaUtil buscarCarga(String codigo) throws ElementoNoEncontradoException {
 		CargaUtil carga = cargas.get(codigo);
 		if (carga == null) {
@@ -68,7 +99,13 @@ public class RegistroFlota {
 		return carga;
 	}
 
-	//Busca cualquier elemento de la flota por su código, sea cohete o carga
+	/**
+	 * Busca un elemento de la flota por su código, sea un cohete o una carga.
+	 *
+	 * @param codigo código del elemento
+	 * @return el elemento encontrado
+	 * @throws ElementoNoEncontradoException si no existe ningún elemento con ese código
+	 */
 	public Identificable buscar(String codigo) throws ElementoNoEncontradoException {
 		Identificable elemento = cohetes.get(codigo);
 		if (elemento == null) {
@@ -80,12 +117,20 @@ public class RegistroFlota {
 		return elemento;
 	}
 
-	//Lista de cohetes (una copia)
+	/**
+	 * Devuelve una copia de la lista de cohetes.
+	 *
+	 * @return la lista de cohetes guardados
+	 */
 	public List<Cohete> listarCohetes() {
 		return new ArrayList<>(cohetes.values());
 	}
 
-	//Lista de cargas (una copia)
+	/**
+	 * Devuelve una copia de la lista de cargas.
+	 *
+	 * @return la lista de cargas guardadas
+	 */
 	public List<CargaUtil> listarCargas() {
 		return new ArrayList<>(cargas.values());
 	}

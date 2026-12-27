@@ -1,9 +1,14 @@
 package ucam.poo.mision.app;
 
+import java.io.IOException;
 import java.util.HashSet;
 import java.util.Set;
 
+<<<<<<< HEAD
 import ucam.poo.mision.comun.ElementoInvalidoException;
+=======
+import ucam.poo.mision.comun.GeneradorInformes;
+>>>>>>> branch 'main' of https://github.com/m18u31/poo2627-grupo01
 import ucam.poo.mision.flota.*;
 import ucam.poo.mision.misiones.*;
 import ucam.poo.mision.tripulacion.*;
@@ -203,6 +208,8 @@ public class DemoConsola {
 	 * @throws ElementoInvalidoException */
 	private static void ejecutarDemo() throws ElementoInvalidoException {
 		
+		RegistroMisiones registro = new RegistroMisiones();
+		
 		Cohete cohete1 = new Cohete("Delta IV", 1500.0, 3, false);
 		Cohete cohete2 = new Cohete("Atlas V", 5000.0, 3, false);
 		Cohete cohete3 = new Cohete("Starship", 11000.0, 4, true);
@@ -227,6 +234,7 @@ public class DemoConsola {
 	    System.out.println("-----MISION 1-----");
 	    
 	    Tripulada rocky1 = new Tripulada("Rocky I", TipoMision.ORBITAL, "2026-11-15", cohete1, listasCargas(1), listasAstronautas(1));
+	    registro.alta(rocky1);
 	    System.out.println("Masa total inicial: " + rocky1.getMasaTotal() + " kg");
 	    
 	    intentar(rocky1, "listar");                  // RECHAZADA: incompatibles
@@ -247,6 +255,7 @@ public class DemoConsola {
 	    System.out.println("-----MISION 2-----");
 	    
 	    Tripulada rocky2 = new Tripulada("Rocky II", TipoMision.LUNAR, "2026-12-15", cohete1, listasCargas(4), listasAstronautas(2));
+	    registro.alta(rocky2);
 	    System.out.println("Masa total inicial: " + rocky2.getMasaTotal() + " kg");
 	    
 	    intentar(rocky2, "listar");                  // RECHAZADA: masa
@@ -258,6 +267,7 @@ public class DemoConsola {
 	    System.out.println("-----MISION 3-----");
 	    
 	    Tripulada rocky3 = new Tripulada("Rocky III", TipoMision.LUNAR, "2026-12-15", cohete2, listasCargas(4), listasAstronautas(2));
+	    registro.alta(rocky3);
 	    System.out.println("Masa total inicial: " + rocky3.getMasaTotal() + " kg");
 	    
 	    intentar(rocky3, "listar");                  // RECHAZADA: falta piloto
@@ -278,6 +288,7 @@ public class DemoConsola {
 	    System.out.println("-----MISION 4-----");
 	    
 	    Tripulada rocky4 = new Tripulada("Rocky IV", TipoMision.ESTACION_ESPACIAL, "2027-01-15", cohete2, listasCargas(4), listasAstronautas(5));
+	    registro.alta(rocky4);
 	    System.out.println("Masa total inicial: " + rocky4.getMasaTotal() + " kg");
 	    
 	    intentar(rocky4, "listar");                  // RECHAZADA: cohete retirado
@@ -289,6 +300,7 @@ public class DemoConsola {
 	    System.out.println("-----MISION 5-----");
 	    
 	    NoTripulada rocky5 = new NoTripulada("Rocky V", TipoMision.MARCIANA, "2027-02-15", cohete3, listasCargas(5), "Robledo de Chavela");
+	    registro.alta(rocky5);
 	    System.out.println("Masa total inicial: " + rocky5.getMasaTotal() + " kg");
 	    
 	    intentar(rocky5, "lanzar");                  // NO PERMITIDO: aún planificada
@@ -303,6 +315,7 @@ public class DemoConsola {
 	    System.out.println("-----MISION 6-----");
 	    
 	    NoTripulada rocky6 = new NoTripulada("Rocky VI", TipoMision.MARCIANA, "2027-03-15", cohete3, listasCargas(5), "Robledo de Chavela");
+	    registro.alta(rocky6);
 	    System.out.println("Masa total inicial: " + rocky6.getMasaTotal() + " kg");
 	    
 	    intentar(rocky6, "listar");
@@ -310,5 +323,16 @@ public class DemoConsola {
 	    intentar(rocky6, "completar");
 	    
 	    imprimirBitacora(rocky6);
+	    
+	    
+	    //INFORMES
+	    System.out.println("-----INFORMES-----");
+	    try {
+	        GeneradorInformes.informeMisiones("informe_misiones.txt", registro.listar());
+	        //TODO: GeneradorInformes.informeAstronautas("informe_astronautas.txt", astronautas);
+	        System.out.println("OK: informes generados");
+	    } catch (IOException e) {
+	        System.out.println("ERROR AL GENERAR INFORMES: " + e.getMessage());
+	    }
 	}
 }

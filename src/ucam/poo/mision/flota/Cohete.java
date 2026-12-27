@@ -3,7 +3,9 @@ package ucam.poo.mision.flota;
 import java.util.Objects;
 import ucam.poo.mision.comun.Identificable;
 
-//Cohete de la agencia, guarda su capacidad, plazas y estado y solo permite cambios de estado válidos
+/**
+ * Cohete de la agencia. Guarda su capacidad, sus plazas y su estado, y solo deja hacer cambios de estado que tengan sentido.
+ */
 public class Cohete implements Identificable {
 	
 	// Contador para generar los códigos
@@ -17,7 +19,14 @@ public class Cohete implements Identificable {
 	private boolean reutilizable;
 	private EstadoCohete estado;
 	
-	// Crea un cohete DISPONIBLE con código automático, lanza IllegalArgumentException si algún dato no es válido
+	/**
+	 * Crea un cohete disponible con un código automático. Si algún dato no es válido, da un error.
+	 *
+	 * @param modelo modelo del cohete, no vacío
+	 * @param capacidadCargaMaxima capacidad máxima de carga en kg, mayor que 0
+	 * @param plazas plazas para la tripulación (0 si no es tripulado)
+	 * @param reutilizable true si se puede volver a usar después de una misión
+	 */
 	public Cohete(String modelo, double capacidadCargaMaxima, int plazas, boolean reutilizable) {
         
 		if (!validarTexto(modelo)) {
@@ -54,7 +63,11 @@ public class Cohete implements Identificable {
         return plazas >= 0;
     } 
 	
-    // Getters y setters
+    /**
+     * Devuelve el código del cohete.
+     *
+     * @return el código del cohete
+     */
     @Override
 	public String getCodigo() {
 		return codigo;
@@ -64,6 +77,12 @@ public class Cohete implements Identificable {
 		return modelo;
 	}
 
+	/**
+	 * Cambia el modelo si el nuevo valor es válido.
+	 *
+	 * @param modelo nuevo modelo, no vacío
+	 * @return true si se ha cambiado, false si no era válido
+	 */
 	public boolean setModelo(String modelo) {
         if (validarTexto(modelo)) {
             this.modelo = modelo;
@@ -72,10 +91,21 @@ public class Cohete implements Identificable {
         return false;
     }
 	
+	/**
+	 * Devuelve la capacidad máxima de carga.
+	 *
+	 * @return la capacidad máxima en kg
+	 */
 	public double getCapacidadCargaMaxima() {
 		return capacidadCargaMaxima;
 	}
 
+	/**
+	 * Cambia la capacidad máxima de carga si el nuevo valor es válido.
+	 *
+	 * @param capacidadCargaMaxima nueva capacidad en kg, mayor que 0
+	 * @return true si se ha cambiado, false si no era válida
+	 */
 	public boolean setCapacidadCargaMaxima(double capacidadCargaMaxima) {
         if (validarCapacidad(capacidadCargaMaxima)) {
             this.capacidadCargaMaxima = capacidadCargaMaxima;
@@ -83,11 +113,22 @@ public class Cohete implements Identificable {
         }
         return false;
     }
-	
+
+	/**
+	 * Devuelve las plazas para la tripulación
+	 *
+	 * @return las plazas (0 si no es tripulado)
+	 */
 	public int getPlazas() {
 		return plazas;
 	}
 
+	/**
+	 * Cambia las plazas si el nuevo valor es válido.
+	 *
+	 * @param plazas nuevo número de plazas, no negativo
+	 * @return true si se ha cambiado, false si no era válido
+	 */
 	public boolean setPlazas(int plazas) {
         if (validarPlazas(plazas)) {
             this.plazas = plazas;
@@ -95,20 +136,39 @@ public class Cohete implements Identificable {
         }
         return false;
     }
-	
+
+	/**
+	 * Indica si el cohete es reutilizable.
+	 *
+	 * @return true si es reutilizable
+	 */
 	public boolean isReutilizable() {
 		return reutilizable;
 	}
 	
+	/**
+	 * Cambia si el cohete es reutilizable o no.
+	 *
+	 * @param reutilizable true si pasa a ser reutilizable
+	 */
 	public void setReutilizable(boolean reutilizable) {
 	    this.reutilizable = reutilizable;
 	}
 	
+	/**
+	 * Devuelve el estado del cohete.
+	 *
+	 * @return el estado actual
+	 */
 	public EstadoCohete getEstado() {
 		return estado;
 	}
 
-	// Pasa de DISPONIBLE a ASIGNADO
+	/**
+	 * Pasa el cohete de DISPONIBLE a ASIGNADO
+	 *
+	 * @return true si se ha asignado, false si no estaba disponible
+	 */
 	public boolean asignar() {
         if (estado != EstadoCohete.DISPONIBLE) {
             return false;
@@ -117,7 +177,11 @@ public class Cohete implements Identificable {
         return true;
     }
 
-	// Pasa de ASIGNADO a DISPONIBLE (misión cancelada)
+	/**
+	 * Pasa el cohete de ASIGNADO a DISPONIBLE (por ejemplo, si se cancela la misión).
+	 *
+	 * @return true si se ha liberado, false si no estaba asignado
+	 */
 	public boolean liberar() { 
         if (estado != EstadoCohete.ASIGNADO) {
             return false;
@@ -126,7 +190,12 @@ public class Cohete implements Identificable {
         return true;
     }
 
-	// Cierra la misión: DISPONIBLE si es reutilizable, RETIRADO si no
+	/**
+	 * Cierra la misión del cohete. Si es reutilizable queda DISPONIBLE y si no,
+	 * RETIRADO.
+	 *
+	 * @return true si se ha cerrado, false si no estaba asignado
+	 */
 	public boolean completarMision() {
         if (estado != EstadoCohete.ASIGNADO) {
             return false;
@@ -135,7 +204,11 @@ public class Cohete implements Identificable {
         return true;
     }
 
-	// Pasa de DISPONIBLE a MANTENIMIENTO
+	/**
+	 * Pasa el cohete de DISPONIBLE a MANTENIMIENTO.
+	 *
+	 * @return true si se ha enviado, false si no estaba disponible
+	 */
 	public boolean enviarAMantenimiento() {
         if (estado != EstadoCohete.DISPONIBLE) {
             return false;
@@ -144,7 +217,11 @@ public class Cohete implements Identificable {
         return true;
     }
 
-	// Pasa de MANTENIMIENTO a DISPONIBLE
+	/**
+	 * Pasa el cohete de MANTENIMIENTO a DISPONIBLE.
+	 *
+	 * @return true si ha terminado el mantenimiento, false si no estaba en mantenimiento
+	 */
 	public boolean terminarMantenimiento() {
         if (estado != EstadoCohete.MANTENIMIENTO) {
             return false;
@@ -153,7 +230,11 @@ public class Cohete implements Identificable {
         return true;
     }
 
-	// Retira el cohete si no está asignado a una misión
+	/**
+	 * Retira el cohete, siempre que no esté asignado a una misión.
+	 *
+	 * @return true si se ha retirado, false si estaba asignado o ya estaba retirado
+	 */
 	public boolean retirar() {
         if (estado == EstadoCohete.ASIGNADO || estado == EstadoCohete.RETIRADO) {
             return false;
@@ -163,7 +244,12 @@ public class Cohete implements Identificable {
     }
 
 	@Override
-	// Dos cohetes son iguales si tienen el mismo código
+	/**
+	 * Dos cohetes son iguales si tienen el mismo código.
+	 *
+	 * @param o objeto con el que se compara
+	 * @return true si son el mismo cohete
+	 */
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
@@ -172,13 +258,21 @@ public class Cohete implements Identificable {
     }
 
     @Override
-    // Código hash a partir del código
+    /**
+     * Calcula un número a partir del código del cohete.
+     *
+     * @return el número calculado
+     */
     public int hashCode() {
         return Objects.hash(codigo);
     }
 
 	@Override
-	// Texto con los datos del cohete
+	/**
+	 * Devuelve un texto con los datos del cohete.
+	 *
+	 * @return el texto con el código, modelo, estado, capacidad y plazas
+	 */
 	public String toString() {
 		return "Cohete [" + codigo + "-" + modelo + "] Estado: " + estado + ", Capacidad: " + capacidadCargaMaxima + " Kg, Plazas: " + plazas;	
 		}
