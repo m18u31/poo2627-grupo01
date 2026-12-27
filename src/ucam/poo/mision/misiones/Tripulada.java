@@ -201,6 +201,6 @@ public class Tripulada extends Mision {
 	 */
 	@Override
     public String toString() {
-		return super.toString() + " - Tripulantes: " + calculaNumAstronautas();
+		return super.toString() + " - Tripulantes(" + calculaNumAstronautas() + "): " + this.tripulacion;
     }
 }

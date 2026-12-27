@@ -504,7 +504,7 @@ public abstract class Mision implements Identificable {
         		+ " - Fecha: " + fechaLanzamiento
         		+ " - Estado: " + estado
         		+ " - Cohete: " + (cohete != null ? cohete.getCodigo() : "no asignado")
-        		+ " - Cargas: " + calculaNumCargas()
+        		+ " - Cargas(" + calculaNumCargas() + "): " + this.cargas
         		+ " - Masa total: " + getMasaTotal() + " kg";
         return texto;
     }
