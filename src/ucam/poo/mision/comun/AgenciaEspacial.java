@@ -4,13 +4,14 @@ import java.io.IOException;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-
 import ucam.poo.mision.flota.RegistroFlota;
 import ucam.poo.mision.misiones.EstadoMision;
 import ucam.poo.mision.misiones.Mision;
 import ucam.poo.mision.misiones.OperacionNoPermitidaException;
 import ucam.poo.mision.misiones.RegistroMisiones;
 import ucam.poo.mision.tripulacion.Tripulante;
+
+import ucam.poo.mision.tripulacion.*;
 
 /**
  * Agencia espacial que gestiona el Centro de Control de Misiones.
@@ -36,13 +37,11 @@ public class AgenciaEspacial {
 
 	/** Registro de misiones. */
 	private final RegistroMisiones misiones = new RegistroMisiones();
+	
+	/** Registro de astronautas. */
+	private final RegistroTripulantes tripulantes = new RegistroTripulantes();
 
-	/**
-	 * Astronautas de la agencia indexados por su identificador.
-	 * Provisional: se sustituirá por RegistroAstronautas.
-	 */
-	private final Map<String, Tripulante> astronautas = new LinkedHashMap<>();
-
+	
 	/**
 	 * Crea una agencia espacial vacía.
 	 *
@@ -159,6 +158,20 @@ public class AgenciaEspacial {
 		return misiones.listar();
 	}
 	
+	
+	public void altaTripulante (Tripulante tripulante) {
+		tripulantes.altaTripulante(tripulante);
+	}
+	
+	
+	public Tripulante buscarTripulante (Tripulante tripulante) throws ElementoNoEncontradoException {
+		return tripulantes.buscar(tripulante.getCodigo());
+	}
+	
+	public void bajaTripulante (Tripulante tripulante) throws ElementoNoEncontradoException {
+		tripulantes.baja(tripulante.getCodigo());
+	}
+	
 	// ---------------------------------------------------------------- Informes
 	
 	/**
@@ -172,6 +185,10 @@ public class AgenciaEspacial {
 		GeneradorInformes.informeMisiones(fichero, misiones.listar());
 	}
 	
+	public void generarInformeAstronautas(String fichero) throws IOException{
+		GeneradorInformes.informeTripulantes(fichero, null);
+	}
+	
 	//TODO: Informe Astronautas
 	
 	// ---------------------------------------------------------------- Otros
@@ -183,7 +200,7 @@ public class AgenciaEspacial {
 	 */
 	@Override
 	public String toString() {
-		return "Agencia " + nombre + " (" + sede + ") - Cohetes: " + flota.listarCohetes().size() + " - Cargas: " + flota.listarCargas().size() + " - Astronautas: " + astronautas.size() + " - Misiones: " + misiones.getNumMisiones();
+		return "Agencia " + nombre + " (" + sede + ") - Cohetes: " + flota.listarCohetes().size() + " - Cargas: " + flota.listarCargas().size() + " - Astronautas: " + tripulantes.getNumTripulantes() + " - Misiones: " + misiones.getNumMisiones();
 	}
 	
 }
