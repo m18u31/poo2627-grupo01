@@ -8,6 +8,7 @@ import ucam.poo.mision.comun.*;
 
 
 public class RegistroTripulantes {
+	
 	private final Map<String,Tripulante> tripulantes = new LinkedHashMap<>();
 	
 	public void altaTripulante(Tripulante tripulante) {
@@ -45,8 +46,7 @@ public class RegistroTripulantes {
 	
 	public List<Tripulante> listadoTripulantes (){
 		
-		List<Tripulante> listaTripulantes = new ArrayList<>(tripulantes.values());
-						
+		List<Tripulante> listaTripulantes = new ArrayList<>(tripulantes.values());						
 		listaTripulantes.sort(new ComparadorTripulante());
 		return listaTripulantes;
 		

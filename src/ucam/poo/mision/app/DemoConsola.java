@@ -2,6 +2,7 @@ package ucam.poo.mision.app;
 
 import java.io.IOException;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 
@@ -93,7 +94,11 @@ public class DemoConsola {
 	 * @return Set con los tripulantes de la opción elegida
 	 * @throws ElementoInvalidoException 
 	 */
-	public static Set<Tripulante> listasAstronautas(int opcion) throws ElementoInvalidoException {
+	
+	static RegistroTripulantes registroT = new RegistroTripulantes();
+	
+	public static void crearTripulantes() throws ElementoInvalidoException{
+		
 		AstronautaDeCarrera astronauta1 = new AstronautaDeCarrera("Pedro","Duque","Duque", "España", 1990,Tripulante.Especialidad.COMANDANTE, Set.of("Insulina"),null,null,250,2);
 		AstronautaDeCarrera astronauta2 = new AstronautaDeCarrera("Paco","Fernandez","Orihuela","México",1997,Tripulante.Especialidad.PILOTO,null,null,null,320,3);
 		AstronautaInvitado astronauta3 = new AstronautaInvitado("Isabel","García","Sánchez","Colombia",1990,Tripulante.Especialidad.PILOTO,Set.of("Gafas","Vitamina D"),null,null,420, "ESA");
@@ -104,45 +109,60 @@ public class DemoConsola {
 		AstronautaFormacion astronauta8 = new AstronautaFormacion("Carla", "Vega", "Núñez","España", 2001, Tripulante.Especialidad.PILOTO, Set.of("Gafas"), Set.of(astronauta2), Set.of(astronauta1), 180, 3);
 		AstronautaDeCarrera astronauta9 = new AstronautaDeCarrera("Daniel", "Serrano", "Gil","España", 1985,Tripulante.Especialidad.COMANDANTE,null, Set.of(astronauta3), Set.of(astronauta6),720, 8);
 		AstronautaInvitado astronauta10 = new AstronautaInvitado("Nerea", "Campos", "León","España", 1995, Tripulante.Especialidad.MEDICO, Set.of("Vitamina D"), null, Set.of(astronauta5),310, "ESA");
+		Set<Tripulante> tripulantes = Set.of(astronauta1, astronauta2, astronauta3, astronauta4, astronauta5, astronauta6, astronauta7, astronauta8, astronauta9, astronauta10);
+		
+		for (Tripulante tripulante : tripulantes ) {
+			registroT.altaTripulante(tripulante);
+		}
+		
+	}
+	
+	public static Set<Tripulante> listasAstronautas(int opcion) throws ElementoNoEncontradoException {
 		
 		Set<Tripulante> tripulantes = new HashSet<>();
 		
+		
+		
 		switch (opcion) {
 		    case 1: //Astronautas incompatibles
-		    	tripulantes.add(astronauta1);
-		    	tripulantes.add(astronauta3);
-		    	tripulantes.add(astronauta5);
+		    	tripulantes.add(registroT.buscar("AST-0"));
+		    	tripulantes.add(registroT.buscar("AST-2"));
+		    	tripulantes.add(registroT.buscar("AST-4"));
 		    	return tripulantes;
 		    case 2: //Falta piloto
-		    	tripulantes.add(astronauta1);
-		    	tripulantes.add(astronauta4);
-		    	tripulantes.add(astronauta6);
+		    	tripulantes.add(registroT.buscar("AST-0"));
+		    	tripulantes.add(registroT.buscar("AST-3"));
+		    	tripulantes.add(registroT.buscar("AST-5"));
 		    	return tripulantes;
 		    case 3: //Falta medico
-		    	tripulantes.add(astronauta1);
-		    	tripulantes.add(astronauta2);
-		    	tripulantes.add(astronauta3);
+		    	tripulantes.add(registroT.buscar("AST-0"));
+		    	tripulantes.add(registroT.buscar("AST-1"));
+		    	tripulantes.add(registroT.buscar("AST-2"));
 		    	return tripulantes;
 		    case 4: //Demasiados astronautas
-		    	tripulantes.add(astronauta1);
-		    	tripulantes.add(astronauta2);
-		    	tripulantes.add(astronauta3);
-		    	tripulantes.add(astronauta4);
-		    	tripulantes.add(astronauta6);
-		    	tripulantes.add(astronauta10);
+		    	tripulantes.add(registroT.buscar("AST-0"));
+		    	tripulantes.add(registroT.buscar("AST-1"));
+		    	tripulantes.add(registroT.buscar("AST-2"));
+		    	tripulantes.add(registroT.buscar("AST-3"));
+		    	tripulantes.add(registroT.buscar("AST-5"));
+		    	tripulantes.add(registroT.buscar("AST-9"));
 		    	return tripulantes;
 		    case 5: //Grupo correcto
-		    	tripulantes.add(astronauta8);
-		    	tripulantes.add(astronauta9);
-		    	tripulantes.add(astronauta10);
+		    	tripulantes.add(registroT.buscar("AST-7"));
+		    	tripulantes.add(registroT.buscar("AST-8"));
+		    	tripulantes.add(registroT.buscar("AST-9"));
 		    	return tripulantes;
 		}
+		
+		
 		//En caso de error en el switch, se devuelve el grupo correcto
-		tripulantes.add(astronauta8);
-    	tripulantes.add(astronauta9);
-    	tripulantes.add(astronauta10);
+		tripulantes.add(registroT.buscar("AST-7"));
+    	tripulantes.add(registroT.buscar("AST-8"));
+    	tripulantes.add(registroT.buscar("AST-9"));
     	return tripulantes;
 	}
+	
+	
 	
 	/**
 	 * Metodo para generar Sets de cargas de prueba.
@@ -203,13 +223,15 @@ public class DemoConsola {
 	
 	/** Ejecuta todos los casos de la demostración. 
 	 * @throws ElementoInvalidoException */
-	private static void ejecutarDemo() throws ElementoInvalidoException {
+	private static void ejecutarDemo() throws ElementoInvalidoException,ElementoNoEncontradoException {
 		
 		RegistroMisiones registro = new RegistroMisiones();
 		
 		Cohete cohete1 = new Cohete("Delta IV", 1500.0, 3, false);
 		Cohete cohete2 = new Cohete("Atlas V", 5000.0, 3, false);
 		Cohete cohete3 = new Cohete("Starship", 11000.0, 4, true);
+		
+		crearTripulantes();
 		
 		
 		//MISION 0 con datos invalidos: el objeto no llega a crearse
@@ -326,7 +348,8 @@ public class DemoConsola {
 	    System.out.println("-----INFORMES-----");
 	    try {
 	        GeneradorInformes.informeMisiones("informe_misiones.txt", registro.listar());
-	        //TODO: GeneradorInformes.informeAstronautas("informe_astronautas.txt", astronautas);
+	        GeneradorInformes.informeTripulantes("informe_tripulantes.txt", registroT.listadoTripulantes());
+	        
 	        System.out.println("OK: informes generados");
 	    } catch (IOException e) {
 	        System.out.println("ERROR AL GENERAR INFORMES: " + e.getMessage());

@@ -19,9 +19,10 @@ public class GeneradorInformes {
 		
 		List<String> lineas = new ArrayList<>();
 		lineas.add("LISTADO DE ASTRONAUTAS");
+		lineas.add("");
 		for (Tripulante tripulante : lista) {
-			lineas.add("ID\t" +tripulante.getCodigo() + "\n" + "Primer Apellido\t" + tripulante.getApellido1() + "\n" + "Segundo Apellido\t" + tripulante.getApellido2() 
-			+"\n" + "Nombre\t" + tripulante.getNombre() + "\n" + "Experiencia Computable\t" + tripulante.getExperienciaComputable());
+			lineas.add("ID: " +tripulante.getCodigo() + "\n" + "Primer Apellido: " + tripulante.getApellido1() + "\n" + "Segundo Apellido: " + tripulante.getApellido2() 
+			+"\n" + "Nombre: " + tripulante.getNombre() + "\n" + "Experiencia Computable: " + tripulante.getExperienciaComputable());
 			lineas.add("");
 		}
 		
