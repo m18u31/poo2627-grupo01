@@ -10,9 +10,6 @@ import ucam.poo.mision.misiones.Mision;
 
 public class GeneradorInformes {
 	
-	//TODO: Escribe el listado de astronautas ordenado por apellidos y nombre (variante A).
-	
-	
 	public static void informeTripulantes(String fichero, List<Tripulante> lista) throws IOException {
 		
 		List<String> lineas = new ArrayList<>();

@@ -19,8 +19,7 @@ import ucam.poo.mision.tripulacion.*;
  * Tiene un nombre y una sede, y mantiene el registro de sus cohetes, cargas útiles, astronautas y misiones. 
  * Permite dar de alta, dar de baja, consultar y listar cada tipo de elemento, localizarlo por su código y generar los informes.
  * <p>
- * Los cohetes y las cargas se guardan en un RegistroFlota y las misiones en un RegistroMisiones. 
- * Los astronautas se guardan, de momento, en un mapa propio que se sustituirá por RegistroAstronautas.
+ * Los cohetes y las cargas se guardan en un RegistroFlota, las misiones en un RegistroMisiones y os astronautas en un RegistroTripulantes.
  * <p>
  * Para modificar un elemento se busca por su código y se usan sus propios métodos.
  */

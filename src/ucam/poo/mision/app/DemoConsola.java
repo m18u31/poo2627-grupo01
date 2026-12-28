@@ -163,7 +163,6 @@ public class DemoConsola {
 		Set<Tripulante> correcta = Set.of(astronauta8, astronauta9, astronauta10); // Grupo correcto
 
 		// Lotes de cargas de prueba
-		Set<CargaUtil> pesadas = Set.of(sonda, modulo, rover);
 		Set<CargaUtil> solosatelite = Set.of(satelite); // Solo satelite
 		Set<CargaUtil> solosonda = Set.of(sonda); // Solo sonda
 		Set<CargaUtil> sinsatelite = Set.of(sonda, modulo, rover); // Todo sin satelite
