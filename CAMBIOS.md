@@ -26,19 +26,35 @@ Estos son los cambios que he hecho en mi módulo respecto a la E1 y el por qué:
 
 **Encapsulación** En la entrega 1 se devolvían los objetos array directamente, lo cual violaba las reglas de encapsulación ya que un usuario podría cambiar el contenido del array sin pasar por el setter. Ahora se devuelve una copia con Set.copyOf()
 
-** Validación a la hora de instanciar un Astronauta** En entrega 1 se asignaban los valores por parámetro directamente. En la entrega 2 se implementan métodos de validación y se asignan valores a traves del setter.
+**Validación a la hora de instanciar un Astronauta** En entrega 1 se asignaban los valores por parámetro directamente. En la entrega 2 se implementan métodos de validación y se asignan valores a traves del setter.
 
-**Excepciones propias**Se implementó la Ecepción comprobado ElementoInvalidoException para manejar situaciones en las que los valores introducidos en elo métodos está fuera de rango o no son válidos.
+**Excepciones propias** Se implementó la Ecepción comprobado ElementoInvalidoException para manejar situaciones en las que los valores introducidos en elo métodos está fuera de rango o no son válidos.
 
-** Interfaz Identificable** He sustituido el método que devolvía el ID de un astronauta por el uso del método getCodigo() de la interfaz común Identificable.
+**Interfaz Identificable** He sustituido el método que devolvía el ID de un astronauta por el uso del método getCodigo() de la interfaz común Identificable.
 
-** Registro de Tripulantes** Se creó una clase adicional RegistroTripulantes para satisfacer los requsitos del enunciado en cuanto a la posibilidad de buscar, dar de alta o baja a un tripulante. Además el hecho de encapsular esas operaciones dentro de un objeto de tipo RegistroTripulantes responde a las características del patrón de diseño Repository.
+**Registro de Tripulantes** Se creó una clase adicional RegistroTripulantes para satisfacer los requsitos del enunciado en cuanto a la posibilidad de buscar, dar de alta o baja a un tripulante. Además el hecho de encapsular esas operaciones dentro de un objeto de tipo RegistroTripulantes responde a las características del **patrón de diseño Repository**.
 
-** Comparador tripulante** Se crea la clase ComparatorTripulantes que implementa la interfaz Comparator para satisfacer los requisitos del enunciado en cuanto al mecanismo utilizado para la ordenación de astronautas.Se sobrescribe el método Compare para ajustarnos al requisito de ordenación por apellidos y nombre.
+**Comparador tripulante** Se crea la clase ComparatorTripulantes que implementa la interfaz Comparator para satisfacer los requisitos del enunciado en cuanto al mecanismo utilizado para la ordenación de astronautas.Se sobrescribe el método Compare para ajustarnos al requisito de ordenación por apellidos y nombre.
 
-** Refuerzo de casos límite** Por ejemplo me aseguré que un astronauta no se añadiera a sí mismo como incompatible o preferente. O que un preferente fuera añadido como incompatible. 
+**Refuerzo de casos límite** Por ejemplo me aseguré que un astronauta no se añadiera a sí mismo como incompatible o preferente. O que un preferente fuera añadido como incompatible. 
 
 **Corrección de profesor** Añado los métodos toString() equals() y HashCode() que tenían que haberse implementado en la primera entrega.
+
+
+## Común
+
+**Agencia Espacial** Se crea la clase AgenciaEspacial para satisfacer los requisitos del enunciado para la segunda entrega. Además, con esta clase implementamos el **patrón de diseño Façade** por el cual interponemos una clase cuya instanciación de un objeto se puedan utilizar las clases del programa.
+
+**Generador de Informes** Se crea la clase de utilidad GeneradorInformes siguiendo el principio SOLID de responsabilidad única. Esta clase se utiliza unicamente para generar y escribir informes de misiones y astronautas en ficheros. **Patrón de diseño Utility**
+
+**Interfaz Identificable** Es una interfaz sencilla con un método, getCodigo(), para todo lo que se localiza por un código. Está en un paquete aparte, comun, para que la puedan usar los tres módulos
+
+
+**Excepciones** Se crean dos excepciones propias: ElementoInvalidoException y ElementoNoEncontradoException. Ambas son comporbadas y sirven para controlar eventos en los que un valor intorducido no entra en los criterios de validación (ElementoInvalidoException) y para manejar los diferentes estados en los que no se encuentra una elemento en un método (ElementoNoEncontradoException)
+
+**Demo Consola** Se hicieron cambios en la manera en la que se creaban y utilizaban los astronautas. En la primera entrega, cada vez que se llamaba a listadoAstronautas() se volvían a crear los astronautas. En esta entrega se hace uso del RegistroTripulantes para dar de lata a los tripulantes creados y cargar aquellos que sean necesarios para las pruebas de validación mediante los métodos específicos de búsqueda. También se adaptó DemoConsola para que interactuara directamente con AgenciaEspacial. De este modo se implementa el **patrón de diseño Façade**. E
+
+
 
  
   
