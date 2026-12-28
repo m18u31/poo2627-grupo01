@@ -38,7 +38,7 @@ Estos son los cambios que he hecho en mi módulo respecto a la E1 y el por qué:
 
 **Refuerzo de casos límite** Por ejemplo me aseguré que un astronauta no se añadiera a sí mismo como incompatible o preferente. O que un preferente fuera añadido como incompatible. 
 
-**Corrección de profesor** Añado los métodos toString() equals() y HashCode() que tenían que haberse implementado en la primera entrega.
+**Corrección de profesor** Añado los métodos toString() equals() y HashCode() que tenían que haberse implementado en la primera entrega. Se añade nacionalidad en tripulante y entidad en AstronautaInvitado.Además se corrige la implementación del método getExperienciaComputable(). Se Eliminan los comentarios TODO generados por el IDE.
 
 
 ## Común
