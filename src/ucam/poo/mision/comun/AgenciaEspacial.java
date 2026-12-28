@@ -1,7 +1,7 @@
 package ucam.poo.mision.comun;
 
 import java.io.IOException;
-
+import java.util.ArrayList;
 import java.util.List;
 import ucam.poo.mision.flota.RegistroFlota;
 import ucam.poo.mision.flota.Cohete;
@@ -299,6 +299,32 @@ public class AgenciaEspacial {
 	
 	
 	// ---------------------------------------------------------------- Otros
+	
+	/**
+	 * Devuelve todos los elementos de la agencia (cohetes, cargas, astronautas y misiones) en una sola lista.
+	 * <p>
+	 * La lista es de tipo Identificable y por lo tanto trata por igual los objetos independientemente de la clase.
+	 *
+	 * @return lista con todos los elementos de la agencia
+	 */
+	public List<Identificable> listarTodos() {
+		List<Identificable> todos = new ArrayList<>();
+		
+		for (Cohete cohete : flota.listarCohetes()) {
+			todos.add(cohete);
+		}
+		for (CargaUtil carga : flota.listarCargas()) {
+			todos.add(carga);
+		}
+		for (Tripulante tripulante : tripulantes.listadoTripulantes()) {
+			todos.add(tripulante);
+		}
+		for (Mision mision : misiones.listar()) {
+			todos.add(mision);
+		}
+		
+		return todos;
+	}
 	
 	/**
 	 * Devuelve (String) el nombre, la sede y el número de elementos de cada tipo.

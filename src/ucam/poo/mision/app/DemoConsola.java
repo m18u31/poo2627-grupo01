@@ -334,8 +334,12 @@ public class DemoConsola {
 		}
 		
 		System.out.println();
-		System.out.println("===== DATOS AGENCIA ESPACIAL =====");
+		System.out.println("===== TODOS LOS DATOS AGENCIA ESPACIAL =====");
 		System.out.println(agencia);
+		System.out.println("===== Elementos de la Agencia Espacial =====");
+		for (Identificable elemento : agencia.listarTodos()) {
+			System.out.println(elemento.getCodigo() + " -> " + elemento.getClass().getSimpleName());
+		}
 		
 		
 		// 4. INFORMES
