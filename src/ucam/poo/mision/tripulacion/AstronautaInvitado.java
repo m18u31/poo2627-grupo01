@@ -3,7 +3,9 @@ package ucam.poo.mision.tripulacion;
 import java.util.*;
 
 import ucam.poo.mision.comun.ElementoInvalidoException;
-
+/**
+ * Hereda de Tripulante. Se añade el atributo entidad.
+ */
 public class AstronautaInvitado extends Tripulante{
 
 	private String entidad;
@@ -13,7 +15,9 @@ public class AstronautaInvitado extends Tripulante{
 		this.entidad = entidad;
 		
 	}
-
+	/**
+	 * Se sobreescribe el método getExperienciaComputable heredado para su cálculo específico
+	 */
 	public int getExperienciaComputable() {
 		
 		return getHorasVuelo();

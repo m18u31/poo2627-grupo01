@@ -3,7 +3,9 @@ package ucam.poo.mision.tripulacion;
 import java.util.Set;
 
 import ucam.poo.mision.comun.ElementoInvalidoException;
-
+/**
+ * Hereda de Tripulante. Se añade el atributo misionesCompletadas.
+ */
 public class AstronautaDeCarrera extends Tripulante {
 	private int misionesCompletadas;
 	
@@ -20,16 +22,20 @@ public class AstronautaDeCarrera extends Tripulante {
 	public int getMisionesCompletadas() {
 		return misionesCompletadas;
 	}
-
+	public void setMisionesCompletadas(int misionesCompletadas) {
+		this.misionesCompletadas = misionesCompletadas;
+	}
+	
+/**
+ * Se sobreescribe el método getExperienciaComputable heredado para su cálculo específico
+ */
 	@Override
 	public int getExperienciaComputable() {
 		
 		return getHorasVuelo() + (getMisionesCompletadas() * 100);
 	}
 
-	public void setMisionesCompletadas(int misionesCompletadas) {
-		this.misionesCompletadas = misionesCompletadas;
-	}
+	
 
 	
 
