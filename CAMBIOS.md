@@ -19,7 +19,6 @@ Estos son los cambios que he hecho en mi módulo respecto a la E1 y el por qué:
 
 ## Tripulación
 
-
 Estos son los cambios que he hecho en mi módulo respecto a la E1 y el por qué:
 
 **Colecciones en lugar de Arrays.** En la primera entrega los atributos de Tripulante: necesidades, incompatibles y preferentes estaban implementados como arrays. En esta entrega están implementados como HashSet. Se eligió HashSet porque añade flexibilidad respecto a arrays y además, comparado con otras soluciones, HashSet no admite elementos repetidos por lo que es una solución óptima.
@@ -39,6 +38,43 @@ Estos son los cambios que he hecho en mi módulo respecto a la E1 y el por qué:
 **Refuerzo de casos límite** Por ejemplo me aseguré que un astronauta no se añadiera a sí mismo como incompatible o preferente. O que un preferente fuera añadido como incompatible. 
 
 **Corrección de profesor** Añado los métodos toString() equals() y hashCode() que tenían que haberse implementado en la primera entrega. Se añade nacionalidad en tripulante y entidad en AstronautaInvitado.Además se corrige la implementación del método getExperienciaComputable(). Se Eliminan los comentarios TODO generados por el IDE.
+
+
+## Misiones
+
+Estos son los cambios que he hecho en mi módulo respecto a la E1 y el por qué:
+
+**La masa total usa la masa efectiva y se calcula en el momento.** En la E1 la masa total sumaba la masa de las cargas en lugar de su masa efectiva, se calculaba una sola vez al crear la misión y se guardaba en un atributo. De esta manera, no se actualizaba al cambiar la tripulación o las cargas. Ahora, calcularMasaTotal() suma getMasaEfectiva() de cada carga (más 120 kg por astronauta en Tripulada) y getMasaTotal() la calcula cada vez que se consulta. He eliminado el atributo masaTotal y el método setMasaTotal() que además permitía poner una masa cualquiera desde fuera y saltarse la regla 1.
+
+**Nadie puede saltarse las reglas desde fuera.** En la E1 setEstado() era público y misionLista() recibía un boolean, de esta forma se podía poner una misión en lista o lanzada sin comprobar nada. Ahora el estado solo cambia dentro de los métodos misionLista, misionLanzada, misionCompletada y misionCancelada. Y misionLista() comprueba las reglas por sí misma. Las reglas se comprueban también antes del lanzamiento, por si algo ha cambiado entre medias. El código de la misión es final y ya no tiene setter.
+
+**Los datos solo se modifican durante la planificación.** Todos los setters y asignarTripulacion() llaman a comprobarPlanificada(). Si la misión ya está lista, lanzada, completada o cancelada, lanzan una OperacionNoPermitidaException. Así no se puede cambiar la tripulación o el cohete de una misión que ya ha pasado las reglas.
+
+**Los constructores validan los datos.** En la E1 se podía crear una misión sin nombre o sin cohete. Ahora el constructor usa los setters y, si algún dato no es válido, lanza una IllegalArgumentException, por lo tanto no puede existir una misión inválida. El código se asigna al final para no gastar un número si la creación falla.
+
+**Colecciones en lugar de arrays.** Las cargas son un Set<CargaUtil> y la tripulación un Set<Tripulante> porque una misión no puede llevar dos veces la misma carga ni al mismo astronauta, y el Set lo impide usando el equals() y el hashCode() por código de esas clases. Los getters devuelven una copia, para que nadie pueda modificar la misión desde fuera sin pasar por sus métodos. Así se corrige que los getters de la E1 devolvieran los arrays internos.
+
+**Bitácora como clase propia (composición).** La bitácora es ahora la clase Bitacora, que guarda sus entradas en una List<String>. La crea la misión al construirse, es final y no se comparte con ningún otro objeto, por lo que es una composición. Cada entrada se guarda con su fecha automáticamente y desde fuera solo se puede obtener una copia. Al ser una lista ya no tiene un tamaño fijo, así que desaparece el problema del límite de 100 entradas del array de la E1.
+
+**Excepciones propias.** He creado dos:
+- ReglaSeguridadException es comprobada porque incumplir una regla es una situación normal aunque el programa esté bien escrito y quien llama debe tratarla. Indica qué regla se ha incumplido mediante el enum ReglaSeguridad y explica el motivo en el mensaje.
+- OperacionNoPermitidaException no es comprobada porque indica un uso incorrecto que se puede evitar consultando antes el estado. Por ejemplo, lanzar una misión que no está lista o modificar una que ya no está planificada.
+
+**Reglas de seguridad no devuelven boolean.** Las reglas de seguridad ya no devuelven boolean, cada una lanza la excepción con su motivo. Antes de relanzarla, misionLista() y misionLanzada() anotan el rechazo en la bitácora.
+
+**Reglas de seguridad no accesibles desde fuera.** En la E1 los métodos de las reglas (seguridadMasas(), seguridadAforo(), seguridadTotal()...) eran públicos. Ahora los de cada regla son privados y seguridadTotal() es protegido para que las reglas solo se ejecuten desde misionLista() y misionLanzada() (sonn las que deciden qué hacer si se incumplen).
+
+**Regla 5: cuándo se reserva el cohete.** Durante la planificación el cohete es solo una propuesta y queda reservado al pasar la misión a lista. Así, varias misiones pueden planificarse con el mismo cohete, pero solo una puede llegar a lista y la regla 5 se comprueba en ese momento y antes del lanzamiento. Para cambiar el estado del cohete, Mision usa los métodos asignar(), liberar() y completarMision() de Cohete en lugar del antiguo setEstado(). Al cancelar una misión lista, el cohete se libera.
+
+**equals, hashCode y toString.** Se redefinen en Mision. Dos misiones son iguales si son de la misma clase y tienen el mismo código. Tripulada y NoTripulada amplían el toString() de Mision con su tripulación y su centro de control.
+
+**Interfaz Identificable.** Mision implementa la interfaz común Identificable para que la agencia pueda tratarla igual que a cohetes, cargas y astronautas.
+
+**RegistroMisiones.** Es la clase que gestiona las misiones (alta, baja, búsqueda por código y listados). Las guarda en un LinkedHashMap<String, Mision> con el código como clave porque así se localizan directamente y además se conserva el orden de alta. No se puede dar de baja una misión lista (tiene el cohete reservado y primero hay que cancelarla) ni una lanzada. listarPorEstados() devuelve las misiones planificadas y listas para el informe. Al igual que RegistroFlota y RegistroTripulantes, sigue el patrón Repository.
+
+**Consulta de la tripulación.** He añadido getTripulacion() en Tripulada (que devuelve una copia) porque el informe necesita la tripulación.
+
+**Javadoc.** Las clases públicas del módulo están documentadas.
 
 
 ## Común
