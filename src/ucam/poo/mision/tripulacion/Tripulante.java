@@ -12,10 +12,15 @@ public abstract class Tripulante implements Identificable {
 	 * Las especialidades se declaran de tipo Especialidad que declaramos como una enumeración
 	 */
 	public enum Especialidad {
+		/** Comandante */
 		COMANDANTE,
+		/** Piloto */
 		PILOTO,
+		/** Ingeniero */
 		INGENIERO,
+		/** Medico */
 		MEDICO,
+		/** Cientifico */
 		CIENTIFICO
 	}
 	private String nombre;

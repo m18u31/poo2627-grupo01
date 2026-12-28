@@ -197,7 +197,7 @@ public class AgenciaEspacial {
 	
 	/**
 	 * Da de alta un tripulante en la agencia espacial
-	 * @param tripulante
+	 * @param tripulante tripulante que se da de alta
 	 * @throws IllegalArgumentException si el tripulante es null o ya existe otro con el mismo código
 	 */
 	public void altaTripulante (Tripulante tripulante) {
@@ -206,7 +206,7 @@ public class AgenciaEspacial {
 	
 	/**
 	 * Busca un Tripulante por un código 
-	 * @param codigo
+	 * @param codigo código del tripulante
 	 * @return Objeto de tipo Tripulante encontrado
 	 * @throws ElementoNoEncontradoException si no existe ningún tripulante con el código indicado
 	 */
@@ -215,7 +215,7 @@ public class AgenciaEspacial {
 	}
 	/**
 	 * Da de baja un tripulante de la agencia espacial
-	 * @param codigo
+	 * @param codigo código del tripulante
 	 * @throws ElementoNoEncontradoException si no existe ningún tripulante con el código indicado
 	 */
 	public void bajaTripulante (String codigo) throws ElementoNoEncontradoException {
@@ -223,7 +223,7 @@ public class AgenciaEspacial {
 	}
 	/**
 	 * Devuelve la lista de tripulantes contenida en el registro ordenados por apellidos y nombre
-	 * @return
+	 * @return lista de tripulantes ordenada por apellidos y nombre
 	 */
 	public List<Tripulante> listarTripulantes(){
 		return tripulantes.listadoTripulantes();

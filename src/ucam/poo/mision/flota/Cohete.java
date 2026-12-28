@@ -73,6 +73,11 @@ public class Cohete implements Identificable {
 		return codigo;
 	}
 	
+    /**
+     * Devuelve el modelo del cohete.
+     *
+     * @return el modelo del cohete
+     */
 	public String getModelo() {
 		return modelo;
 	}

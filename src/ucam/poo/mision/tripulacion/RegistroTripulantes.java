@@ -17,6 +17,12 @@ import ucam.poo.mision.comun.*;
 public class RegistroTripulantes {
 	
 	private final Map<String,Tripulante> tripulantes = new LinkedHashMap<>();
+	
+	/** Constructor vacío para RegistroTripulantes */
+	public RegistroTripulantes() {
+		
+	}
+	
 	/**
 	 * Método para dar de alta a un tripulante.Manejamos los casos en que ya existe o es null.
 	 * @param tripulante El tripulante que queremos dar de alta

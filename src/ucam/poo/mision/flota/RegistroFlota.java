@@ -12,6 +12,11 @@ import ucam.poo.mision.comun.Identificable;
 public class RegistroFlota {
 	private final Map<String, Cohete> cohetes = new HashMap<>();
 	private final Map<String, CargaUtil> cargas = new HashMap<>();
+	
+	/** Constructor vacío para RegistroFlota */
+	public RegistroFlota() {
+		
+	}
 
 	/**
 	 * Da de alta un cohete. Da un error si es null o si ya existe.
