@@ -10,8 +10,8 @@ Estos son los cambios que he hecho en mi módulo respecto a la E1 y el por qué:
 
 **Interfaz Identificable.** Es una interfaz sencilla con un método, getCodigo(), para todo lo que se localiza por un código. Está en un paquete aparte, comun, para que la puedan usar los tres módulos. En Flota la implementan Cohete y CargaUtil (por eso getIdentificador() ahora se llama getCodigo()).
 
-**Excepciones propias.** He creado dos, las dos comprobadas porque son situaciones que pueden pasar aunque el código esté bien escrito: ElementoNoEncontradoException, cuando se busca un código que no existe, y CoheteNoDisponibleException, cuando se intenta dar de baja un cohete que está asignado a una misión.
+**Excepciones propias.** He creado dos, las dos comprobadas porque son situaciones que pueden pasar aunque el código esté bien escrito: ElementoNoEncontradoException, cuando se busca un código que no existe, y CoheteNoDisponibleException, cuando un cohete no está disponible para lo que se pide, por ejemplo al darlo de baja si está asignado a una misión.
 
-**RegistroFlota.** Es la clase que gestiona los cohetes y las cargas: altas, bajas, búsquedas y listados. Los guarda en Map<String, ...> con el código como clave, en lugar de arrays, porque así se localizan directamente por su código. Los listados devuelven una copia, para que desde fuera no se pueda modificar lo que hay guardado.
+**RegistroFlota.** Es la clase que gestiona los cohetes y las cargas: altas, bajas, búsquedas y listados. Los guarda en Map<String, ...> con el código como clave, en lugar de arrays, porque así se localizan directamente por su código. Los listados devuelven una copia, para que desde fuera no se pueda modificar lo que hay guardado. La AgenciaEspacial lo tiene como atributo y lo crea ella misma, y ofrece el alta, la baja, la búsqueda y el listado de cohetes y cargas.
 
 **Javadoc.** Las clases públicas del módulo están documentadas.
