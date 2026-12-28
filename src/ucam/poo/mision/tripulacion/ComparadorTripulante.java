@@ -12,8 +12,12 @@ public class ComparadorTripulante implements Comparator<Tripulante> {
 
 	@Override
 	public int compare(Tripulante o1, Tripulante o2) {
-		
-		return o1.getApellidosNombre().compareToIgnoreCase(o2.getApellidosNombre());
+		if (o1.getApellido1().compareToIgnoreCase(o2.getApellido1())==0) {
+			if (o1.getApellido2().compareToIgnoreCase(o2.getApellido2())==0){
+				return o1.getNombre().compareToIgnoreCase(o2.getNombre());
+			}return o1.getApellido2().compareToIgnoreCase(o2.getApellido2());
+		}
+		return o1.getApellido1().compareToIgnoreCase(o2.getApellido1());
 		
 	}
 

@@ -116,11 +116,6 @@ public abstract class Tripulante implements Identificable {
 		}
 	}
 	
-	public String getApellidosNombre() {
-		
-		return this.getApellido1().trim()+this.getApellido2().trim()+this.getNombre().trim();
-		
-	}
 	
 	public String getNacionalidad() {
 		return nacionalidad;
