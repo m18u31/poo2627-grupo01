@@ -1,6 +1,6 @@
 package ucam.poo.mision.flota;
 
-/** Se lanza cuando un cohete no se puede dar de baja porque está asignado a una misión */
+/** Error que se produce cuando un cohete no está disponible para lo que se pide, por ejemplo al darlo de baja si está asignado a una misión. */
 public class CoheteNoDisponibleException extends Exception {
 	private static final long serialVersionUID = 1L;
 
