@@ -84,7 +84,7 @@ public class Tripulada extends Mision {
 	    
 	    if (tripulacion == null) { //tripulacion == null significa "sin tripulacion", por lo tanto...
 	    	this.tripulacion = new HashSet<>(); //...guardamos un conjunto vacio y asi nunca es null
-	    	lineaBitacora("Tripulación asignada."); //Bitacora
+	    	lineaBitacora("Tripulación asignada (vacia)."); //Bitacora
 			return;
 	    }
 	    
