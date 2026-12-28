@@ -9,7 +9,9 @@ import java.util.Comparator;
  *Devuelve 0 si los objetos son iguales.
  */
 public class ComparadorTripulante implements Comparator<Tripulante> {
-
+/**
+ * Comparamos primero el primer apellido, luego el sugundo y si son iguales finalmente el nombre.
+ */
 	@Override
 	public int compare(Tripulante o1, Tripulante o2) {
 		if (o1.getApellido1().compareToIgnoreCase(o2.getApellido1())==0) {
