@@ -11,6 +11,8 @@ import ucam.poo.mision.comun.*;
 	 * Nos permite buscar tripulantes por clave. 
 	 * se podría haber utilizado HashMap porque ya ordenamos explícitamente los tripulantes.
 	 * LinkedHashMap sirve por si dos o más tripulantes tienen el mismo nombre y apellidos ya que los ordenará por orden de alta.
+	 * Esta clase añade un nivel de abstracción y sigue los principios de bajo acoplamiento compatible con el patrón de diseño Repository. 
+	 * De este modo, los cambios realizados en el futuro en esta clase no afectarán a la clase AgenciaEspacial.
  */
 public class RegistroTripulantes {
 	

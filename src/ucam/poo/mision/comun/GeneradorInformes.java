@@ -19,13 +19,14 @@ public class GeneradorInformes {
 	 */
 	
 	private GeneradorInformes() {
-		/**
-		 * Escribe el listado de astronautas.
-		 * @param fichero ruta del fichero
-		 * @param lista Listado de astronautas ordenados
-		 * @throws IOException si no se puede escribir el fichero
-		 */	
+		
 	}
+	/**
+	 * Escribe el listado de astronautas.
+	 * @param fichero ruta del fichero
+	 * @param lista Listado de astronautas ordenados
+	 * @throws IOException si no se puede escribir el fichero
+	 */	
 	public static void informeTripulantes(String fichero, List<Tripulante> lista) throws IOException {
 		
 		List<String> lineas = new ArrayList<>();

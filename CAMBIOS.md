@@ -32,7 +32,7 @@ Estos son los cambios que he hecho en mi módulo respecto a la E1 y el por qué:
 
 **Interfaz Identificable** He sustituido el método que devolvía el ID de un astronauta por el uso del método getCodigo() de la interfaz común Identificable.
 
-**Registro de Tripulantes** Se creó una clase adicional RegistroTripulantes para satisfacer los requsitos del enunciado en cuanto a la posibilidad de buscar, dar de alta o baja a un tripulante. Además el hecho de encapsular esas operaciones dentro de un objeto de tipo RegistroTripulantes responde a las características del **patrón de diseño Repository**.
+**Registro de Tripulantes** Se creó una clase adicional RegistroTripulantes para satisfacer los requsitos del enunciado en cuanto a la posibilidad de buscar, dar de alta o baja a un tripulante. Además el hecho de encapsular esas operaciones dentro de un objeto de tipo RegistroTripulantes responde a las características del **patrón de diseño Repository**. La principal ventaja sería que AgenciaEspacial es ajena a como se implementan los métodos en RegistroTripulantes. Aporta flexibilidad ya que si en un futuro se decide cambiar LinkedHashMap por HashMap, AgenciaEspacial no se ve afectada por los cambios.
 
 **Comparador tripulante** Se crea la clase ComparatorTripulantes que implementa la interfaz Comparator para satisfacer los requisitos del enunciado en cuanto al mecanismo utilizado para la ordenación de astronautas.Se sobrescribe el método Compare para ajustarnos al requisito de ordenación por apellidos y nombre.
 
@@ -52,7 +52,7 @@ Estos son los cambios que he hecho en mi módulo respecto a la E1 y el por qué:
 
 **Excepciones** Se crean dos excepciones propias: ElementoInvalidoException y ElementoNoEncontradoException. Ambas son comporbadas y sirven para controlar eventos en los que un valor intorducido no entra en los criterios de validación (ElementoInvalidoException) y para manejar los diferentes estados en los que no se encuentra una elemento en un método (ElementoNoEncontradoException)
 
-**Demo Consola** Se hicieron cambios en la manera en la que se creaban y utilizaban los astronautas. En la primera entrega, cada vez que se llamaba a listadoAstronautas() se volvían a crear los astronautas. En esta entrega se hace uso del RegistroTripulantes para dar de lata a los tripulantes creados y cargar aquellos que sean necesarios para las pruebas de validación mediante los métodos específicos de búsqueda. También se adaptó DemoConsola para que interactuara directamente con AgenciaEspacial. De este modo se implementa el **patrón de diseño Façade**. E
+**Demo Consola** Se hicieron cambios en la manera en la que se creaban y utilizaban los astronautas. En la primera entrega, cada vez que se llamaba a listadoAstronautas() se volvían a instanciar los astronautas. En esta entrega se hace uso del RegistroTripulantes para dar de alta a los tripulantes creadosPara formar las distintas tripulaciones de prueba se reutilizan las referencias a los objetos ya creados con Set.of() evitando la duplicación de instancias.. También se adaptó DemoConsola para que interactuara directamente con AgenciaEspacial. De este modo se implementa el **patrón de diseño Façade**. E
 
 
 
