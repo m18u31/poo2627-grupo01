@@ -13,11 +13,19 @@ import ucam.poo.mision.misiones.Mision;
  */
 public class GeneradorInformes {
 	/**
-	 * Escribe el listado de astronautas.
-	 * @param fichero ruta del fichero
-	 * @param lista Listado de astronautas ordenados
-	 * @throws IOException si no se puede escribir el fichero
+	 * En esta clase todos lo métodos son static. Por tanto no hay necesidad de que una clase externa pueda instanciar un objeto
+	 * de la clase GeneradorInformes para utilizar sus métodos. Por ese motivo se implementa un constructor privado, para que no esté disponible
+	 * el constructor por defecto de Java. Esta clase cumple con los requisitos del patrón de diseño Utility
 	 */
+	
+	private GeneradorInformes() {
+		/**
+		 * Escribe el listado de astronautas.
+		 * @param fichero ruta del fichero
+		 * @param lista Listado de astronautas ordenados
+		 * @throws IOException si no se puede escribir el fichero
+		 */	
+	}
 	public static void informeTripulantes(String fichero, List<Tripulante> lista) throws IOException {
 		
 		List<String> lineas = new ArrayList<>();
