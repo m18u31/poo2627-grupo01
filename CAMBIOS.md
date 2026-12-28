@@ -95,7 +95,7 @@ Estos son los cambios que he hecho en mi módulo respecto a la E1 y el por qué:
 
 **Generador de Informes.** Se crea la clase GeneradorInformes para generar y escribir en ficheros los dos informes del enunciado (informe_astronautas.txt e informe_misiones.txt).
 
-**Patrones de diseño.** Se aplican tres patrones:
+**Patrones de diseño.** Se aplican cuatro patrones:
 - Facade, en AgenciaEspacial.
 - Template, en CargaUtil.
 - Repository, en RegistroFlota, RegistroTripulantes y RegistroMisiones.
