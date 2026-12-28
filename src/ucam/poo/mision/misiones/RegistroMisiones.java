@@ -15,6 +15,11 @@ import ucam.poo.mision.comun.ElementoNoEncontradoException;
 public class RegistroMisiones {
 	/** Misiones registradas indexadas por su código. */
 	private final Map<String, Mision> misiones = new LinkedHashMap<>();
+	
+	/** Constructor vacío para RegistroMisiones */
+	public RegistroMisiones() {
+		
+	}
 
 	/**
 	 * Da de alta una misión en el registro.
