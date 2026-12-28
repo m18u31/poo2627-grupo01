@@ -16,6 +16,9 @@ import ucam.poo.mision.tripulacion.*;
 /**
  * Agencia espacial que gestiona el Centro de Control de Misiones.
  * <p>
+ * Se Aplica el patrón Facade que ofrece un único punto de entrada a flota, tripulación y misiones, de modo que los clientes 
+ * no necesitan conocer los registros ni cómo se guardan los datos.
+ * <p>
  * Tiene un nombre y una sede, y mantiene el registro de sus cohetes, cargas útiles, astronautas y misiones. 
  * Permite dar de alta, dar de baja, consultar y listar cada tipo de elemento, localizarlo por su código y generar los informes.
  * <p>
