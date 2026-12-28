@@ -12,7 +12,7 @@ Estos son los cambios que he hecho en mi módulo respecto a la E1 y el por qué:
 
 **Excepciones propias.** He creado dos, las dos comprobadas porque son situaciones que pueden pasar aunque el código esté bien escrito: ElementoNoEncontradoException, cuando se busca un código que no existe, y CoheteNoDisponibleException, cuando un cohete no está disponible para lo que se pide, por ejemplo al darlo de baja si está asignado a una misión.
 
-**RegistroFlota.** Es la clase que gestiona los cohetes y las cargas: altas, bajas, búsquedas y listados. Los guarda en Map<String, ...> con el código como clave, en lugar de arrays, porque así se localizan directamente por su código. Los listados devuelven una copia, para que desde fuera no se pueda modificar lo que hay guardado. La AgenciaEspacial lo tiene como atributo y lo crea ella misma, y ofrece el alta, la baja, la búsqueda y el listado de cohetes y cargas.
+**RegistroFlota.** Es la clase que gestiona los cohetes y las cargas: altas, bajas, búsquedas y listados. Los guarda en Map<String, ...> con el código como clave, en lugar de arrays, porque así se localizan directamente por su código. Los listados devuelven una copia, para que desde fuera no se pueda modificar lo que hay guardado. La AgenciaEspacial lo tiene como atributo y lo crea ella misma, y ofrece el alta, la baja, la búsqueda y el listado de cohetes y cargas. Al igual que RegistroFlota y RegistroTripulantes, sigue el patrón Repository.
 
 **Javadoc.** Las clases públicas del módulo están documentadas.
 
@@ -79,18 +79,23 @@ Estos son los cambios que he hecho en mi módulo respecto a la E1 y el por qué:
 
 ## Común
 
-**Agencia Espacial** Se crea la clase AgenciaEspacial para satisfacer los requisitos del enunciado para la segunda entrega. Además, con esta clase implementamos el **patrón de diseño Façade** por el cual interponemos una clase cuya instanciación de un objeto se puedan utilizar las clases del programa.
+**Agencia Espacial** Se crea la clase AgenciaEspacial para satisfacer los requisitos del enunciado para la segunda entrega. Además, con esta clase implementamos el **patrón de diseño Facade** por el cual interponemos una clase cuya instanciación de un objeto se puedan utilizar las clases del programa.
 
 **Generador de Informes** Se crea la clase de utilidad GeneradorInformes siguiendo el principio SOLID de responsabilidad única. Esta clase se utiliza unicamente para generar y escribir informes de misiones y astronautas en ficheros. **Patrón de diseño Utility**
 
-**Interfaz Identificable** Es una interfaz sencilla con un método, getCodigo(), para todo lo que se localiza por un código. Está en un paquete aparte, comun, para que la puedan usar los tres módulos
-
+**Interfaz Identificable** Es una interfaz sencilla con un método, getCodigo(), para todo lo que se localiza por un código. Está en el paquete comun para que la puedan usar los tres módulos. Además, se usa como tipo en AgenciaEspacial.listarTodos() ya que devuelve una List<Identificable> con todos los elementos de la agencia. DemoConsola los recorre con el mismo código sin saber de qué clase es cada uno.
 
 **Excepciones** Se crean dos excepciones propias: ElementoInvalidoException y ElementoNoEncontradoException. Ambas son comporbadas y sirven para controlar eventos en los que un valor intorducido no entra en los criterios de validación (ElementoInvalidoException) y para manejar los diferentes estados en los que no se encuentra una elemento en un método (ElementoNoEncontradoException)
 
-**Demo Consola** Se hicieron cambios en la manera en la que se creaban y utilizaban los astronautas. En la primera entrega, cada vez que se llamaba a listadoAstronautas() se volvían a instanciar los astronautas. En esta entrega se hace uso del RegistroTripulantes para dar de alta a los tripulantes creados para formar las distintas tripulaciones de prueba se reutilizan las referencias a los objetos ya creados con Set.of() evitando la duplicación de instancias.. También se adaptó DemoConsola para que interactuara directamente con AgenciaEspacial. De este modo se implementa el **patrón de diseño Façade**. E
+**Demo Consola** Se hicieron cambios en la manera en la que se creaban y utilizaban los astronautas. En la primera entrega, cada vez que se llamaba a listadoAstronautas() se volvían a instanciar los astronautas. En esta entrega, cada cohete, carga y astronauta se crea una sola vez y se da de alta en la agencia. Para formar las distintas tripulaciones y lotes de cargas de prueba, se reutilizan las referencias a los objetos ya creados con Set.of(), evitando la duplicación de instancias. También se adaptó DemoConsola para que interactuara directamente con AgenciaEspacial. De este modo se implementa el **patrón de diseño Facade**.
 
+**Colecciones.** En la aplicación se usan las tres colecciones por distintos motivos.
 
+**Generador de Informes.** Se crea la clase GeneradorInformes para generar y escribir en ficheros los dos informes del enunciado (informe_astronautas.txt e informe_misiones.txt).
 
- 
-  
+**Patrones de diseño.** Se aplican tres patrones:
+- Facade, en AgenciaEspacial.
+- Template, en CargaUtil.
+- Repository, en RegistroFlota, RegistroTripulantes y RegistroMisiones.
+
+**Javadoc.** Las clases públicas de comun y app están documentadas.
