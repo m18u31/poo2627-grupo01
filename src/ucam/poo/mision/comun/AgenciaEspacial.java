@@ -2,9 +2,7 @@ package ucam.poo.mision.comun;
 
 import java.io.IOException;
 
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import ucam.poo.mision.flota.RegistroFlota;
 import ucam.poo.mision.flota.Cohete;
 import ucam.poo.mision.flota.CargaUtil;
@@ -287,7 +285,8 @@ public class AgenciaEspacial {
 	 * @throws IOException si no se puede escribir el fichero
 	 */
 	public void generarInformeMisiones(String fichero) throws IOException {
-		GeneradorInformes.informeMisiones(fichero, misiones.listar());
+		EstadoMision[] estados = { EstadoMision.PLANIFICADA, EstadoMision.LISTA };
+		GeneradorInformes.informeMisiones(fichero, misiones.listarPorEstados(estados));
 	}
 	/**
 	 * Escribe en un fichero el listado de astronautas ordenado por apellidos y nombre (variante A). Están incluidos su código y experiencia computable.

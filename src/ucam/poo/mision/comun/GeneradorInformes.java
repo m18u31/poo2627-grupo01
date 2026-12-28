@@ -5,9 +5,7 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 
-import ucam.poo.mision.misiones.EstadoMision;
 import ucam.poo.mision.misiones.Mision;
 
 public class GeneradorInformes {
@@ -35,16 +33,14 @@ public class GeneradorInformes {
 	 * Escribe el listado de misiones planificadas y listas.
 	 *
 	 * @param fichero      ruta del fichero
-	 * @param misiones     todas las misiones de la agencia
+	 * @param misiones     misiones que se incluyen en el informe (filtradas)
 	 * @throws IOException si no se puede escribir el fichero
 	 */
 	public static void informeMisiones(String fichero, List<Mision> misiones) throws IOException {
 		List<String> lineas = new ArrayList<>();
 		lineas.add("LISTADO DE MISIONES PLANIFICADAS Y LISTAS");
 		for (Mision m : misiones) {
-			if (m.getEstado() == EstadoMision.PLANIFICADA || m.getEstado() == EstadoMision.LISTA) {
-				lineas.add(m.toString());
-			}
+			lineas.add(m.toString());
 		}
 		escribirFichero(fichero, lineas);
 	}
