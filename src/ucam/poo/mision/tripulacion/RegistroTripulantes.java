@@ -8,9 +8,18 @@ import ucam.poo.mision.comun.*;
 
 
 public class RegistroTripulantes {
-	
+	/**
+	 * Utilizamos LinkedHashMap para representar la colección de tripulantes.
+	 * Nos permite buscar tripulantes por clave. 
+	 * se podría haber utilizado HashMap porque ya ordenamos explícitamente los tripulantes.
+	 * LinkedHashMap sirve por si dos o más tripulantes tienen el mismo nombre y apellidos ya que los ordenará por orden de alta.
+	 * 
+	 */
 	private final Map<String,Tripulante> tripulantes = new LinkedHashMap<>();
-	
+	/**
+	 * Método para dar de alta a un tripulante.Manejamos los casos en que ya existe o es null.
+	 * @param tripulante El tripulante que queremos dar de alta
+	 */
 	public void altaTripulante(Tripulante tripulante) {
 		
 		if (tripulante == null) {
@@ -24,7 +33,12 @@ public class RegistroTripulantes {
 		tripulantes.put(tripulante.getCodigo(), tripulante);
 		
 	}
-	
+	/**
+	 * Devuelve un Tripulante a partir de un código si éste existe
+	 * @param codigo Código identificador para la búsqueda
+	 * @return Tripulante encontrado
+	 * @throws ElementoNoEncontradoException Si no se encuentra el tripulante
+	 */
 	public Tripulante buscar (String codigo) throws ElementoNoEncontradoException{
 		
 		Tripulante tripulante = tripulantes.get(codigo);
@@ -33,6 +47,12 @@ public class RegistroTripulantes {
 		}
 		return tripulante;
 	}
+	/**
+	 * Permite dar de baja a un tripulante por su código. Se utiliza el método buscar(String codigo) 
+	 * Sie el Tripulante existe se da de baja.
+	 * @param codigo
+	 * @throws ElementoNoEncontradoException Si el tripulante no existe
+	 */
 	
 	public void baja(String codigo) throws ElementoNoEncontradoException {
 		
@@ -43,7 +63,10 @@ public class RegistroTripulantes {
 		tripulantes.remove(codigo);
 	}
 	
-	
+	/**
+	 * Devuelve una lista de tripulantes ordenados por apellido y nombre
+	 * @return 
+	 */
 	public List<Tripulante> listadoTripulantes (){
 		
 		List<Tripulante> listaTripulantes = new ArrayList<>(tripulantes.values());						
@@ -53,7 +76,10 @@ public class RegistroTripulantes {
 		
 		
 	}
-	
+	/**
+	 * Devuelve un entero con el tamaño del registro de tripulantes.
+	 * @return
+	 */
 	public int getNumTripulantes() {
 		return tripulantes.size();
 	}
