@@ -20,11 +20,20 @@ import ucam.poo.mision.tripulacion.*;
 public class DemoConsola {
 	
 	/**
+	 * En esta clase todos lo métodos son static. Por tanto no hay necesidad de que una clase externa pueda instanciar un objeto
+	 * de la clase DemoConsola para utilizar sus métodos. Por ese motivo se implementa un constructor privado, para que no esté disponible
+	 * el constructor por defecto de Java.
+	 */
+	private DemoConsola() {
+		
+	}
+	
+	/**
 	 * Metodo para imprimir la bitacora de una mision.
 	 *
 	 * @param mision misión cuya bitácora se muestra
 	 */
-	public static void imprimirBitacora(Mision mision) {
+	private static void imprimirBitacora(Mision mision) {
 		System.out.println("Bitacora de la mision " + mision.getCodigo() + " (" + mision.getNombre() + "):");
 		for (String entrada : mision.getBitacora()) {
 			System.out.println(" " + entrada);

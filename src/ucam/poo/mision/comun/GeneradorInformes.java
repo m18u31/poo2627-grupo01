@@ -7,20 +7,22 @@ import java.util.ArrayList;
 import java.util.List;
 
 import ucam.poo.mision.misiones.Mision;
+
 /**
  * Clase responsable de generar los informes de astronautas ordenados por apellidos y nombres y de las misiones planificadas y listas
  * on su cohete, su tripulación, sus cargas y la masa total de lanzamiento.
  */
 public class GeneradorInformes {
+	
 	/**
 	 * En esta clase todos lo métodos son static. Por tanto no hay necesidad de que una clase externa pueda instanciar un objeto
 	 * de la clase GeneradorInformes para utilizar sus métodos. Por ese motivo se implementa un constructor privado, para que no esté disponible
 	 * el constructor por defecto de Java. Esta clase cumple con los requisitos del patrón de diseño Utility
 	 */
-	
 	private GeneradorInformes() {
 		
 	}
+	
 	/**
 	 * Escribe el listado de astronautas.
 	 * @param fichero ruta del fichero
