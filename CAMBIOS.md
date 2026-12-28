@@ -97,5 +97,6 @@ Estos son los cambios que he hecho en mi módulo respecto a la E1 y el por qué:
 - Facade, en AgenciaEspacial.
 - Template, en CargaUtil.
 - Repository, en RegistroFlota, RegistroTripulantes y RegistroMisiones.
+- Utility, en GeneradorInformes.
 
 **Javadoc.** Las clases públicas de comun y app están documentadas.
