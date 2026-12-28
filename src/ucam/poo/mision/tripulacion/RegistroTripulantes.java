@@ -6,15 +6,14 @@ import java.util.Map;
 
 import ucam.poo.mision.comun.*;
 
-
-public class RegistroTripulantes {
-	/**
-	 * Utilizamos LinkedHashMap para representar la colección de tripulantes.
+/**
+ * Utilizamos LinkedHashMap para representar la colección de tripulantes.
 	 * Nos permite buscar tripulantes por clave. 
 	 * se podría haber utilizado HashMap porque ya ordenamos explícitamente los tripulantes.
 	 * LinkedHashMap sirve por si dos o más tripulantes tienen el mismo nombre y apellidos ya que los ordenará por orden de alta.
-	 * 
-	 */
+ */
+public class RegistroTripulantes {
+	
 	private final Map<String,Tripulante> tripulantes = new LinkedHashMap<>();
 	/**
 	 * Método para dar de alta a un tripulante.Manejamos los casos en que ya existe o es null.

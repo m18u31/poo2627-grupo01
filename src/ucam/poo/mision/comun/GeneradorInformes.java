@@ -7,9 +7,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 import ucam.poo.mision.misiones.Mision;
-
+/**
+ * Clase responsable de generar los informes de astronautas ordenados por apellidos y nombres y de las misiones planificadas y listas
+ * on su cohete, su tripulación, sus cargas y la masa total de lanzamiento.
+ */
 public class GeneradorInformes {
-	
+	/**
+	 * Escribe el listado de astronautas.
+	 * @param fichero ruta del fichero
+	 * @param lista Listado de astronautas ordenados
+	 * @throws IOException si no se puede escribir el fichero
+	 */
 	public static void informeTripulantes(String fichero, List<Tripulante> lista) throws IOException {
 		
 		List<String> lineas = new ArrayList<>();
