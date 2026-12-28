@@ -11,6 +11,9 @@ import java.util.Comparator;
 public class ComparadorTripulante implements Comparator<Tripulante> {
 /**
  * Comparamos primero el primer apellido, luego el sugundo y si son iguales finalmente el nombre.
+ * @param o1 primer tripulante
+ * @param o2 segundo tripulante
+ * @return valor negativo, cero o positivo según el orden
  */
 	@Override
 	public int compare(Tripulante o1, Tripulante o2) {

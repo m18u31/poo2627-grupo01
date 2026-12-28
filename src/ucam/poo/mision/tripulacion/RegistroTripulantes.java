@@ -51,7 +51,7 @@ public class RegistroTripulantes {
 	/**
 	 * Permite dar de baja a un tripulante por su código. Se utiliza el método buscar(String codigo) 
 	 * Sie el Tripulante existe se da de baja.
-	 * @param codigo
+	 * @param codigo código del tripulante que se dará de baja
 	 * @throws ElementoNoEncontradoException Si el tripulante no existe
 	 */
 	
@@ -66,7 +66,7 @@ public class RegistroTripulantes {
 	
 	/**
 	 * Devuelve una lista de tripulantes ordenados por apellido y nombre
-	 * @return 
+	 * @return lista de tripulantes ordenada por apellido y nombre 
 	 */
 	public List<Tripulante> listadoTripulantes (){
 		
@@ -79,7 +79,7 @@ public class RegistroTripulantes {
 	}
 	/**
 	 * Devuelve un entero con el tamaño del registro de tripulantes.
-	 * @return
+	 * @return número de tripulantes registrados
 	 */
 	public int getNumTripulantes() {
 		return tripulantes.size();

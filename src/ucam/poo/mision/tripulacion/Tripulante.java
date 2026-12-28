@@ -43,18 +43,23 @@ public abstract class Tripulante implements Identificable {
 		
 	/**
 	 * Se implementa el método de la interfaz Identificable.
+	 * @return código del tripulante
 	 */
 	@Override
 	public String getCodigo() {
 		return this.id;
 	}
+	/**
+	 * Obtiene el nombre del tripulante.
+	 * @return el nombre del tripulante
+	 */
 	public String getNombre() {
 		return nombre;
 	}
 
 	/**
 	 * Asigna un nombre al tripulante.
-	 * @param nombre
+	 * @param nombre nombre no nulo ni en blanco
 	 * @throws ElementoInvalidoException si el valor de nombre es null o cadena en blanco
 	 */
 	public void setNombre(String nombre)throws ElementoInvalidoException {
@@ -67,6 +72,10 @@ public abstract class Tripulante implements Identificable {
 	}
 
 
+	/**
+	 * Obtiene el primer apellido.
+	 * @return el primer apellido, o una cadena vacía si es null
+	 */
 	public String getApellido1() {
 		if (apellido1 == null) return "";
 		else return apellido1;
@@ -76,7 +85,7 @@ public abstract class Tripulante implements Identificable {
 
 /**
  * Se asigna apellido1 a un astronauta.
- * @param apellido1 
+ * @param apellido1 primer apellido no nulo ni en blanco 
  * @throws ElementoInvalidoException si el apellido es null o cadena en blanco.
  */
 	public void setApellido1(String apellido1) throws ElementoInvalidoException {
@@ -103,7 +112,7 @@ public abstract class Tripulante implements Identificable {
 
 /**
  * setter del apellido2. Se permite el valor null. No se permite cadena de espacios en blanco (ni cadena en blanco).
- * @param apellido2
+ * @param apellido2 segundo apellido, o null; no puede estar en blanco
  * @throws ElementoInvalidoException si la cadena está vacía o espacios en blanco.
  */
 	public void setApellido2(String apellido2)throws ElementoInvalidoException {
@@ -117,12 +126,16 @@ public abstract class Tripulante implements Identificable {
 	}
 	
 	
+	/**
+	 * Obtiene la nacionalidad del tripulante.
+	 * @return la nacionalidad del tripulante
+	 */
 	public String getNacionalidad() {
 		return nacionalidad;
 	}
 	/**
 	 * setter para nacionalidad. No se permiten valores null o cadena en blanco
-	 * @param nacionalidad
+	 * @param nacionalidad nacionalidad no nula ni en blanco
 	 * @throws ElementoInvalidoException si el valor es null o codadena en blanco.
 	 */
 	public void setNacionalidad(String nacionalidad)throws ElementoInvalidoException {
@@ -138,6 +151,10 @@ public abstract class Tripulante implements Identificable {
 
 
 
+	/**
+	 * Obtiene el año de nacimiento.
+	 * @return el año de nacimiento
+	 */
 	public int getAnyoNacimiento() {
 		return anyoNacimiento;
 	}
@@ -148,7 +165,7 @@ public abstract class Tripulante implements Identificable {
 	 * setter para el año de nacimiento. Solo se aceptan astronautas nacidos al menos 18 años antes del año actual
 	 * y como máximo 120 años antes que el año actual. No garantiza que todos los astronautas tengan más que 18 años
 	 * ya que no existe el atributo edad. Usamos la clase LocalDate de la API de Java para ello
-	 * @param anyoNacimiento
+	 * @param anyoNacimiento año de nacimiento dentro del rango admitido
 	 * @throws ElementoInvalidoException si el año de nacimiento está fuera de rango
 	 */
 	public void setAnyoNacimiento(int anyoNacimiento)throws ElementoInvalidoException {
@@ -164,12 +181,16 @@ public abstract class Tripulante implements Identificable {
 		}
 	}
 	
+	/**
+	 * Obtiene la especialidad del tripulante.
+	 * @return la especialidad del tripulante
+	 */
 	public Especialidad getEspecialidad() {
 		return especialidad;
 	}
 	/**
 	 * setter para especialidad 
-	 * @param especialidad
+	 * @param especialidad especialidad no nula
 	 * @throws ElementoInvalidoException si el valor que se intenta escribir es null
 	 */
 	public void setEspecialidad(Especialidad especialidad) throws ElementoInvalidoException {
@@ -209,7 +230,7 @@ public abstract class Tripulante implements Identificable {
 	}
 	/**
 	 * Añade un tripulante a la lista de incompatibles
-	 * @param tripulante
+	 * @param tripulante tripulante que se desea añadir como incompatible
 	 * @return true si la operación se ha ejecutado con éxito.
 	 * @throws ElementoInvalidoException si el tripulante es null, si se intenta añadir como incompatible al tripulante que llama al método 
 	 * o si se intentan añadir a un tripulante que ha sido declarado previamente como preferente
@@ -235,7 +256,7 @@ public abstract class Tripulante implements Identificable {
 	}
 	/**
 	 * Elimina a un tripulante de la lista de incompatibles.
-	 * @param tripulante
+	 * @param tripulante tripulante que se desea eliminar de la lista de incompatibles
 	 * @return True si la operación se ha llevado a cabo con éxito
 	 */
 	public boolean eliminarIncompatible(Tripulante tripulante) {
@@ -245,7 +266,7 @@ public abstract class Tripulante implements Identificable {
 	}
 	/**
 	 * Añade un tripulante a la lista de preferentes
-	 * @param tripulante
+	 * @param tripulante tripulante que se desea añadir como preferente
 	 * @return si la operación se ha ejecutado con éxito.
 	 * @throws ElementoInvalidoException si el tripulante es null, si se intenta añadir como preferente al tripulante que llama al método 
 	 * o si se intentan añadir a un tripulante que ha sido declarado previamente como incompatible
@@ -270,7 +291,7 @@ public abstract class Tripulante implements Identificable {
 	}
 	/**
 	 * Elimina a un tripulante de la lista de preferentes.
-	 * @param tripulante
+	 * @param tripulante tripulante que se elimina de preferentes
 	 * @return True si la operación se ha llevado a cabo con éxito
 	 */
 	public boolean eliminarPreferentes(Tripulante tripulante) {
@@ -281,8 +302,8 @@ public abstract class Tripulante implements Identificable {
 	}
 	/**
 	 * Añade una necesidad a la lista de necesidades
-	 * @param necesidad
-	 * @return
+	 * @param necesidad necesidad no nula ni en blanco
+	 * @return true si se añadió la necesidad
 	 * @throws ElementoInvalidoException si el valor es null o cadena en blanco.
 	 */
 	public boolean anadirNecesidad(String necesidad)throws ElementoInvalidoException {
@@ -295,7 +316,7 @@ public abstract class Tripulante implements Identificable {
 	}
 	/**
 	 * Elimina una necesidad de la lista de necesidades
-	 * @param necesidad
+	 * @param necesidad necesidad que se elimina
 	 * @return True si la operación se ha ejecutado con éxito.
 	 */
 	public boolean eliminarNecesidad(String necesidad) {
@@ -305,6 +326,10 @@ public abstract class Tripulante implements Identificable {
 
 
 
+	/**
+	 * Obtiene las horas de vuelo del tripulante.
+	 * @return las horas de vuelo
+	 */
 	public int getHorasVuelo() {
 		return horasVuelo;
 	}
@@ -313,7 +338,7 @@ public abstract class Tripulante implements Identificable {
 
 	/**
 	 * Setter para horasVuelo
-	 * @param horasVuelo
+	 * @param horasVuelo horas de vuelo no negativas
 	 * @throws ElementoInvalidoException si el valor es negativo
 	 */
 	public void setHorasVuelo(int horasVuelo)throws ElementoInvalidoException {
@@ -328,7 +353,7 @@ public abstract class Tripulante implements Identificable {
 
 	/**
 	 * Método abstracto para que implementen las clases hijas
-	 * @return
+	 * @return experiencia computable según el tipo de tripulante
 	 */
 	public abstract int getExperienciaComputable();
 
@@ -336,18 +361,28 @@ public abstract class Tripulante implements Identificable {
 
 
 	
+	/**
+	 * Obtiene el contador compartido de identificadores.
+	 * @return el valor actual del contador
+	 */
 	public int getnumId() {
 		return numId;
 	}
 
 
 
+	/**
+	 * Obtiene el prefijo del identificador.
+	 * @return el prefijo del identificador
+	 */
 	public String getPrefijoId() {
 		return prefijoId;
 	}
 
 	/**
 	 * Se sobrescribe el método equals() para comparar tripulantes por su código
+	 * @param obj objeto con el que se compara
+	 * @return true si los códigos coinciden
 	 */
 	@Override
 	
@@ -360,6 +395,7 @@ public abstract class Tripulante implements Identificable {
 	}
 	/**
 	 * Se sobrescribe el método hashCode()
+	 * @return código hash del identificador
 	 */
 	@Override
 	public int hashCode() {
@@ -381,11 +417,25 @@ public abstract class Tripulante implements Identificable {
 	}
 
 
+	/**
+	 * Inicializa un tripulante y genera su identificador.
+	 * @param nombre nombre no nulo ni en blanco
+	 * @param apellido1 primer apellido no nulo ni en blanco
+	 * @param apellido2 segundo apellido, o null; no puede estar en blanco
+	 * @param nacionalidad nacionalidad no nula ni en blanco
+	 * @param anyoNacimiento año de nacimiento dentro del rango admitido
+	 * @param especialidad especialidad no nula
+	 * @param necesidades necesidades iniciales, o null
+	 * @param incompatibles incompatibles iniciales, o null
+	 * @param preferentes preferentes iniciales, o null
+	 * @param horasVuelo horas de vuelo no negativas
+	 * @throws ElementoInvalidoException si un dato o relación no es válido
+	 */
 	public Tripulante(String nombre, String apellido1, String apellido2, String nacionalidad, int anyoNacimiento, Especialidad especialidad, Set<String> necesidades,
 			Set<Tripulante> incompatibles, Set<Tripulante> preferentes, int horasVuelo) throws ElementoInvalidoException {
 		super();
 		/**
-		 * El atributo id debe inicializarse al ppio del constructor ya que la inicialización de incompatibles y preferentes dependen del mismo a través de equals.
+		 * El atributo id debe inicializarse al principio del constructor ya que la inicialización de incompatibles y preferentes dependen del mismo a través de equals.
 		 * De otro modo se inicializarán los preferentes e incompatibles violando la restricción equals ya que el ID no existiría todavía.
 		 */
 		this.id = prefijoId + numId++; 
